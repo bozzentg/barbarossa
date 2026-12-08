@@ -1,7 +1,7 @@
 # Barbarossa – driftskommandoer
 .PHONY: up down logs seed load export backup restore test build-static psql
 
-up:            ; docker compose up -d --build
+up:            ; [ -f .env ] || ./scripts/init-env.sh; docker compose up -d --build
 down:          ; docker compose down
 logs:          ; docker compose logs -f api web
 seed:          ; python3 data/build/build_seed.py

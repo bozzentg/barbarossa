@@ -1,12 +1,13 @@
 # Barbarossa – full stack
-#   cp .env.example .env && docker compose up -d --build
+#   ./scripts/init-env.sh && docker compose up -d --build   (lager .env med tilfeldige hemmeligheter)
 #   Web: http://localhost:8080   API-dokumentasjon: http://localhost:8080/api/docs  (via nginx: /api/...)
 #   PostGIS for QGIS: localhost:5432 (se .env)
 name: barbarossa
 
 services:
   db:
-    image: postgis/postgis:16-3.4
+    # postgis/postgis finnes bare for amd64; init-env.sh velger imresamu/postgis på ARM64 (Raspberry Pi o.l.)
+    image: ${DB_IMAGE:-postgis/postgis:16-3.4}
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-barbarossa}

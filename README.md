@@ -15,9 +15,11 @@ Webapplikasjon og database som viser østfronten fra Operasjon Barbarossa (22.06
 ## Hurtigstart (Docker)
 
 ```bash
-cp .env.example .env          # bytt passord og ADMIN_TOKEN
+./scripts/init-env.sh         # lager .env med tilfeldig passord og ADMIN_TOKEN, og velger PostGIS-image for maskinen
 docker compose up -d --build
 ```
+
+`.env` er ikke med i git, så den må lages på hver maskin. Skriptet velger `postgis/postgis` på x86_64 og `imresamu/postgis` på ARM64 (Raspberry Pi o.l.), fordi det offisielle PostGIS-imaget bare finnes for amd64. 32-bit ARM støttes ikke. Er port 8080 eller 5432 opptatt, endrer du `WEB_PORT` eller `DB_PORT` i `.env`.
 
 | Tjeneste | Adresse |
 |---|---|
