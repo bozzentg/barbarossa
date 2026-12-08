@@ -4,6 +4,7 @@ import { START, END, addDays, diffDays, clampDay, TOTAL_DAYS, derivePositions, m
 import { createMap } from './map.js';
 import { createTimeline } from './timeline.js';
 import { createTree } from './tree.js';
+import { createEventTree } from './eventtree.js';
 import { introHTML, unitHTML, eventHTML, aboutHTML, legendHTML, equipmentHTML, aggregateHTML } from './panels.js';
 import { aggregate, tankTotal } from './data/equipment.js';
 import { longDate, weekday, h } from './format.js';
@@ -17,7 +18,7 @@ const st = { day: START, unit: null, event: null, phase: null, units: [], byId: 
 let T = {};
 const eqCache = new Map();
 const getEquip = (day) => { if (!eqCache.has(day)) { eqCache.set(day, P.equipment(day)); if (eqCache.size > 60) eqCache.delete(eqCache.keys().next().value); } return eqCache.get(day); };
-let P, init, map, tl, tree;
+let P, init, map, tl, tree, evTree, tab = 'oob';
 const evCache = new Map();
 const unitCache = new Map();
 const getEvent = (id) => { if (!evCache.has(id)) evCache.set(id, P.event(id)); return evCache.get(id); };
@@ -35,6 +36,8 @@ async function boot() {
     map.on('event', selectEvent);
     tl = createTimeline($('tl'), init.events, { onDate: (d) => setDay(d), onEvent: selectEvent });
     tree = createTree($('tree'), { onSelect: (id) => { selectUnit(id); ui.left.classList.remove('open'); }, templates: init.templates });
+    evTree = createEventTree($('evtree'), { onSelect: (id) => { selectEvent(id); ui.left.classList.remove('open'); } });
+    evTree.setEvents(init.events);
     $('legend').innerHTML = legendHTML();
     bindUI();
     const fromHash = /^#\d{4}-\d{2}-\d{2}$/.test(location.hash) ? clampDay(location.hash.slice(1)) : START;
@@ -67,7 +70,7 @@ async function setDay(day, force = false) {
   st.events = state.events;
   const gfx = await eventGraphics(day);
   if (id !== st.reqId) return;
-  map.update({ units: st.units, front: morphFront(pair), events: st.events, eventGfx: gfx, selected: st.unit, selEvent: st.event, threshold: ui.ech.value });
+  map.update({ units: st.units, front: morphFront(pair), events: st.events, eventGfx: gfx, selected: st.unit, selEvent: st.event, threshold: ui.ech.value, day });
   const now = performance.now();
   if (!st.playing || now - lastSlow > 300) { lastSlow = now; slowUpdates(); }
 }
@@ -78,6 +81,7 @@ async function slowUpdates() {
   if (day !== st.day) return;
   tree.setUnits(st.units);
   if (st.unit) tree.select(st.unit, false);
+  evTree.setDay(day);
   renderCoverage();
   renderDetail();
 }
@@ -138,7 +142,7 @@ async function renderDetail() {
   } else if (st.event) {
     const e = await getEvent(st.event);
     if (tok !== detailToken) return;
-    ui.detail.innerHTML = eventHTML(e, st.phase);
+    ui.detail.innerHTML = eventHTML(e, st.phase, st.day);
   } else {
     ui.detail.innerHTML = introHTML(st.day, st.events, coverageLines());
   }
@@ -151,7 +155,8 @@ async function selectUnit(id) {
   if (u?.p) map.focus(u.p.lon, u.p.lat, FOCUS_K[u.echelon]);
   if (u && ui.ech.value !== 'auto' && echRank(u.echelon) > echRank(ui.ech.value) && echRank(u.echelon) <= echRank('division')) ui.ech.value = u.echelon;
   tree.select(id);
-  map.update({ selected: id, selEvent: null, eventGfx: await eventGraphics(st.day) });
+  evTree.select(null);
+  map.update({ selected: id, selEvent: null, evDetail: null, eventGfx: await eventGraphics(st.day) });
   tl.set(st.day, null);
   renderDetail();
 }
@@ -161,11 +166,14 @@ async function selectEvent(id) {
   st.event = id; st.unit = null; st.phase = null;
   tree.select(null, false);
   if (st.day < e.start || st.day > e.end) await setDay(e.phases?.[0]?.date && e.phases[0].date >= e.start ? e.phases[0].date : e.start);
+  evTree.select(id);
   const pts = [];
   for (const ph of e.phases || []) { for (const a of ph.arrows || []) pts.push(...a.coords); for (const a of ph.areas || []) pts.push(...a.coords); }
+  for (const c of e.children || []) if (c.lon != null) pts.push([c.lon, c.lat]);
+  for (const k of e.chronology || []) if (k.lon != null) pts.push([k.lon, k.lat]);
   if (e.lon != null) pts.push([e.lon, e.lat]);
-  if (pts.length > 1) map.fitTo(pts); else if (e.lon != null) map.focus(e.lon, e.lat, 4);
-  map.update({ selected: null, selEvent: id, eventGfx: await eventGraphics(st.day) });
+  if (pts.length > 1) map.fitTo(pts); else if (e.lon != null) map.focus(e.lon, e.lat, e.kind === 'engagement' ? 7 : 4);
+  map.update({ selected: null, selEvent: id, evDetail: e, eventGfx: await eventGraphics(st.day) });
   tl.set(st.day, id);
   renderDetail();
 }
@@ -202,7 +210,20 @@ function bindUI() {
   $('optEvents').onchange = (e) => map.update({ showEvents: e.target.checked });
   $('optBorders').onchange = (e) => map.setBorders(e.target.checked);
   $('btnReset').onclick = () => map.reset();
-  $('search').oninput = (e) => tree.search(e.target.value);
+  $('search').oninput = (e) => (tab === 'battles' ? evTree : tree).search(e.target.value);
+  const setTab = (name) => {
+    tab = name;
+    const b = name === 'battles';
+    $('tabOob').setAttribute('aria-selected', String(!b)); $('tabBattles').setAttribute('aria-selected', String(b));
+    $('tree').hidden = b; $('evtree').hidden = !b; $('onlyActiveWrap').hidden = !b;
+    $('search').dataset.i18nAttr = b ? 'placeholder:searchBattlesPh,aria-label:battlesAria' : 'placeholder:searchPh,aria-label:searchAria';
+    applyStatic($('left'));
+    $('search').value = ''; tree.search(''); evTree.search('');
+    if (b) evTree.select(st.event);
+  };
+  $('tabOob').onclick = () => setTab('oob');
+  $('tabBattles').onclick = () => setTab('battles');
+  $('onlyActive').onchange = (e) => evTree.setOnlyActive(e.target.checked);
   $('btnTree').onclick = () => ui.left.classList.toggle('open');
   $('btnTreeClose').onclick = () => ui.left.classList.remove('open');
   const about = $('about');
@@ -215,16 +236,23 @@ function bindUI() {
     ui.play.setAttribute('aria-label', t(st.playing ? 'pause' : 'play'));
     $('legend').innerHTML = legendHTML();
     tl.refresh();
+    evTree.refresh();
     if (about.open) renderAbout();
     setDay(st.day, true).then(() => { if (st.playing) slowUpdates(); });
   });
   ui.detail.addEventListener('click', (ev) => {
     const u = ev.target.closest('[data-unit]'); if (u) return selectUnit(u.dataset.unit);
     const e = ev.target.closest('[data-event]'); if (e) return selectEvent(e.dataset.event);
+    const dt = ev.target.closest('[data-date]');
+    if (dt && st.event) {
+      getEvent(st.event).then((evd) => { const k = (evd.chronology || []).find((x) => x.date === dt.dataset.date); if (k?.lon != null) map.focus(k.lon, k.lat, map.zoomLevel()); });
+      st.phase = null;
+      return setDay(dt.dataset.date, true);
+    }
     const ph = ev.target.closest('[data-phase]');
     if (ph && st.event) { getEvent(st.event).then(async (evd) => { st.phase = +ph.dataset.phase; await setDay(evd.phases[st.phase].date, true); renderDetail(); }); }
   });
-  $('map').addEventListener('click', () => { if (st.unit || st.event) { st.unit = null; st.event = null; st.phase = null; map.update({ selected: null, selEvent: null }); tree.select(null, false); tl.set(st.day, null); setDay(st.day, true); } });
+  $('map').addEventListener('click', () => { if (st.unit || st.event) { st.unit = null; st.event = null; st.phase = null; map.update({ selected: null, selEvent: null, evDetail: null }); tree.select(null, false); evTree.select(null); tl.set(st.day, null); setDay(st.day, true); } });
   document.addEventListener('keydown', (ev) => {
     if (ev.target.matches('input, select, textarea') || ev.target.id === 'tl') return;
     if (ev.key === ' ') { togglePlay(); ev.preventDefault(); }

@@ -134,3 +134,19 @@ def test_english_fields(client):
     assert any(c["name_en"] == "Moscow" for c in client.get("/api/cities").json())
     t = {x["id"]: x for x in client.get("/api/equipment/types").json()}
     assert t["lefh18"]["name_en"].startswith("10.5 cm")
+
+
+@needs_db
+def test_event_drilldown(client):
+    e = client.get("/api/events/prokhorovka-1943").json()
+    assert e["kind"] == "engagement" and e["parent_id"] == "kursk"
+    assert [a["id"] for a in e["ancestors"]] == ["kursk"]
+    k = client.get("/api/events/kursk").json()
+    assert {"ponyri-1943", "prokhorovka-1943", "roland-1943"} <= {c["id"] for c in k["children"]}
+    assert any(c["side"] == "soviet" and "Rokossovsk" in c["name"] for c in k["commanders"])
+    assert {f["kind"] for f in k["figures"]} == {"strength", "losses"} and all(f["source_id"] for f in k["figures"])
+    assert k["chronology"][0]["day"] == "1943-07-05" and k["chronology"][0]["body_en"]
+    v = client.get("/api/events/verkhne-kumsky-1942").json()
+    assert [a["id"] for a in v["ancestors"]] == ["stalingrad", "wintergewitter"]
+    s = client.get("/api/state", params={"date": "1943-07-12"}).json()
+    assert any(x["id"] == "prokhorovka-1943" and x["parent_id"] == "kursk" for x in s["events"])

@@ -4,6 +4,7 @@ import { TANK_IDS, ACTUAL_VALID_DAYS } from './data/equipment.js';
 import { diffDays } from './data/temporal.js';
 import { h, longDate, period, validPeriod, fmtN } from './format.js';
 import { t, tm, L, evName } from './i18n.js';
+import { evIconSVG } from './evicons.js';
 
 const srcHTML = (s) => { const title = L(s, 'title'), note = L(s, 'note');
   return `<p class="src"><span class="role">${h(tm('role', s.role))}</span>${s.url ? `<a href="${h(s.url)}" target="_blank" rel="noopener">${h(title)}</a>` : h(title)}` +
@@ -15,7 +16,7 @@ export function introHTML(day, events, coverage) {
   return `<div class="intro"><h2>${h(longDate(day))}</h2>
   <p>${h(t('introText'))}</p>
   <h3>${h(t('ongoing'))}</h3>
-  ${events.length ? `<ul class="evlist">${events.map((e) => `<li>${lnkEvent(e.id, evName(e))} <span style="color:var(--muted)">${h(period(e.start, e.end))}</span></li>`).join('')}</ul>` : `<p class="empty">${h(t('noEvents'))}</p>`}
+  ${events.length ? `<ul class="evlist">${events.map((e) => `<li>${evIconSVG(e.kind, 13)} ${lnkEvent(e.id, evName(e))} <span style="color:var(--muted)">${h(period(e.start, e.end))}</span></li>`).join('')}</ul>` : `<p class="empty">${h(t('noEvents'))}</p>`}
   <h3>${h(t('covToday'))}</h3>
   <ul>${coverage.map((c) => `<li>${h(c)}</li>`).join('')}</ul>
   <p class="note">${h(t('introNote'))}</p></div>`;
@@ -108,12 +109,47 @@ export function unitHTML(d, cur, day, extra = '') {
   <h3>${h(t('archives'))}</h3>${u.archive_ref ? `<p>${h(t('archiveRef'))}: <b>${h(u.archive_ref)}</b></p>` : ''}${d.sources.map(srcHTML).join('') || `<p class="empty">${h(t('noSources'))}</p>`}`;
 }
 
-export function eventHTML(e, activePhase) {
+const evStatus = (a, b, day) => (day < a ? 'next' : day > b ? 'done' : 'now');
+
+function sideHTML(e, side, srcBy) {
+  const cm = (e.commanders || []).filter((c) => c.side === side);
+  const fig = (kind) => (e.figures || []).filter((f) => f.side === side && f.kind === kind).map((f) => {
+    const s = srcBy.get(f.source);
+    const ref = s ? (s.url ? `<a class="srcref" href="${h(s.url)}" target="_blank" rel="noopener" title="${h(L(s, 'title'))}">${h(L(s, 'title'))}</a>`
+      : `<span class="srcref">${h(L(s, 'title'))}</span>`) : '';
+    return `<li>${h(L(f, 'text'))}${ref}</li>`;
+  }).join('');
+  const str = fig('strength'), los = fig('losses');
+  if (!cm.length && !str && !los) return '';
+  return `<section class="side ${side === 'axis' ? 'ax' : 'su'}"><h4>${h(t(side === 'axis' ? 'sideAxis' : 'sideSoviet'))}</h4>
+    ${cm.length ? `<h5>${h(t('commandersH'))}</h5><ul class="cmd">${cm.map((c) => `<li><b>${h(c.name)}</b>${c.role ? ` – ${h(L(c, 'role'))}` : ''}</li>`).join('')}</ul>` : ''}
+    ${str ? `<h5>${h(t('strength'))}</h5><ul class="fig">${str}</ul>` : ''}
+    ${los ? `<h5>${h(t('lossesH'))}</h5><ul class="fig">${los}</ul>` : ''}</section>`;
+}
+
+export function eventHTML(e, activePhase, day) {
   const theatre = L(e, 'theatre');
-  return `<h2>${h(evName(e))}</h2><p class="alt">${h([e.name_de, e.name_ru].filter(Boolean).join(' · '))}</p>
-  <div class="badges"><span class="badge">${h(tm('kind', e.kind))}</span><span class="badge">${h(period(e.start, e.end))}</span>${theatre ? `<span class="badge">${h(theatre)}</span>` : ''}</div>
+  const srcBy = new Map((e.sources || []).map((s) => [s.id, s]));
+  const kids = e.children || [];
+  const nEng = kids.filter((c) => c.kind === 'engagement').length;
+  const crumbs = e.ancestors?.length ? `<nav class="crumbs" aria-label="${h(t('partOf'))}">${h(t('partOf'))}: ${e.ancestors.map((a) => `${evIconSVG(a.kind, 12)}${lnkEvent(a.id, evName(a))}`).join(' <span aria-hidden="true">›</span> ')}</nav>` : '';
+  const st = evStatus(e.start, e.end, day);
+  let pin = 0;
+  const chron = (e.chronology || []).map((k) => {
+    const cls = k.date < day ? 'past' : k.date === day ? 'cur' : '';
+    const n = k.lon != null ? ++pin : null;
+    return `<li class="${cls}"><button class="lnk dt" data-date="${h(k.date)}">${h(longDate(k.date))}</button>${n ? `<span class="pin" title="${h(t('legendChron'))}">${n}</span>` : ''}<span class="tx">${h(L(k, 'text'))}</span></li>`;
+  }).join('');
+  const sides = sideHTML(e, 'axis', srcBy) + sideHTML(e, 'soviet', srcBy);
+  return `${crumbs}<div class="evhd">${evIconSVG(e.kind, 22)}<div><h2>${h(evName(e))}</h2><p class="alt">${h([e.name_de, e.name_ru].filter(Boolean).join(' · '))}</p></div></div>
+  <div class="badges"><span class="badge">${h(tm('kind', e.kind))}</span><span class="badge">${h(period(e.start, e.end))}</span><span class="badge st-${st}">${h(t('st_' + st))}</span>${theatre ? `<span class="badge">${h(theatre)}</span>` : ''}${nEng ? `<span class="badge">${h(t('nEngagements', nEng))}</span>` : ''}</div>
   <p><b>${h(L(e, 'summary'))}</b></p><p>${h(L(e, 'description'))}</p>
   <dl class="kv">${e.outcome ? `<dt>${h(t('outcome'))}</dt><dd>${h(L(e, 'outcome'))}</dd>` : ''}${e.losses ? `<dt>${h(t('losses'))}</dt><dd>${h(L(e, 'losses'))}</dd>` : ''}${e.opponent ? `<dt>${h(t('opponent'))}</dt><dd>${h(L(e, 'opponent'))}</dd>` : ''}</dl>
+  ${sides ? `<h3>${h(t('forces'))}</h3><div class="sides">${sides}</div><p class="note">${h(t('figNote'))}</p>` : ''}
+  ${kids.length ? `<h3>${h(t('engagements'))}</h3><ul class="evkids">${kids.map((c) => { const cs = evStatus(c.start, c.end, day);
+    return `<li class="${cs}">${evIconSVG(c.kind, 14)}<span>${lnkEvent(c.id, evName(c))} <span class="muted">${h(period(c.start, c.end))}</span> <span class="badge st-${cs}">${h(t('st_' + cs))}</span>${c.n_children ? ` <span class="muted">· ${h(t('nSub', c.n_children))}</span>` : ''}</span></li>`; }).join('')}</ul>
+    <p class="note">${h(t('showChildren'))}</p>` : ''}
+  ${chron ? `<h3>${h(t('chronology'))}</h3><ol class="chron">${chron}</ol><p class="note">${h(t('chronNote'))}</p>` : ''}
   ${e.phases?.length ? `<h3>${h(t('phases'))}</h3><ol class="phases">${e.phases.map((p, i) => `<li data-phase="${i}" class="${i === activePhase ? 'on' : ''}"><b>${h(longDate(p.date))}: ${h(L(p, 'title'))}</b><br>${h(L(p, 'text') || '')}</li>`).join('')}</ol><p class="note">${h(t('phasesNote'))}</p>` : ''}
   ${e.participants?.length ? `<h3>${h(t('participants'))}</h3><p>${e.participants.map((p) => lnkUnit(p.unit, L(p, 'name'))).join(', ')}</p>` : ''}
   <h3>${h(t('sources'))}</h3>${(e.sources || []).map(srcHTML).join('')}`;
@@ -126,6 +162,9 @@ export function legendHTML() {
     `<div class="row"><svg width="26" height="10"><path d="M1 5H25" stroke="var(--su)" stroke-width="3"/></svg><span>${h(t('lgFront'))}</span></div>
      <div class="row"><svg width="26" height="12"><path d="M2 6H18" stroke="var(--su)" stroke-width="3"/><path d="M17 1L25 6L17 11z" fill="var(--su)"/></svg><span>${h(t('lgSovAtt'))}<span style="color:var(--de)">${h(t('lgBlue'))}</span></span></div>
      <div class="row"><svg width="26" height="14"><rect x="1" y="1" width="24" height="12" fill="url(#hatch-su)" stroke="var(--su)" stroke-dasharray="3 2"/></svg><span>${h(t('lgPocket'))}</span></div>
+     <div class="row">${evIconSVG('battle', 16)}<span>${h(t('legendBattle'))}</span></div>
+     <div class="row">${evIconSVG('engagement', 16)}<span>${h(t('legendEngagement'))}</span></div>
+     <div class="row"><span class="pin">1</span><span>${h(t('legendChron'))}</span></div>
      <div class="row"><span style="opacity:.75;font-style:italic">${h(t('lgItal'))}</span><span>${h(t('lgDerived'))}</span></div>`;
 }
 

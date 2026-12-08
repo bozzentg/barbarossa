@@ -13,6 +13,8 @@ docker compose exec api python -m app.cli load /srv/data/seed/barbarossa_seed.js
 
 **Engelske tekster.** Oversettelsene ligger i `data/build/i18n_en.py`, med nøkler etter id. `build_seed.py` stopper med feil hvis et slag, en fase, en skjebne eller en kildemerknad mangler engelsk tekst. Nye data må derfor få en engelsk versjon samtidig. I JSON-formatet ligger de engelske tekstene som `<felt>_en` ved siden av de norske.
 
+**Slag, trefninger og detaljer.** `data/build/engagements.py` inneholder trefningene (med overordnet slag) og koblingene `PARENTS` for eksisterende hendelser. `data/build/battle_details.py` har sjefer, styrker og tap og forløp dag for dag. Alle tekster er par av (norsk, engelsk). Hvert tall må ha en kilde fra kilderegisteret. `build_seed.py` stopper ved manglende oversettelse, ukjent kilde, sykler i hierarkiet eller koordinater utenfor kartet. Den advarer når en trefning eller et forløpspunkt ligger langt utenfor slagets periode.
+
 ## 2. Posisjoner fra regneark (CSV)
 
 ```csv

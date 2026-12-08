@@ -544,5 +544,7 @@ COVERAGE = {
     "Demonstrasjon: IR 135 ned til lag (KStN-mal)": "Demonstration: IR 135 down to squad (KStN template)",
     "Faktiske stridsvogntall for 17 panserdivisjoner (22.06.1941); autorisert KStN-oppsett for infanteri- og panserdivisjoner":
         "Actual tank figures for 17 panzer divisions (22 June 1941); authorized KStN establishments for infantry and panzer divisions",
+    "Slag med trefninger under; sjefer, styrker, tap og forløp dag for dag for de store slagene":
+        "Battles with their engagements; commanders, strengths, losses and day-by-day course for the major battles",
 }
 FRONTLINE_NOTE = "Schematic – to be verified against the OKH situation maps"

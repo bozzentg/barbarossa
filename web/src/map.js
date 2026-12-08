@@ -4,8 +4,9 @@ import { select } from 'd3-selection';
 import { zoom as d3zoom, zoomIdentity } from 'd3-zoom';
 import { feature, mesh } from 'topojson-client';
 import { symbolDef } from './symbols.js';
+import { burstPath, swordsPath } from './evicons.js';
 import { echRank } from './data/temporal.js';
-import { h, longDate } from './format.js';
+import { h, longDate, period } from './format.js';
 import { t, tm, L, evName } from './i18n.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -21,7 +22,7 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
     <pattern id="hatch-de" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--de)" stroke-width="2" stroke-opacity=".4"/></pattern>
     <marker id="ah-de" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--de)"/></marker>
     <marker id="ah-su" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--su)"/></marker>
-  </defs><g class="zoomg"><g class="base"></g></g><g class="fg"></g><g class="evg"></g><g class="cityg"></g><g class="eventsg"></g><g class="unitg"></g><text class="frontlabel" x="12" y="0"></text>`);
+  </defs><g class="zoomg"><g class="base"></g></g><g class="fg"></g><g class="evg"></g><g class="cityg"></g><g class="unitg"></g><g class="eventsg"></g><text class="frontlabel" x="12" y="0"></text>`);
   const defs = svg.select('defs').node();
   const zoomG = svg.select('.zoomg'), base = svg.select('.base');
   const fg = svg.select('.fg').node(), evg = svg.select('.evg').node(), cityg = svg.select('.cityg').node(),
@@ -32,7 +33,7 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
   const land = feature(basemap, basemap.objects.land), lakes = feature(basemap, basemap.objects.lakes),
     rivers = feature(basemap, basemap.objects.rivers), borders = mesh(basemap, basemap.objects.borders);
   let T = zoomIdentity, W = 0, H = 0;
-  let state = { units: [], threshold: 'auto', selected: null, front: null, events: [], eventGfx: null, selEvent: null, showFront: true, showEvents: true };
+  let state = { units: [], threshold: 'auto', selected: null, front: null, events: [], eventGfx: null, selEvent: null, evDetail: null, day: null, showFront: true, showEvents: true };
   const handlers = { unit: () => {}, event: () => {} };
 
   function fit() {
@@ -96,15 +97,45 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
   function drawEvents() {
     eventsg.innerHTML = '';
     if (!state.showEvents) return;
+    const det = state.evDetail && state.evDetail.id === state.selEvent ? state.evDetail : null;
+    const kidIds = new Set((det?.children || []).map((c) => c.id));
+    // aktive hendelser + trefningene i valgt slag (uansett dato)
+    const list = [...state.events];
+    const have = new Set(list.map((e) => e.id));
+    for (const c of det?.children || []) if (!have.has(c.id)) { list.push({ ...c, inactive: true }); have.add(c.id); }
+    if (det && !have.has(det.id)) list.push({ ...det, inactive: true });
+    // store slag under, trefninger over
+    list.sort((a, b) => (a.kind === 'engagement') - (b.kind === 'engagement') || b.importance - a.importance);
     const frag = document.createDocumentFragment();
-    for (const e of state.events) {
+    // nummererte punkter fra forløpet til valgt slag
+    if (det?.chronology?.length) {
+      let n = 0;
+      for (const k of det.chronology) {
+        if (k.lon == null) continue;
+        n++;
+        const [x, y] = P(k.lon, k.lat);
+        const g = document.createElementNS(NS, 'g');
+        g.setAttribute('class', 'chpin' + (state.day && k.date < state.day ? ' past' : '') + (state.day === k.date ? ' cur' : ''));
+        g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+        g.innerHTML = `<circle r="8"/><text y="3.5">${n}</text><title>${h(longDate(k.date))}: ${h(L(k, 'text'))}</title>`;
+        frag.appendChild(g);
+      }
+    }
+    for (const e of list) {
       if (e.lon == null) continue;
       const [x, y] = P(e.lon, e.lat);
+      if (x < -60 || y < -30 || x > W + 60 || y > H + 30) continue;
+      const eng = e.kind === 'engagement';
+      const sel = state.selEvent === e.id, kid = kidIds.has(e.id);
       const g = document.createElementNS(NS, 'g');
-      g.setAttribute('class', 'ev' + (state.selEvent === e.id ? ' sel' : ''));
+      g.setAttribute('class', 'ev' + (eng ? ' eng' : '') + (sel ? ' sel' : '') + (kid ? ' kid' : '') + (e.inactive ? ' off' : ''));
       g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`);
-      const r = e.importance === 1 ? 9 : 7;
-      g.innerHTML = `<path d="${burst(r)}"/>` + (e.importance === 1 || T.k > 2 || state.selEvent === e.id ? `<text x="${r + 4}" y="4">${h(evName(e))}</text>` : '');
+      const r = eng ? 6.5 : e.importance === 1 ? 9 : 7;
+      const showLabel = sel || kid || (eng ? T.k > 3 : e.importance === 1 || T.k > 2);
+      g.innerHTML = (sel ? `<circle class="selring" r="${r + 6}"/>` : '') +
+        (eng ? `<path class="halo" d="${swordsPath(r)}"/><path class="sw" d="${swordsPath(r)}"/>` : `<path d="${burstPath(r)}"/>`) +
+        (showLabel ? `<text x="${r + 4}" y="4">${h(evName(e))}</text>` : '') +
+        `<title>${h(evName(e))} (${h(period(e.start, e.end))})</title>`;
       g.addEventListener('click', (ev) => { ev.stopPropagation(); handlers.event(e.id); });
       frag.appendChild(g);
     }
@@ -183,10 +214,4 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
       svg.call(z.transform, zoomIdentity.translate(W / 2 - ((x0 + x1) / 2) * k, H / 2 - ((y0 + y1) / 2) * k).scale(k));
     },
   };
-}
-
-function burst(r) {
-  const pts = [];
-  for (let i = 0; i < 16; i++) { const a = (Math.PI * 2 * i) / 16, rr = i % 2 ? r * 0.5 : r; pts.push(`${(Math.cos(a) * rr).toFixed(1)},${(Math.sin(a) * rr).toFixed(1)}`); }
-  return 'M' + pts.join('L') + 'Z';
 }

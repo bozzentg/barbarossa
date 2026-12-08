@@ -16,7 +16,7 @@ from psycopg.types.json import Jsonb
 from psycopg.types.range import Range
 
 TABLES = ["strength_item", "strength_report", "unit_establishment", "establishment_item", "establishment", "equipment_type",
-          "event_source", "event_phase", "event_participant", "event", "position", "unit_source", "subordination",
+          "event_chronology", "event_figure", "event_commander", "event_source", "event_phase", "event_participant", "event", "position", "unit_source", "subordination",
           "unit_commander", "unit_name", "unit", "frontline", "city", "source", "dataset_meta"]
 
 
@@ -95,7 +95,7 @@ def load(cur: psycopg.Cursor, data: dict, mode: str = "merge") -> dict:
                                               "summary", "description", "outcome", "losses", "opponent", "name_en", "summary_en",
                                               "description_en", "outcome_en", "losses_en", "opponent_en", "theatre_en")},
                      "importance": e.get("importance", 2)})
-        for t in ("event_phase", "event_participant", "event_source"):
+        for t in ("event_phase", "event_participant", "event_source", "event_commander", "event_figure", "event_chronology"):
             cur.execute(f"DELETE FROM {t} WHERE event_id=%s", (e["id"],))
         for i, ph in enumerate(e.get("phases", [])):
             cur.execute("""INSERT INTO event_phase (event_id, seq, day, title, body, arrows, areas, title_en, body_en)
@@ -107,6 +107,19 @@ def load(cur: psycopg.Cursor, data: dict, mode: str = "merge") -> dict:
                         (e["id"], p["unit"], p.get("side", "axis"), p.get("role")))
         for s in e.get("sources", []):
             cur.execute("INSERT INTO event_source (event_id, source_id) VALUES (%s,%s) ON CONFLICT DO NOTHING", (e["id"], s))
+        for i, c in enumerate(e.get("commanders", [])):
+            cur.execute("INSERT INTO event_commander (event_id, side, seq, name, role, role_en) VALUES (%s,%s,%s,%s,%s,%s)",
+                        (e["id"], c["side"], i, c["name"], c.get("role"), c.get("role_en")))
+        for i, f in enumerate(e.get("figures", [])):
+            cur.execute("""INSERT INTO event_figure (event_id, side, kind, seq, body, body_en, source_id)
+                           VALUES (%s,%s,%s,%s,%s,%s,%s)""",
+                        (e["id"], f["side"], f["kind"], i, f["text"], f.get("text_en"), f.get("source")))
+        for i, k in enumerate(e.get("chronology", [])):
+            cur.execute("INSERT INTO event_chronology (event_id, seq, day, body, body_en, lon, lat) VALUES (%s,%s,%s,%s,%s,%s,%s)",
+                        (e["id"], i, k["date"], k["text"], k.get("text_en"), k.get("lon"), k.get("lat")))
+    # overordnet hendelse settes etter at alle hendelser finnes (fremmednøkkel)
+    for e in data.get("events", []):
+        cur.execute("UPDATE event SET parent_id=%s WHERE id=%s", (e.get("parent"), e["id"]))
     counts["events"] = len(data.get("events", []))
 
     for f in data.get("frontlines", []):
@@ -260,6 +273,9 @@ def export(cur) -> dict:
         ph = cur.execute("SELECT * FROM event_phase WHERE event_id=%s ORDER BY seq", (e["id"],)).fetchall()
         pa = cur.execute("SELECT unit_id, side, role FROM event_participant WHERE event_id=%s ORDER BY unit_id", (e["id"],)).fetchall()
         so = cur.execute("SELECT source_id FROM event_source WHERE event_id=%s ORDER BY source_id", (e["id"],)).fetchall()
+        cm = cur.execute("SELECT side, name, role, role_en FROM event_commander WHERE event_id=%s ORDER BY seq", (e["id"],)).fetchall()
+        fg = cur.execute("SELECT side, kind, body, body_en, source_id FROM event_figure WHERE event_id=%s ORDER BY seq", (e["id"],)).fetchall()
+        ch = cur.execute("SELECT day, body, body_en, lon, lat FROM event_chronology WHERE event_id=%s ORDER BY seq", (e["id"],)).fetchall()
         events.append(dict(id=e["id"], kind=e["kind"], importance=e["importance"], theatre=e["theatre"], name_no=e["name_no"],
                            name_de=e["name_de"], name_ru=e["name_ru"], start=iso(e["start_day"]), end=iso(e["end_day"]),
                            lon=e["lon"], lat=e["lat"], summary=e["summary"], description=e["description"], outcome=e["outcome"],
@@ -269,7 +285,10 @@ def export(cur) -> dict:
                            participants=[dict(unit=p["unit_id"], side=p["side"], role=p["role"]) for p in pa],
                            phases=[dict(date=iso(p["day"]), title=p["title"], text=p["body"], arrows=p["arrows"], areas=p["areas"],
                                         title_en=p["title_en"], text_en=p["body_en"]) for p in ph],
-                           sources=[s["source_id"] for s in so]))
+                           sources=[s["source_id"] for s in so], parent=e["parent_id"],
+                           commanders=[dict(side=c["side"], name=c["name"], role=c["role"], role_en=c["role_en"]) for c in cm],
+                           figures=[dict(side=f["side"], kind=f["kind"], text=f["body"], text_en=f["body_en"], source=f["source_id"]) for f in fg],
+                           chronology=[dict(date=iso(k["day"]), text=k["body"], text_en=k["body_en"], lon=k["lon"], lat=k["lat"]) for k in ch]))
     frontlines = [dict(date=iso(r["day"]), segments=r["segments"], precision=r["precision"], note=r["note"], note_en=r["note_en"], source=r["source_id"])
                   for r in cur.execute("SELECT * FROM frontline ORDER BY day")]
     cities = [dict(name=r["name"], name_en=r["name_en"], alt=r["alt"], lon=r["lon"], lat=r["lat"], rank=r["rank"])

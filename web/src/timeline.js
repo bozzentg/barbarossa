@@ -8,7 +8,9 @@ export function createTimeline(svg, events, { onDate, onEvent }) {
   const PAD = 12, LANE = 9, TOP = 4, TRACK_Y = 74;
   // pakk hendelser i baner (viktigste først)
   const lanes = [];
-  const placed = [...events].sort((a, b) => a.importance - b.importance || (a.start < b.start ? -1 : 1)).map((e) => {
+  // trefninger vises som små merker på sporet, ikke som egne baner
+  const engagements = events.filter((e) => e.kind === 'engagement');
+  const placed = events.filter((e) => e.kind !== 'engagement').sort((a, b) => a.importance - b.importance || (a.start < b.start ? -1 : 1)).map((e) => {
     let li = 0;
     while (lanes[li] && lanes[li].some((o) => !(e.end < o.start || e.start > o.end))) li++;
     (lanes[li] ||= []).push(e);
@@ -32,6 +34,11 @@ export function createTimeline(svg, events, { onDate, onEvent }) {
       s += `<g class="bar i${e.importance}${sel === e.id ? ' sel' : ''}" data-id="${h(e.id)}"><title>${h(evName(e))} (${h(period(e.start, e.end))})</title>` +
         `<rect x="${x0.toFixed(1)}" y="${TOP + e.lane * LANE}" width="${(x1 - x0).toFixed(1)}" height="${LANE - 2}" rx="2"/></g>`;
     }
+    for (const e of engagements) {
+      const xm = x(e.start), on = sel === e.id || sel === e.parent;
+      s += `<g class="eng${on ? ' sel' : ''}" data-id="${h(e.id)}"><title>${h(evName(e))} (${h(period(e.start, e.end))})</title>` +
+        `<path d="M${xm.toFixed(1)},${TRACK_Y - 12}l3.5,3.5l-3.5,3.5l-3.5,-3.5z"/></g>`;
+    }
     const cx = x(day);
     s += `<line class="cursor" x1="${cx}" x2="${cx}" y1="${TOP}" y2="${TRACK_Y + 4}"/><circle class="knob" cx="${cx}" cy="${TRACK_Y}" r="7"/>`;
     svg.innerHTML = s;
@@ -41,7 +48,7 @@ export function createTimeline(svg, events, { onDate, onEvent }) {
 
   let drag = false;
   svg.addEventListener('pointerdown', (ev) => {
-    const bar = ev.target.closest('.bar');
+    const bar = ev.target.closest('.bar, .eng');
     if (bar) { onEvent(bar.dataset.id); return; }
     drag = true; svg.setPointerCapture(ev.pointerId); move(ev);
   });

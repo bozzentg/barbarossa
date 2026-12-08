@@ -18,11 +18,13 @@ import equipment as EQ  # noqa: E402
 import events as EV  # noqa: E402
 import geo  # noqa: E402
 import i18n_en as EN  # noqa: E402
+import engagements as EG  # noqa: E402
+import battle_details as BD  # noqa: E402
 import oob_1941 as OOB  # noqa: E402
 import regiments as RG  # noqa: E402
 from sources import SOURCES as BASE_SOURCES  # noqa: E402
 
-SOURCES = BASE_SOURCES + EQ.SOURCES
+SOURCES = BASE_SOURCES + EQ.SOURCES + EG.SOURCES
 
 D0 = "1941-06-22"
 END = "1945-05-09"
@@ -346,6 +348,67 @@ for e in events:
     for ph, (ti, tx) in zip(e["phases"], t["phases"]):
         ph.update(title_en=ti, text_en=tx)
 assert set(EN.EVENTS) == {e["id"] for e in events}
+
+# ---------------------------------------------------------------- slaghierarki, trefninger og detaljer (drill-down)
+ev_by = {e["id"]: e for e in events}
+for e in events:
+    e["parent"] = EG.PARENTS.get(e["id"])
+for g in EG.ENGAGEMENTS:
+    assert g["id"] not in ev_by, g["id"]
+    bad = [u for u in g["german"] if u not in units]
+    if bad:
+        warnings.append(f"trefning {g['id']}: ukjente enheter {bad}")
+    two = lambda k: (g[k][0], g[k][1]) if g[k] else (None, None)  # noqa: E731
+    ev = dict(id=g["id"], parent=g["parent"], kind=g["kind"], importance=g["importance"], theatre=g["theatre"],
+              theatre_en=EN.THEATRE.get(g["theatre"], g["theatre"]), name_no=g["name"][0], name_en=g["name"][1],
+              name_de=g["name_de"], name_ru=g["name_ru"], start=g["start"], end=g["end"], lon=g["lon"], lat=g["lat"],
+              opponent=two("opponent")[0], opponent_en=two("opponent")[1], summary=two("summary")[0], summary_en=two("summary")[1],
+              description=two("description")[0], description_en=two("description")[1], outcome=two("outcome")[0], outcome_en=two("outcome")[1],
+              losses=two("losses")[0], losses_en=two("losses")[1], sources=list(g["sources"]), phases=[],
+              participants=[dict(unit=u, side="axis", role="deltaker") for u in g["german"] if u in units])
+    events.append(ev)
+    ev_by[ev["id"]] = ev
+for eid, det in BD.DETAILS.items():
+    e = ev_by[eid]
+    e["commanders"], e["figures"], e["chronology"] = det.get("commanders", []), det.get("figures", []), det.get("chronology", [])
+    for f in e["figures"]:
+        if f["source"] not in e["sources"]:
+            e["sources"].append(f["source"])
+for e in events:
+    for k in ("commanders", "figures", "chronology"):
+        e.setdefault(k, [])
+    e["chronology"].sort(key=lambda k: k["date"])
+
+_src = {s["id"] for s in SOURCES}
+for e in events:
+    for s in e["sources"]:
+        assert s in _src, (e["id"], s)
+    assert d(e["start"]) <= d(e["end"]), e["id"]
+    assert 10 <= e["lon"] <= 46 and 43 <= e["lat"] <= 71, e["id"]
+    for k in ("name_no", "name_en", "summary", "summary_en", "description", "description_en", "outcome", "outcome_en"):
+        assert e.get(k), (e["id"], k)
+    seen, cur = set(), e
+    while cur.get("parent"):
+        assert cur["id"] not in seen, f"syklus i slaghierarkiet: {e['id']}"
+        seen.add(cur["id"])
+        assert cur["parent"] in ev_by, (cur["id"], cur["parent"])
+        cur = ev_by[cur["parent"]]
+    if e["parent"]:
+        p = ev_by[e["parent"]]
+        if (d(p["start"]) - d(e["start"])).days > 60 or (d(e["end"]) - d(p["end"])).days > 60:
+            warnings.append(f"trefning {e['id']} ligger utenfor perioden til {p['id']}")
+    for c in e["commanders"]:
+        assert c["side"] in ("axis", "soviet") and c["name"] and c["role"] and c["role_en"], (e["id"], c)
+    for f in e["figures"]:
+        assert f["side"] in ("axis", "soviet") and f["kind"] in ("strength", "losses") and f["text"] and f["text_en"], (e["id"], f)
+        assert f["source"] in _src, (e["id"], f["source"])
+    for k in e["chronology"]:
+        d(k["date"])
+        assert k["text"] and k["text_en"], (e["id"], k)
+        if k["lon"] is not None:
+            assert 10 <= k["lon"] <= 46 and 43 <= k["lat"] <= 71, (e["id"], k)
+        if (d(e["start"]) - d(k["date"])).days > 75 or (d(k["date"]) - d(e["end"])).days > 30:
+            warnings.append(f"forløp {e['id']} {k['date']} ligger langt utenfor slagets periode")
 for uid, (nm, sh) in EN.UNIT_NAMES.items():
     for n in units[uid]["names"]:
         if n["name"] != "Armee-Abteilung Hollidt":
@@ -375,13 +438,13 @@ for r in strength_reports:
     for it in r["items"]:
         it["note_en"] = _en_note(it["note"])
 for s_ in SOURCES:
-    ti, no = EN.SOURCES.get(s_["id"], (None, None))
+    ti, no = EN.SOURCES.get(s_["id"], (s_.get("title_en"), s_.get("note_en")))
     s_["title_en"] = ti
     s_["note_en"] = no if s_.get("note") else None
     assert not s_.get("note") or s_["note_en"], ("source note", s_["id"])
 
 seed = dict(
-    meta=dict(name="Barbarossa – østfronten dag for dag", name_en="Barbarossa – the Eastern Front day by day", version="0.3.0", period=dict(start=D0, end="1945-05-08"),
+    meta=dict(name="Barbarossa – østfronten dag for dag", name_en="Barbarossa – the Eastern Front day by day", version="0.4.0", period=dict(start=D0, end="1945-05-08"),
               perspective="Tysk side (inkl. aksemaktenes armeer på armé-nivå)",
               coverage=[
                   dict(level="army_group", from_="1941-06-22", to="1945-05-08", note="Navnehistorikk og sjefer"),
@@ -391,6 +454,7 @@ seed = dict(
                   dict(level="regiment", from_="1941-06-22", to="1941-07-31", note="Regimentsnumre for 36 divisjoner + 7. PD"),
                   dict(level="company", from_="1941-06-22", to="1941-07-31", note="Demonstrasjon: IR 135 ned til lag (KStN-mal)"),
                   dict(level="equipment", from_="1941-06-22", to="1941-12-31", note="Faktiske stridsvogntall for 17 panserdivisjoner (22.06.1941); autorisert KStN-oppsett for infanteri- og panserdivisjoner"),
+                  dict(level="battle", from_="1941-06-22", to="1945-05-08", note="Slag med trefninger under; sjefer, styrker, tap og forløp dag for dag for de store slagene"),
               ]),
     sources=SOURCES,
     units=list(units.values()),

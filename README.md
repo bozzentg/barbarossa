@@ -7,6 +7,7 @@ Webapplikasjon og database som viser østfronten fra Operasjon Barbarossa (22.06
 - **Tidsavhengig datamodell.** Navn, sjefer, underlagt-forhold og posisjoner har gyldighetsperioder. API-et beregner tilstanden for hver dag og interpolerer mellom kjente punkter.
 - **Våpen og materiell.** Faktisk beholdning (f.eks. stridsvogner per type) holdes adskilt fra autorisert oppsett (KStN). Alt summeres oppover i kommandokjeden.
 - **Kildesporing.** Alle data har sikkerhetsgrad, presisjon og kildehenvisning, med et register over arkivbestander i Tyskland, Østerrike, Romania, USA og Russland.
+- **Slag i flere nivåer.** Under fanen «Slag» går man fra operasjon via slag til enkelttrefninger (for eksempel Kursk → Prokhorovka). Hvert stort slag har sjefer og styrker på begge sider, tap med kilde for hvert tall og et klikkbart forløp dag for dag. Trefninger har eget kartmerke (kryssede sverd).
 - **Engelsk og norsk.** Engelsk er standardspråk; norsk velges med EN/NO-knappen øverst til høyre (huskes i nettleseren, eller `?lang=nb` i adressen). Tyske avdelingsnavn er originalnavn og vises likt på begge språk.
 
 > **English:** A web app and database showing the Eastern Front day by day from Operation Barbarossa (22 June 1941) to Germany's surrender (8 May 1945), from the German side. Timeline map with NATO symbols, battles with phase sketches, a drill-down order of battle from army group to squad, and each division's weapons and tanks (actual holdings kept separate from authorized KStN establishments). The interface and all data texts are in English by default, with Norwegian as an option. The documentation in this repository is in Norwegian.
@@ -51,15 +52,15 @@ Webappen finner selv ut om API-et er tilgjengelig. Hvis ikke, bruker den `data/s
 
 ```
 api/            FastAPI, loader (JSON/CSV/GeoJSON), CLI, tester
-db/migrations/  001_core.sql (PostgreSQL), 002_postgis.sql (romlige kolonner + GIS-visninger), 003_equipment.sql (materiell), 004_i18n.sql (engelske tekstfelt)
-data/build/     Kildemoduler: slagorden, armeer, hendelser, frontlinjer, kilder, materiell, engelske oversettelser (i18n_en.py)
+db/migrations/  001_core.sql (PostgreSQL), 002_postgis.sql (romlige kolonner + GIS-visninger), 003_equipment.sql (materiell), 004_i18n.sql (engelske tekstfelt), 005_event_detail.sql (slaghierarki, sjefer, tall, forløp)
+data/build/     Kildemoduler: slagorden, armeer, hendelser, trefninger og slagdetaljer, frontlinjer, kilder, materiell, engelske oversettelser
 data/seed/      Kanonisk datasett (bygges med data/build/build_seed.py)
 web/            Vite-app: kart (d3-geo), symboler (milsymbol), tidslinje, slagorden, paneler, språk (src/i18n.js)
 infra/nginx/    Reverse proxy for web + /api
 docs/           Arkitektur, datamodell, kilder, import, veikart
 ```
 
-## Datastatus (v0.3.0)
+## Datastatus (v0.4.0)
 
 | Nivå | Dekning |
 |---|---|
@@ -68,7 +69,7 @@ docs/           Arkitektur, datamodell, kilder, import, veikart
 | Divisjoner | Full slagorden 22.06.1941 (139 divisjoner, også rumenske; 144 med senere allierte kontingenter); utvalgte panserdivisjoner til høsten 1941 |
 | Regimenter | Regimentsnumre for 36 divisjoner + 7. Panzer-Division |
 | Kompani → lag | Demonstrert for IR 135 (45. ID, Brest) som KStN-mal |
-| Hendelser | 59 slag og operasjoner 1941–45 med beskrivelse, utfall og deltakere; 42 faseskisser fordelt på 28 av dem |
+| Hendelser | 59 slag og operasjoner 1941–45 med beskrivelse, utfall og deltakere; 42 faseskisser fordelt på 28 av dem. 35 trefninger lagt under sine slag. 19 store slag har sjefer, styrker og tap per side (med kilde per tall) og forløp dag for dag |
 | Frontlinjer | 32 nøkkeldatoer, skjematiske og interpolert dag for dag |
 | Våpen og materiell | **Faktisk:** stridsvogner etter type, panserbiler og selvdrevet skyts for 17 panserdivisjoner 22.06.1941. **Autorisert (KStN):** personell, artilleri, infanteriskyts, panservern, bombekastere, MG, kjøretøy og hestespann for infanteri- og panserdivisjoner, med avvik per divisjon. Summeres automatisk for korps, armeer og armégrupper |
 | Språk | Alle tekster i grensesnittet og datainnholdet (slag, faser, skjebner, materiell, kilder, bynavn) finnes på engelsk og norsk |

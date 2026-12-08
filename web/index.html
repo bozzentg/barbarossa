@@ -33,10 +33,16 @@
 <main class="stage">
   <aside class="panel left" id="left" data-i18n-attr="aria-label:treeTitle" aria-label="Order of battle">
     <div class="panel-head">
-      <h2><span data-i18n="treeTitle">Order of battle</span> <button class="btn ghost small narrow-only" id="btnTreeClose" data-i18n="close" data-i18n-attr="aria-label:treeCloseAria" aria-label="Close the order of battle">Close</button></h2>
+      <h2><span class="tabs" role="tablist">
+          <button role="tab" class="tab" id="tabOob" aria-selected="true" aria-controls="tree" data-i18n="tabOob">Order of battle</button>
+          <button role="tab" class="tab" id="tabBattles" aria-selected="false" aria-controls="evtree" data-i18n="tabBattles">Battles</button>
+        </span>
+        <button class="btn ghost small narrow-only" id="btnTreeClose" data-i18n="close" data-i18n-attr="aria-label:treeCloseAria" aria-label="Close the order of battle">Close</button></h2>
       <input id="search" type="search" placeholder="Search unit, commander …" autocomplete="off" data-i18n-attr="placeholder:searchPh,aria-label:searchAria" aria-label="Search the order of battle">
+      <label class="chk small" id="onlyActiveWrap" hidden><input type="checkbox" id="onlyActive"> <span data-i18n="onlyActive">Only ongoing</span></label>
     </div>
     <div class="tree" id="tree" role="tree"></div>
+    <div class="tree" id="evtree" role="tree" data-i18n-attr="aria-label:battlesAria" aria-label="Battles and engagements" hidden></div>
   </aside>
 
   <section class="mapwrap" data-i18n-attr="aria-label:mapAria" aria-label="Map">

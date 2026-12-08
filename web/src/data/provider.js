@@ -26,10 +26,13 @@ function apiProvider(meta) {
       const [events, sources, cities, templates, eqTypes] = await Promise.all([get('events'), get('sources'), get('cities'), get('templates'),
         get('equipment/types')]);
       return { meta: meta.meta, counts: meta.counts, postgis: meta.postgis, sources, cities, templates, eqTypes,
-        events: events.map((e) => ({ ...e, start: e.start_day, end: e.end_day })) };
+        events: events.map((e) => ({ ...e, start: e.start_day, end: e.end_day, parent: e.parent_id })) };
     },
     async state(day) {
-      if (!stateCache.has(day)) { stateCache.set(day, get('state?date=' + day)); if (stateCache.size > 400) stateCache.delete(stateCache.keys().next().value); }
+      if (!stateCache.has(day)) {
+        stateCache.set(day, get('state?date=' + day).then((s) => ({ ...s, events: s.events.map((e) => ({ ...e, start: e.start_day, end: e.end_day, parent: e.parent_id })) })));
+        if (stateCache.size > 400) stateCache.delete(stateCache.keys().next().value);
+      }
       return stateCache.get(day);
     },
     async frontline(day) {
@@ -53,7 +56,12 @@ function apiProvider(meta) {
     },
     async event(id) {
       const e = await get('events/' + encodeURIComponent(id));
-      return { ...e, start: e.start_day, end: e.end_day,
+      return { ...e, start: e.start_day, end: e.end_day, parent: e.parent_id,
+        ancestors: e.ancestors || [],
+        children: (e.children || []).map((c) => ({ ...c, start: c.start_day, end: c.end_day })),
+        commanders: e.commanders || [],
+        figures: (e.figures || []).map((f) => ({ side: f.side, kind: f.kind, text: f.body, text_en: f.body_en, source: f.source_id })),
+        chronology: (e.chronology || []).map((k) => ({ date: k.day, text: k.body, text_en: k.body_en, lon: k.lon, lat: k.lat })),
         phases: e.phases.map((p) => ({ date: p.day, title: p.title, text: p.body, title_en: p.title_en, text_en: p.body_en, arrows: p.arrows, areas: p.areas })),
         participants: e.participants.map((p) => ({ unit: p.unit_id, name: p.name, name_en: p.name_en, echelon: p.echelon, type: p.unit_type, nation: p.nation })) };
     },
@@ -72,6 +80,7 @@ async function staticProvider() {
   const posBy = group([...data.positions].sort((a, b) => (a.date < b.date ? -1 : 1)), 'unit');
   const srcBy = new Map(data.sources.map((s) => [s.id, s]));
   const evBy = new Map(data.events.map((e) => [e.id, e]));
+  const evKids = group([...data.events].filter((e) => e.parent).sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0)), 'parent');
   const evByUnit = new Map();
   for (const e of data.events) for (const p of e.participants) { if (!evByUnit.has(p.unit)) evByUnit.set(p.unit, []); evByUnit.get(p.unit).push(e); }
   const nameAt = (u, day) => u.names.find((n) => inRange(day, n.valid_from, n.valid_to));
@@ -84,8 +93,8 @@ async function staticProvider() {
       return { meta: data.meta, counts: { units: data.units.length, events: data.events.length, positions: data.positions.length,
           subordinations: data.subordinations.length, frontlines: frontlines.length, sources: data.sources.length },
         postgis: false, sources: data.sources, cities: data.cities, templates: STATIC_TEMPLATES, eqTypes: data.equipment_types || [],
-        events: data.events.map(({ id, kind, importance, theatre, theatre_en, name_no, name_en, name_de, start, end, lon, lat, summary, summary_en }) =>
-          ({ id, kind, importance, theatre, theatre_en, name_no, name_en, name_de, start, end, lon, lat, summary, summary_en })) };
+        events: data.events.map(({ id, kind, importance, theatre, theatre_en, name_no, name_en, name_de, start, end, lon, lat, summary, summary_en, parent }) =>
+          ({ id, kind, importance, theatre, theatre_en, name_no, name_en, name_de, start, end, lon, lat, summary, summary_en, parent: parent || null })) };
     },
     async state(day) {
       const out = [];
@@ -104,7 +113,7 @@ async function staticProvider() {
       const active = new Set(out.map((u) => u.id));
       for (const u of out) if (u.parent && !active.has(u.parent)) u.parent = null;
       const events = data.events.filter((e) => e.start <= day && e.end >= day)
-        .map(({ id, name_no, name_en, kind, importance, start, end, lon, lat }) => ({ id, name_no, name_en, kind, importance, start, end, lon, lat }))
+        .map(({ id, name_no, name_en, kind, importance, start, end, lon, lat, parent }) => ({ id, name_no, name_en, kind, importance, start, end, lon, lat, parent: parent || null }))
         .sort((a, b) => a.importance - b.importance);
       return { date: day, units: out, events };
     },
@@ -133,7 +142,16 @@ async function staticProvider() {
     async event(id) {
       const e = evBy.get(id);
       if (!e) throw new Error('Unknown event');
-      return { ...e, sources: e.sources.map((s) => srcBy.get(s)).filter(Boolean),
+      const ancestors = [];
+      for (let p = evBy.get(e.parent), n = 0; p && n < 10; p = evBy.get(p.parent), n++) ancestors.unshift({ id: p.id, name_no: p.name_no, name_en: p.name_en, kind: p.kind });
+      const children = (evKids.get(id) || []).map((c) => ({ id: c.id, name_no: c.name_no, name_en: c.name_en, kind: c.kind, importance: c.importance,
+        start: c.start, end: c.end, lon: c.lon, lat: c.lat, n_children: (evKids.get(c.id) || []).length }));
+      const sideOrder = (x) => (x.side === 'axis' ? 0 : 1);
+      return { ...e, ancestors, children, parent: e.parent || null,
+        commanders: [...(e.commanders || [])].sort((a, b) => sideOrder(a) - sideOrder(b)),
+        figures: [...(e.figures || [])].sort((a, b) => (a.kind === b.kind ? sideOrder(a) - sideOrder(b) : a.kind === 'strength' ? -1 : 1)),
+        chronology: e.chronology || [],
+        sources: e.sources.map((s) => srcBy.get(s)).filter(Boolean),
         participants: e.participants.map((p) => { const u = units.get(p.unit); const n = u && (nameAt(u, e.start) || firstName(u));
           return { unit: p.unit, name: n ? n.name : p.unit, name_en: n?.name_en || null, echelon: u?.echelon, type: u?.type, nation: u?.nation }; }) };
     },

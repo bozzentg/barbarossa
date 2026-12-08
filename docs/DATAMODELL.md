@@ -11,8 +11,11 @@ Alle gyldighetsperioder er halvåpne: `[fra, til)`. `til` er første dag det **i
 | `unit_commander` | `unit_id`, `valid`, `name` | Sjefer over tid |
 | `subordination` | `unit_id`, `parent_id`, `valid`, `kind`, `confidence`, `source_id` | Én overordnet per dag (eksklusjonsbegrensning) |
 | `position` | `unit_id`, `day`, `lon`, `lat`, `status`, `precision`, `hold_days`, `source_id` | Glisne kjente punkter. `status` ∈ attack, defend, retreat, encircled, destroyed, reserve. `precision` ∈ exact, approx, schematic |
-| `event` | `id`, `kind`, `importance`, `start_day`, `end_day`, `lon`, `lat`, tekstfelt | Slag og operasjoner. Navn på norsk, tysk og russisk |
+| `event` | `id`, `kind`, `importance`, `start_day`, `end_day`, `lon`, `lat`, `parent_id`, tekstfelt | Slag, operasjoner og trefninger (`kind` = engagement). `parent_id` gir hierarkiet operasjon → slag → trefning (migrering 005). Navn på norsk, engelsk, tysk og russisk |
 | `event_phase` | `event_id`, `seq`, `day`, `title`, `body`, `arrows` (jsonb), `areas` (jsonb) | Skisser: piler `{side:'de'\|'su', coords:[[lon,lat],…]}`, områder `{kind:'pocket'\|'siege', coords:[…]}` |
+| `event_commander` | `event_id`, `side` ∈ axis, soviet, `name`, `role`, `role_en` | Sjefer per side i slaget |
+| `event_figure` | `event_id`, `side`, `kind` ∈ strength, losses, `body`, `body_en`, `source_id` | Styrke og tap som tekst, med kilde **per tall**. Tekst fordi kildene ofte oppgir spenn og forbehold |
+| `event_chronology` | `event_id`, `day`, `body`, `body_en`, `lon`, `lat` | Forløp dag for dag. Punkter med sted nummereres på kartet |
 | `event_participant` | `event_id`, `unit_id`, `side`, `role` | Deltakende avdelinger |
 | `frontline` | `day`, `segments` (jsonb), `precision` | Nøkkeldatoer for frontlinjen |
 | `source`, `unit_source`, `event_source` | | Kilderegister. `role` ∈ used (brukt), pointer (arkivbestand til verifisering), reference (litteratur) |
@@ -43,7 +46,12 @@ PostGIS-migreringen legger til `geom`-kolonner (Point 4326) og visningene `gis_f
   "positions": [{"unit": "k-xxxix", "date": "1941-06-24", "lon": 25.28, "lat": 54.69, "status": "attack", "precision": "schematic", "hold_days": null, "source": "..."}],
   "events": [{"id": "kursk", "kind": "battle", "importance": 1, "start": "1943-07-05", "end": "1943-07-16", "lon": 36.2, "lat": 51.7,
               "name_no": "...", "summary": "...", "description": "...", "participants": [{"unit": "aok9", "side": "axis"}],
-              "phases": [{"date": "1943-07-05", "title": "...", "text": "...", "arrows": [...], "areas": [...]}], "sources": ["drzw"]}],
+              "phases": [{"date": "1943-07-05", "title": "...", "text": "...", "arrows": [...], "areas": [...]}], "sources": ["drzw"],
+              "parent": null,
+              "commanders": [{"side": "soviet", "name": "Konstantin Rokossovskij", "role": "Sentralfronten", "role_en": "Central Front"}],
+              "figures": [{"side": "axis", "kind": "strength", "text": "780 900 mann ...", "text_en": "780,900 men ...", "source": "wiki-citadel"}],
+              "chronology": [{"date": "1943-07-12", "text": "...", "text_en": "...", "lon": 36.73, "lat": 51.04}]},
+             {"id": "prokhorovka-1943", "kind": "engagement", "importance": 3, "parent": "kursk", "...": "..."}],
   "frontlines": [{"date": "1941-06-22", "segments": [[[lon, lat], ...], ...], "precision": "schematic"}],
   "cities": [{"name": "Kyiv", "alt": "Kiev", "lon": 30.52, "lat": 50.45, "rank": 1}],
   "equipment_types": [{"id": "pz38t", "category": "stridsvogn", "name": "Panzer 38(t)", "caliber_mm": 37}],

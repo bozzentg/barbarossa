@@ -33,7 +33,7 @@ async def lifespan(_app):
     db.close()
 
 
-app = FastAPI(title="Barbarossa API", version="0.3.0", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
+app = FastAPI(title="Barbarossa API", version="0.4.0", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
               description="Østfronten 1941–45 dag for dag: tidsavhengig slagorden, posisjoner, hendelser og kilder.")
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("CORS_ORIGINS", "*").split(","), allow_methods=["GET", "POST"],
@@ -110,7 +110,7 @@ def state(date_: str = Query(..., alias="date")):
     with db.conn() as c:
         rows = c.execute(STATE_SQL, {"day": day}).fetchall()
         active_parent = {r["id"] for r in rows}
-        events = c.execute("""SELECT id, name_no, name_en, kind, importance, start_day, end_day, lon, lat FROM event
+        events = c.execute("""SELECT id, name_no, name_en, kind, importance, start_day, end_day, lon, lat, parent_id FROM event
                               WHERE start_day <= %s AND end_day >= %s ORDER BY importance, start_day""", (day, day)).fetchall()
     units = []
     for r in rows:
@@ -172,8 +172,8 @@ def unit_detail(uid: str):
 # ------------------------------------------------------------------ hendelser
 @app.get("/api/events")
 def events(from_: str | None = Query(None, alias="from"), to: str | None = None, q: str | None = None):
-    sql = ("SELECT id, kind, importance, theatre, theatre_en, name_no, name_en, name_de, start_day, end_day, lon, lat, summary, summary_en "
-           "FROM event WHERE true")
+    sql = ("SELECT id, kind, importance, theatre, theatre_en, name_no, name_en, name_de, start_day, end_day, lon, lat, summary, summary_en, "
+           "parent_id FROM event WHERE true")
     args: list = []
     if from_:
         sql += " AND end_day >= %s"
@@ -203,6 +203,19 @@ def event_detail(eid: str):
                  ORDER BY array_position(ARRAY['command','army_group','army','corps','division','brigade','regiment'], u.echelon)""",
                                       (e["start_day"], eid)).fetchall()
         e["sources"] = c.execute("SELECT s.* FROM source s JOIN event_source es ON es.source_id=s.id WHERE es.event_id=%s", (eid,)).fetchall()
+        # drill-down: overordnede (fra toppen), underordnede, sjefer, tall og forløp
+        e["ancestors"] = c.execute("""WITH RECURSIVE up AS (
+                    SELECT id, parent_id, name_no, name_en, kind, 1 AS depth FROM event WHERE id=(SELECT parent_id FROM event WHERE id=%s)
+                    UNION ALL SELECT p.id, p.parent_id, p.name_no, p.name_en, p.kind, up.depth + 1 FROM event p JOIN up ON p.id=up.parent_id
+                    WHERE up.depth < 10)
+                 SELECT id, name_no, name_en, kind FROM up ORDER BY depth DESC""", (eid,)).fetchall()
+        e["children"] = c.execute("""SELECT id, name_no, name_en, kind, importance, start_day, end_day, lon, lat,
+                    (SELECT count(*) FROM event g WHERE g.parent_id=e.id) AS n_children
+                 FROM event e WHERE parent_id=%s ORDER BY start_day, id""", (eid,)).fetchall()
+        e["commanders"] = c.execute("SELECT side, name, role, role_en FROM event_commander WHERE event_id=%s ORDER BY side, seq", (eid,)).fetchall()
+        e["figures"] = c.execute("""SELECT side, kind, body, body_en, source_id FROM event_figure WHERE event_id=%s
+                                    ORDER BY kind DESC, side, seq""", (eid,)).fetchall()
+        e["chronology"] = c.execute("SELECT day, body, body_en, lon, lat FROM event_chronology WHERE event_id=%s ORDER BY day, seq", (eid,)).fetchall()
     return e
 
 
