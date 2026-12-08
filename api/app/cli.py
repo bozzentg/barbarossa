@@ -70,6 +70,10 @@ def main(argv=None) -> int:
     if a.cmd == "wikidata":
         cmd_wikidata(a.file)
         return 0
+    if a.cmd == "load":  # databasen må ha tabellene til den nye koden før lasting
+        applied = db.migrate()
+        if applied:
+            print("Migrert først:", applied)
     with psycopg.connect(db.DATABASE_URL, row_factory=dict_row) as c, c.cursor() as cur:
         if a.cmd == "load":
             counts = loader.load_file(cur, a.file, mode="replace" if a.replace else "merge")

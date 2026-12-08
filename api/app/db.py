@@ -43,6 +43,8 @@ def migrate(url: str | None = None) -> list[str]:
     """Kjør SQL-filer i rekkefølge. Filer merket «-- requires: postgis» hoppes over hvis PostGIS mangler."""
     applied: list[str] = []
     with psycopg.connect(url or DATABASE_URL, autocommit=True) as c:
+        # én migrering om gangen: API-et starter flere arbeidere, og CLI-en kan kjøre samtidig
+        c.execute("SELECT pg_advisory_lock(19410622)")
         c.execute("CREATE TABLE IF NOT EXISTS schema_migrations (name text PRIMARY KEY, applied_at timestamptz DEFAULT now(), skipped boolean DEFAULT false)")
         done = {r[0] for r in c.execute("SELECT name FROM schema_migrations WHERE NOT skipped")}
         has_postgis = c.execute("SELECT count(*) FROM pg_available_extensions WHERE name='postgis'").fetchone()[0] > 0
