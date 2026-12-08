@@ -5,6 +5,8 @@
 - [x] v0.2 – våpen og materiell per divisjon (faktiske stridsvogntall og KStN-oppsett), summert oppover.
 - [x] v0.3 – engelsk som standardspråk med norsk som valg, i grensesnitt, API og datainnhold.
 - [x] v0.4 – slag i flere nivåer: 35 trefninger, sjefer, styrker og tap med kilde per tall, og forløp dag for dag for 19 store slag.
+- [x] v0.6 – stridsvogner etter type på tyske rapportdatoer (Panther, Tiger, stormkanoner, panserjagere) og sovjetisk panser per klasse; Luftwaffe med luftflåtene på kartet (fiolett, «LW») og egen statistikk mot sovjetisk flyvåpen; SS-avdelinger merket med svart ramme og «SS»; våpenkatalog med 99 typer for begge sider til 1945 med lenker til Wikipedia.
+- [x] v0.5.2 – sikkerhetsgjennomgang før publisering på internett (CSP, rate limiting, import av som standard, herdet Docker-oppsett).
 - [x] v0.5.1 – skravering av området Tyskland og de allierte holdt, avledet av frontlinjen, med 40 lommer, brohoder og halvøyer.
 - [x] v0.5 – statistikkvisning: personell (26 datoer), stridsvogner, kanoner og fly (7 datoer) og tap per dag for hele fronten, med verdier for valgt dag og våpentypene i databasen.
 
@@ -18,14 +20,15 @@
 - [ ] KStN-oppsett for motoriserte divisjoner, bergjeger-, lette, sikrings-, kavaleri- og SS-divisjoner samt divisjoner av senere bølger.
 - [ ] Stridsvognstatus per måned 1941–45 (Generalinspekteur der Panzertruppen), inkludert Sturmgeschütz-avdelinger og Tiger-bataljoner.
 - [ ] Tap og påfyll per divisjon (materiell).
-- [ ] Statistikk: månedlige tyske tap (OKH-meldinger), tysk materiell på østfronten per måned (Generalinspekteur der Panzertruppen, Luftwaffe-styrkemeldinger) og kontroll av tabell C mot boken.
+- [ ] Statistikk: månedlige tyske tap (OKH-meldinger), tysk materiell på østfronten per måned (Generalinspekteur der Panzertruppen; i dag 6 rapportdatoer), Luftwaffe-styrkemeldinger for 1942–43 (Generalquartiermeister) og kontroll av tabell C mot boken.
+- [ ] Fliegerkorps og Fliegerdivisionen under luftflåtene, og faktisk baseområde i stedet for skjematisk plassering ved armégruppen.
 - [ ] Flere trefninger og detaljer for de resterende slagene (Uman, Demjansk, Rzjev, Blau, Kaukasus, Krim, Kurland m.fl.), og sidehenvisninger til DRZW/Glantz i stedet for Wikipedia der det er mulig.
 
-## v0.6 – sovjetisk side
+## v0.7 – sovjetisk side
 - [ ] Fronter og armeer (Glantz' slagordener; Boevoj sostav Sovetskoj armii) med samme tidsmodell, vist som fiendtlige symboler (rød ramme).
 - [ ] Pamjat naroda / TsAMO-kart som kilde.
 
-## v0.7 – verktøy
+## v0.8 – verktøy
 - [ ] Redigeringsgrensesnitt med innlogging og godkjenningsflyt (forslag → kontroll → publisert).
 - [ ] Versjonering og «hvem endret hva» per rad.
 - [ ] Engelsk og tysk grensesnitt.

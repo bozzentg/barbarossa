@@ -199,3 +199,19 @@ def test_frontline_areas(client):
     assert {"Courland", "Festung Breslau", "Samland and Königsberg"} <= names
     assert all(a["side"] in ("axis", "su") and a["coords"][0] == a["coords"][-1] for a in f["prev"]["areas"])
     assert client.get("/api/frontline", params={"date": "1941-06-22"}).json()["prev"]["areas"] == []
+
+
+@needs_db
+def test_air_force_and_catalogue(client):
+    s = client.get("/api/state", params={"date": "1943-07-05"}).json()
+    lw = {u["id"]: u for u in s["units"] if u["branch"] == "Luftwaffe"}
+    assert lw["lf6"]["support"] == "hgr-mitte" and lw["lf4"]["support"] == "hgr-don" and lw["lf6"]["parent"] == "okl"
+    assert lw["lf6"]["name"] == "Luftflotte 6" and "lf2" not in lw  # Luftflotte 2 forlot østfronten i november 1941
+    assert {u["id"] for u in s["units"] if u["branch"] == "Waffen-SS"} == set()  # SS-divisjonene er bare kartlagt i 1941
+    d = client.get("/api/units/lf4").json()
+    assert [x["supported_id"] for x in d["supports"]] == ["hgr-sued", "hgr-don", "hgr-a"]
+    types = {t["id"]: t for t in client.get("/api/equipment/types").json()}
+    assert types["tiger2"]["url"].startswith("https://") and types["tiger2"]["service_from"] == 1944 and types["is2"]["side"] == "su"
+    st = client.get("/api/stats").json()["front_strength"]
+    assert any(r["side"] == "lw" and r["category"] == "aircraft" and r["date"] == "1941-06-22" and r["value"] == 2770 for r in st)
+    assert any(r["side"] == "de" and r["category"] == "de_panther" and r["date"] == "1945-04-05" and r["value"] == 544 for r in st)

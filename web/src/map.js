@@ -3,7 +3,7 @@ import { geoConicConformal, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom as d3zoom, zoomIdentity } from 'd3-zoom';
 import { feature, mesh } from 'topojson-client';
-import { symbolDef } from './symbols.js';
+import { symbolDef, markOf } from './symbols.js';
 import { burstPath, swordsPath } from './evicons.js';
 import { echRank } from './data/temporal.js';
 import { AXIS_SPHERE, SWEDEN, SWITZERLAND, controlFor } from './data/control.js';
@@ -39,7 +39,7 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
   const land = feature(basemap, basemap.objects.land), lakes = feature(basemap, basemap.objects.lakes),
     rivers = feature(basemap, basemap.objects.rivers), borders = mesh(basemap, basemap.objects.borders);
   let T = zoomIdentity, W = 0, H = 0;
-  let state = { units: [], threshold: 'auto', selected: null, front: null, events: [], eventGfx: null, selEvent: null, evDetail: null, day: null, showFront: true, showEvents: true };
+  let state = { units: [], threshold: 'auto', selected: null, front: null, events: [], eventGfx: null, selEvent: null, evDetail: null, day: null, showFront: true, showEvents: true, showAir: true };
   const handlers = { unit: () => {}, event: () => {} };
 
   function fit() {
@@ -71,7 +71,7 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
     ctrlKey = key;
     mask.select('.m-su').attr('d', suD); mask.select('.m-ax').attr('d', axD); mask.select('.m-sua').attr('d', suaD);
   }
-  const z = d3zoom().scaleExtent([0.6, 600]).on('zoom', (ev) => { T = ev.transform; zoomG.attr('transform', T); hatch.setAttribute('patternTransform', `scale(${1 / T.k}) rotate(45)`); schedule(); });
+  const z = d3zoom().scaleExtent([0.6, 600]).on('zoom', (ev) => { T = ev.transform; tipEl.hidden = true; zoomG.attr('transform', T); hatch.setAttribute('patternTransform', `scale(${1 / T.k}) rotate(45)`); schedule(); });
   svg.call(z).on('dblclick.zoom', null);
   const P = (lon, lat) => { const p = proj([lon, lat]); return [T.applyX(p[0]), T.applyY(p[1])]; };
   const line = (coords) => 'M' + coords.map((c) => P(c[0], c[1]).map((v) => v.toFixed(1)).join(',')).join('L');
@@ -177,20 +177,24 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
     const maxR = echRank(state.threshold === 'auto' ? autoEchelon(T.k) : state.threshold);
     const scale = T.k < 1.5 ? 0.72 : T.k < 3 ? 0.85 : 1;
     const frag = document.createDocumentFragment();
-    const list = state.units.filter((u) => u.p && (echRank(u.echelon) <= maxR || u.id === state.selected))
+    const tags = []; // SS/LW-merkelapper tegnes øverst, så de ikke skjules av andre symboler
+    const list = state.units.filter((u) => u.p && (echRank(u.echelon) <= maxR || u.id === state.selected) && (state.showAir || markOf(u) !== 'lw'))
       .sort((a, b) => echRank(b.echelon) - echRank(a.echelon));
     for (const u of list) {
       const [x, y] = P(u.p.lon, u.p.lat);
       if (x < -40 || y < -40 || x > W + 40 || y > H + 40) continue;
       const d = symbolDef(defs, u, scale);
       const g = document.createElementNS(NS, 'g');
-      const derived = u.p.mode === 'derived' || u.p.mode === 'centroid';
-      g.setAttribute('class', 'u' + (derived ? ' derived' : '') + (state.selected === u.id ? ' sel' : ''));
+      const derived = u.p.mode === 'derived' || u.p.mode === 'centroid' || u.p.mode === 'support';
+      const mk = markOf(u);
+      g.setAttribute('class', 'u' + (derived ? ' derived' : '') + (mk ? ' mk-' + mk : '') + (state.selected === u.id ? ' sel' : ''));
       g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`);
       let s = `<circle class="ring" r="${Math.max(d.w, d.h) / 2 + 4}"/>`;
       s += `<use href="#${d.id}" x="${-d.ax}" y="${-d.ay}" width="${d.w}" height="${d.h}"/>`;
       if (u.p.status === 'encircled') s += `<circle class="enc" r="${Math.max(d.w, d.h) / 2 + 6}"/>`;
       if (u.p.status === 'destroyed') s += `<path class="x" d="M${-d.w / 2},${-d.h / 2 + 4}L${d.w / 2},${d.h / 2}M${d.w / 2},${-d.h / 2 + 4}L${-d.w / 2},${d.h / 2}"/>`;
+      // merkelapp for Waffen-SS og Luftwaffe til venstre for symbolet
+      if (mk) tags.push(`<g class="tag tag-${mk}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><g transform="translate(${(-d.ax - (mk === 'ss' ? 19 : 21)).toFixed(1)},-5.5)"><rect width="${mk === 'ss' ? 17 : 19}" height="11" rx="2"/><text x="${mk === 'ss' ? 8.5 : 9.5}" y="8.6">${mk === 'ss' ? 'SS' : 'LW'}</text></g></g>`);
       if (labelVisible(u)) s += `<text x="${d.w - d.ax + 3}" y="4">${h(u.short || u.name)}</text>`;
       g.innerHTML = s;
       g.addEventListener('click', (ev) => { ev.stopPropagation(); handlers.unit(u.id); });
@@ -200,10 +204,12 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
       frag.appendChild(g);
     }
     unitg.appendChild(frag);
+    if (tags.length) unitg.insertAdjacentHTML('beforeend', `<g class="tags">${tags.join('')}</g>`);
   }
 
   function showTip(ev, u) {
-    tipEl.innerHTML = `<b>${h(u.name)}</b>${u.commander ? h(u.commander) + '<br>' : ''}${h(tm('status', u.p.status))} · ${h(tm('mode', u.p.mode))}` +
+    const supName = u.support ? state.units.find((x) => x.id === u.support)?.name : null;
+    tipEl.innerHTML = `<b>${h(u.name)}</b>${u.commander ? h(u.commander) + '<br>' : ''}${supName ? h(t('tipSupport', supName)) : `${h(tm('status', u.p.status))} · ${h(tm('mode', u.p.mode))}`}` +
       (u.tanks ? `<br>${h(t('tipTanks', u.tanks, longDate(u.tanksDate)))}` : '');
     tipEl.hidden = false; moveTip(ev);
   }

@@ -2,7 +2,7 @@
  "meta": {
   "name": "Barbarossa – østfronten dag for dag",
   "name_en": "Barbarossa – the Eastern Front day by day",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "period": {
    "start": "1941-06-22",
    "end": "1945-05-08"
@@ -71,6 +71,20 @@
     "to": "1945-05-08",
     "note": "Samlet personell på 26 datoer, materiell på 7 datoer og tap per kvartal/år for hele østfronten",
     "note_en": "Total personnel on 26 dates, equipment on 7 dates and losses per quarter/year for the whole Eastern Front"
+   },
+   {
+    "level": "air",
+    "from_": "1941-06-22",
+    "to": "1945-05-08",
+    "note": "Luftflåtene i øst med sjefer (skjematisk plassert ved armégruppen de støttet); fly i øst på 5 datoer og fordeling på roller 1941 og 1945",
+    "note_en": "The air fleets in the East with commanders (placed schematically at the army group they supported); aircraft in the East on 5 dates and their split by role in 1941 and 1945"
+   },
+   {
+    "level": "armour",
+    "from_": "1941-06-22",
+    "to": "1945-05-08",
+    "note": "Tyske stridsvogner og stormkanoner per type på 6 datoer; sovjetiske per klasse på 7 datoer; våpenkatalog med 63 nye typer og lenker",
+    "note_en": "German tanks and assault guns by type on 6 dates; Soviet by class on 7 dates; weapons catalogue with 63 new types and links"
    }
   ],
   "languages": [
@@ -1014,6 +1028,90 @@
    "note": "Rüdiger Overmans' tall for tyske militære døde på østfronten per år.",
    "note_en": "Rüdiger Overmans' figures for German military dead on the Eastern Front by year.",
    "title_en": null
+  },
+  {
+   "id": "murray-1983",
+   "kind": "book",
+   "role": "used",
+   "title": "Williamson Murray: Strategy for Defeat. The Luftwaffe 1933–1945 (Air University Press 1983)",
+   "title_en": "Williamson Murray: Strategy for Defeat. The Luftwaffe 1933–1945 (Air University Press, 1983)",
+   "archive": null,
+   "signature": null,
+   "url": "https://www.ibiblio.org/hyperwar/AAF/AAF-Luftwaffe/AAF-Luftwaffe-3.html",
+   "note": "Fly i øst 22.06.1941 (2770), sommeren 1942 (ca. 2750), juni og juli 1944 (2085 og 1760); tabell XIII: snittlig styrke per type juni–november 1941.",
+   "note_en": "Aircraft in the East on 22 June 1941 (2,770), summer 1942 (about 2,750), June and July 1944 (2,085 and 1,760); table XIII: average strength by type June–November 1941."
+  },
+  {
+   "id": "ww2weapons-lw-1945",
+   "kind": "web",
+   "role": "used",
+   "title": "WW2 Weapons: Luftwaffe Orders of Battle 10. januar 1945",
+   "title_en": "WW2 Weapons: Luftwaffe Orders of Battle, 10 January 1945",
+   "archive": null,
+   "signature": null,
+   "url": "https://ww2-weapons.com/luftwaffe-orders-of-battle-january-1945/",
+   "note": "Luftflotte 1, 4 og 6 per gruppe. Summene er regnet ut her (2030 fly, 1604 operative). Siden oppgir Price, Parsons og Piekalkiewicz som litteratur.",
+   "note_en": "Luftflotten 1, 4 and 6 by group. The totals are summed here (2,030 aircraft, 1,604 serviceable). The page lists Price, Parsons and Piekalkiewicz as literature."
+  },
+  {
+   "id": "panzerworld-panzerlage",
+   "kind": "web",
+   "role": "used",
+   "title": "Panzerworld: Panzerlage (beholdning per armégruppe) 30.11.1944–5.4.1945",
+   "title_en": "Panzerworld: Panzerlage (inventory by army group), 30 Nov 1944 – 5 Apr 1945",
+   "archive": null,
+   "signature": null,
+   "url": "https://panzerworld.com/german-armor-inventory-army-groups",
+   "note": "Transkripsjon av «Bestandsmeldungen über gepanzerte Kraftfahrzeuge» (BArch RH 3/368) og «Panzerlage Stand 5.4.45» (TsAMO 500-12450-183). Østfronten = armégruppene i øst, summert her; total beholdning (operative + verksted + underveis).",
+   "note_en": "Transcription of «Bestandsmeldungen über gepanzerte Kraftfahrzeuge» (BArch RH 3/368) and «Panzerlage Stand 5.4.45» (TsAMO 500-12450-183). Eastern Front = the eastern army groups, summed here; total on hand (ready + repair + in transit)."
+  },
+  {
+   "id": "ahf-rh10-62",
+   "kind": "web",
+   "role": "used",
+   "title": "Axis History Forum: German tanks combat strength. Eastern front vs. total (BA-MA RH 10/62; Müller-Hillebrand)",
+   "title_en": "Axis History Forum: German tanks combat strength. Eastern front vs. total (BA-MA RH 10/62; Müller-Hillebrand)",
+   "archive": null,
+   "signature": "BA-MA RH 10/62",
+   "url": "https://forum.axishistory.com/viewtopic.php?t=227538",
+   "note": "Østfronten 30.06.1943 per type fra Generalinspekteur der Panzertruppen (RH 10/62); totalen 2825 stridsvogner og 997 stormkanoner fra Müller-Hillebrand, Das Heer III. Forumsgjengivelse – bør kontrolleres mot arkivet.",
+   "note_en": "Eastern Front on 30 June 1943 by type from the Generalinspekteur der Panzertruppen (RH 10/62); the total of 2,825 tanks and 997 assault guns from Müller-Hillebrand, Das Heer III. Forum reproduction – should be checked against the archive."
+  },
+  {
+   "id": "chris-intel-afv",
+   "kind": "web",
+   "role": "used",
+   "title": "Christos Military and Intelligence Corner: Tank strength and losses – Eastern Front (2013)",
+   "title_en": "Christos Military and Intelligence Corner: Tank strength and losses – Eastern Front (2013)",
+   "archive": null,
+   "signature": null,
+   "url": "https://chris-intel-corner.blogspot.com/2013/01/tank-strength-and-losses-eastern-front.html",
+   "note": "Sovjetiske stridsvogner og selvdrevet skyts ved fronten per klasse på sju datoer, fra «Velikaja Otetsjestvennaja vojna 1941–45. Dejstvujusjtsjaja armija» via Axis History Forum (uten Stavka-reserven). Tyske stormkanoner juni 1941 (272) er forfatterens tall etter Spielberger.",
+   "note_en": "Soviet tanks and self-propelled guns at the front by class on seven dates, from «Velikaya Otechestvennaya Voina 1941–45. Deistvuyushchaya armiya» via the Axis History Forum (excluding the Stavka reserve). German assault guns in June 1941 (272) are the author's figure after Spielberger."
+  },
+  {
+   "id": "wiki-luftflotten",
+   "kind": "web",
+   "role": "used",
+   "title": "Wikipedia (en/de): Luftflotte 1, 2, 4 og 6; Oberkommando der Luftwaffe",
+   "title_en": "Wikipedia (en/de): Luftflotte 1, 2, 4 and 6; Oberkommando der Luftwaffe",
+   "archive": null,
+   "signature": null,
+   "url": "https://en.wikipedia.org/wiki/Luftflotte_4",
+   "note": "Sjefer med datoer, oppstilling og nedleggelse. Hvilken armégruppe hver luftflåte støttet er satt ut fra artiklene og er skjematisk.",
+   "note_en": "Commanders with dates, formation and disbandment. Which army group each air fleet supported is set from the articles and is schematic."
+  },
+  {
+   "id": "wiki-weapons",
+   "kind": "web",
+   "role": "reference",
+   "title": "Wikipedia: artikkel om hvert våpen (lenket i våpenkatalogen)",
+   "title_en": "Wikipedia: an article for each weapon (linked in the weapons catalogue)",
+   "archive": null,
+   "signature": null,
+   "url": "https://en.wikipedia.org/wiki/List_of_World_War_II_military_vehicles_of_Germany",
+   "note": "År i tjeneste i katalogen er året våpenet ble tatt i bruk ved troppene, ikke første bruk på østfronten.",
+   "note_en": "The year in service in the catalogue is the year the weapon entered service with the troops, not its first use on the Eastern Front."
   }
  ],
  "units": [
@@ -2612,6 +2710,224 @@
    "template": false,
    "fate_en": "Smashed at Ostrogozhsk–Rossosh in January 1943.",
    "description_en": null
+  },
+  {
+   "id": "okl",
+   "nation": "DE",
+   "branch": "Luftwaffe",
+   "echelon": "command",
+   "type": "hq",
+   "names": [
+    {
+     "valid_from": "1941-06-22",
+     "valid_to": "1945-05-09",
+     "name": "Oberkommando der Luftwaffe (OKL)",
+     "short": "OKL"
+    }
+   ],
+   "commanders": [
+    {
+     "valid_from": "1941-06-22",
+     "valid_to": "1945-04-24",
+     "name": "Reichsmarschall Hermann Göring"
+    },
+    {
+     "valid_from": "1945-04-26",
+     "valid_to": "1945-05-09",
+     "name": "GFM Robert Ritter von Greim"
+    }
+   ],
+   "archive_ref": "BArch RL 2",
+   "description": "Luftwaffens overkommando. Luftflåtene på østfronten sto under OKL, ikke under Hærens kommando, og samarbeidet med armégruppene.",
+   "fate": null,
+   "confidence": "high",
+   "sources": [
+    "wiki-luftflotten"
+   ],
+   "template": false,
+   "fate_en": null,
+   "description_en": "Supreme command of the Luftwaffe. The air fleets on the Eastern Front came under OKL, not the Army command, and cooperated with the army groups."
+  },
+  {
+   "id": "lf1",
+   "nation": "DE",
+   "branch": "Luftwaffe",
+   "echelon": "army",
+   "type": "air",
+   "names": [
+    {
+     "valid_from": "1941-06-22",
+     "valid_to": "1945-04-16",
+     "name": "Luftflotte 1",
+     "short": "Lfl 1"
+    },
+    {
+     "valid_from": "1945-04-16",
+     "valid_to": "1945-05-09",
+     "name": "Luftwaffenkommando Kurland",
+     "short": "LwKdo Kurland"
+    }
+   ],
+   "commanders": [
+    {
+     "valid_from": "1941-06-22",
+     "valid_to": "1943-06-12",
+     "name": "GenOberst Alfred Keller"
+    },
+    {
+     "valid_from": "1943-06-12",
+     "valid_to": "1943-08-24",
+     "name": "GenOberst Günther Korten"
+    },
+    {
+     "valid_from": "1943-08-24",
+     "valid_to": "1945-04-16",
+     "name": "Gen. Kurt Pflugbeil"
+    }
+   ],
+   "archive_ref": "BArch RL 7",
+   "description": "Luftflåten i nord. Støttet Heeresgruppe Nord fra Øst-Preussen mot Leningrad, og til slutt i Kurland.",
+   "fate": null,
+   "confidence": "high",
+   "sources": [
+    "wiki-luftflotten"
+   ],
+   "template": false,
+   "fate_en": null,
+   "description_en": "The northern air fleet. Supported Army Group North from East Prussia towards Leningrad, and finally in Courland."
+  },
+  {
+   "id": "lf2",
+   "nation": "DE",
+   "branch": "Luftwaffe",
+   "echelon": "army",
+   "type": "air",
+   "names": [
+    {
+     "valid_from": "1941-06-22",
+     "valid_to": "1941-11-15",
+     "name": "Luftflotte 2",
+     "short": "Lfl 2"
+    }
+   ],
+   "commanders": [
+    {
+     "valid_from": "1941-06-22",
+     "valid_to": "1941-11-15",
+     "name": "GFM Albert Kesselring"
+    }
+   ],
+   "archive_ref": "BArch RL 7",
+   "description": "Støttet Heeresgruppe Mitte i 1941, med II. og VIII. Fliegerkorps. Flyttet til Middelhavet 15. november 1941.",
+   "fate": null,
+   "confidence": "high",
+   "sources": [
+    "wiki-luftflotten"
+   ],
+   "template": false,
+   "fate_en": null,
+   "description_en": "Supported Army Group Centre in 1941 with II and VIII Fliegerkorps. Moved to the Mediterranean on 15 November 1941."
+  },
+  {
+   "id": "lf4",
+   "nation": "DE",
+   "branch": "Luftwaffe",
+   "echelon": "army",
+   "type": "air",
+   "names": [
+    {
+     "valid_from": "1941-06-22",
+     "valid_to": "1945-04-21",
+     "name": "Luftflotte 4",
+     "short": "Lfl 4"
+    },
+    {
+     "valid_from": "1945-04-21",
+     "valid_to": "1945-05-09",
+     "name": "Luftwaffenkommando 4",
+     "short": "LwKdo 4"
+    }
+   ],
+   "commanders": [
+    {
+     "valid_from": "1941-06-22",
+     "valid_to": "1942-07-20",
+     "name": "GenOberst Alexander Löhr"
+    },
+    {
+     "valid_from": "1942-07-20",
+     "valid_to": "1943-09-04",
+     "name": "GFM Wolfram von Richthofen"
+    },
+    {
+     "valid_from": "1943-09-04",
+     "valid_to": "1944-08-18",
+     "name": "GenOberst Otto Deßloch"
+    },
+    {
+     "valid_from": "1944-08-25",
+     "valid_to": "1944-09-28",
+     "name": "Gen. Alexander Holle"
+    },
+    {
+     "valid_from": "1944-09-28",
+     "valid_to": "1945-04-21",
+     "name": "GenOberst Otto Deßloch"
+    }
+   ],
+   "archive_ref": "BArch RL 7",
+   "description": "Luftflåten i sør: Ukraina, Krim, Kaukasus og Stalingrad, senere Romania og Ungarn.",
+   "fate": null,
+   "confidence": "high",
+   "sources": [
+    "wiki-luftflotten"
+   ],
+   "template": false,
+   "fate_en": null,
+   "description_en": "The southern air fleet: Ukraine, the Crimea, the Caucasus and Stalingrad, later Romania and Hungary."
+  },
+  {
+   "id": "lf6",
+   "nation": "DE",
+   "branch": "Luftwaffe",
+   "echelon": "army",
+   "type": "air",
+   "names": [
+    {
+     "valid_from": "1942-04-01",
+     "valid_to": "1943-05-05",
+     "name": "Luftwaffenkommando Ost",
+     "short": "LwKdo Ost"
+    },
+    {
+     "valid_from": "1943-05-05",
+     "valid_to": "1945-05-09",
+     "name": "Luftflotte 6",
+     "short": "Lfl 6"
+    }
+   ],
+   "commanders": [
+    {
+     "valid_from": "1942-04-01",
+     "valid_to": "1945-04-25",
+     "name": "GFM Robert Ritter von Greim"
+    },
+    {
+     "valid_from": "1945-04-27",
+     "valid_to": "1945-05-09",
+     "name": "GenOberst Otto Deßloch"
+    }
+   ],
+   "archive_ref": "BArch RL 7",
+   "description": "Luftwaffenkommando Ost ble dannet i Smolensk i april 1942 og ble Luftflotte 6 i mai 1943. Støttet midtavsnittet (Kursk, Bagration) og til slutt Schlesien og Böhmen.",
+   "fate": null,
+   "confidence": "high",
+   "sources": [
+    "wiki-luftflotten"
+   ],
+   "template": false,
+   "fate_en": null,
+   "description_en": "Luftwaffenkommando Ost was formed at Smolensk in April 1942 and became Luftflotte 6 in May 1943. Supported the central sector (Kursk, Bagration) and finally Silesia and Bohemia."
   },
   {
    "id": "k-xxvi",
@@ -13952,6 +14268,42 @@
    "kind": "organic",
    "confidence": "medium",
    "source": "barch-rh20"
+  },
+  {
+   "unit": "lf1",
+   "parent": "okl",
+   "valid_from": "1941-06-22",
+   "valid_to": "1945-05-09",
+   "kind": "organic",
+   "confidence": "high",
+   "source": "wiki-luftflotten"
+  },
+  {
+   "unit": "lf2",
+   "parent": "okl",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-11-15",
+   "kind": "organic",
+   "confidence": "high",
+   "source": "wiki-luftflotten"
+  },
+  {
+   "unit": "lf4",
+   "parent": "okl",
+   "valid_from": "1941-06-22",
+   "valid_to": "1945-05-09",
+   "kind": "organic",
+   "confidence": "high",
+   "source": "wiki-luftflotten"
+  },
+  {
+   "unit": "lf6",
+   "parent": "okl",
+   "valid_from": "1942-04-01",
+   "valid_to": "1945-05-09",
+   "kind": "organic",
+   "confidence": "high",
+   "source": "wiki-luftflotten"
   },
   {
    "unit": "k-xxvi",
@@ -44801,6 +45153,9 @@
    "caliber_mm": null,
    "description": "Autorisert styrke (offiserer, underoffiserer, mannskaper og tjenestemenn).",
    "sort": 1,
+   "side": "de",
+   "service_from": null,
+   "url": null,
    "name_en": "Personnel",
    "description_en": "Authorized strength (officers, NCOs, men and officials)."
   },
@@ -44812,6 +45167,9 @@
    "caliber_mm": 7.92,
    "description": "Lett stridsvogn, to MG 13. Opprinnelig skolevogn; foreldet i 1941.",
    "sort": 10,
+   "side": "de",
+   "service_from": 1934,
+   "url": "https://en.wikipedia.org/wiki/Panzer_I",
    "name_en": "Panzer I",
    "description_en": "Light tank, two MG 13. Originally a training vehicle; obsolete by 1941."
   },
@@ -44823,6 +45181,9 @@
    "caliber_mm": 20,
    "description": "Lett stridsvogn med 2 cm KwK 30/38. Brukt til oppklaring.",
    "sort": 11,
+   "side": "de",
+   "service_from": 1936,
+   "url": "https://en.wikipedia.org/wiki/Panzer_II",
    "name_en": "Panzer II",
    "description_en": "Light tank with 2 cm KwK 30/38. Used for reconnaissance."
   },
@@ -44834,6 +45195,9 @@
    "caliber_mm": 37,
    "description": "Middels stridsvogn med 3,7 cm KwK 36 L/45.",
    "sort": 12,
+   "side": "de",
+   "service_from": 1937,
+   "url": "https://en.wikipedia.org/wiki/Panzer_III",
    "name_en": "Panzer III (3.7 cm)",
    "description_en": "Medium tank with 3.7 cm KwK 36 L/45."
   },
@@ -44845,6 +45209,9 @@
    "caliber_mm": 50,
    "description": "Middels stridsvogn med 5 cm KwK 38 L/42. Hovedstridsvogn i 1941.",
    "sort": 13,
+   "side": "de",
+   "service_from": 1940,
+   "url": "https://en.wikipedia.org/wiki/Panzer_III",
    "name_en": "Panzer III (5 cm)",
    "description_en": "Medium tank with 5 cm KwK 38 L/42. The main battle tank of 1941."
   },
@@ -44856,6 +45223,9 @@
    "caliber_mm": 75,
    "description": "Støttestridsvogn med kort 7,5 cm kanon, først og fremst for sprenggranat.",
    "sort": 14,
+   "side": "de",
+   "service_from": 1937,
+   "url": "https://en.wikipedia.org/wiki/Panzer_IV",
    "name_en": "Panzer IV",
    "description_en": "Support tank with short 7.5 cm gun, mainly for high-explosive fire."
   },
@@ -44867,6 +45237,9 @@
    "caliber_mm": 37,
    "description": "Tsjekkoslovakisk LT vz. 35 med 3,7 cm kanon. Bare i 6. Panzer-Division.",
    "sort": 15,
+   "side": "de",
+   "service_from": 1939,
+   "url": "https://en.wikipedia.org/wiki/Panzer_35(t)",
    "name_en": "Panzer 35(t)",
    "description_en": "Czechoslovak LT vz. 35 with 3.7 cm gun. Only in the 6th Panzer Division."
   },
@@ -44878,6 +45251,9 @@
    "caliber_mm": 37,
    "description": "Tsjekkoslovakisk LT vz. 38 med 3,7 cm kanon. Pålitelig, men lett pansret.",
    "sort": 16,
+   "side": "de",
+   "service_from": 1939,
+   "url": "https://en.wikipedia.org/wiki/Panzer_38(t)",
    "name_en": "Panzer 38(t)",
    "description_en": "Czechoslovak LT vz. 38 with 3.7 cm gun. Reliable but lightly armoured."
   },
@@ -44889,6 +45265,9 @@
    "caliber_mm": null,
    "description": "Kommandovogner med ekstra radio. De fleste uten hovedkanon.",
    "sort": 17,
+   "side": "de",
+   "service_from": 1938,
+   "url": "https://en.wikipedia.org/wiki/Panzerbefehlswagen",
    "name_en": "Command tanks",
    "description_en": "Command vehicles with extra radios. Most without a main gun."
   },
@@ -44900,6 +45279,9 @@
    "caliber_mm": 150,
    "description": "Tungt infanteriskyts på beltevogn (s.I.G.-Kp. 701–706).",
    "sort": 20,
+   "side": "de",
+   "service_from": 1940,
+   "url": "https://en.wikipedia.org/wiki/15_cm_sIG_33",
    "name_en": "15 cm sIG 33 on Panzer I chassis",
    "description_en": "Heavy infantry gun on a tracked chassis (s.I.G.-Kp. 701–706)."
   },
@@ -44911,6 +45293,9 @@
    "caliber_mm": null,
    "description": "Oppklarings- og sambandsvogner (Sd.Kfz. 221/222/223/231/232/247/260/261/263).",
    "sort": 30,
+   "side": "de",
+   "service_from": 1935,
+   "url": "https://en.wikipedia.org/wiki/Leichter_Panzersp%C3%A4hwagen",
    "name_en": "Armoured cars (all types)",
    "description_en": "Reconnaissance and signals vehicles (Sd.Kfz. 221/222/223/231/232/247/260/261/263)."
   },
@@ -44922,6 +45307,9 @@
    "caliber_mm": null,
    "description": "Firehjuls oppklaringsvogner med MG eller 2 cm kanon.",
    "sort": 31,
+   "side": "de",
+   "service_from": 1936,
+   "url": "https://en.wikipedia.org/wiki/Leichter_Panzersp%C3%A4hwagen",
    "name_en": "Light armoured cars Sd.Kfz. 221/222/223",
    "description_en": "Four-wheeled reconnaissance cars with MG or 2 cm gun."
   },
@@ -44933,6 +45321,9 @@
    "caliber_mm": 20,
    "description": "Åttehjuls oppklaringsvogner med 2 cm KwK.",
    "sort": 32,
+   "side": "de",
+   "service_from": 1936,
+   "url": "https://en.wikipedia.org/wiki/Schwerer_Panzersp%C3%A4hwagen",
    "name_en": "Heavy armoured cars Sd.Kfz. 231/232",
    "description_en": "Eight-wheeled reconnaissance cars with 2 cm KwK."
   },
@@ -44944,6 +45335,9 @@
    "caliber_mm": null,
    "description": "Pansret stabsvogn.",
    "sort": 33,
+   "side": "de",
+   "service_from": 1937,
+   "url": null,
    "name_en": "Sd.Kfz. 247",
    "description_en": "Armoured staff car."
   },
@@ -44955,6 +45349,9 @@
    "caliber_mm": null,
    "description": "Sambandsvogner.",
    "sort": 34,
+   "side": "de",
+   "service_from": 1940,
+   "url": null,
    "name_en": "Radio armoured cars Sd.Kfz. 260/261",
    "description_en": "Signals vehicles."
   },
@@ -44966,6 +45363,9 @@
    "caliber_mm": null,
    "description": "Tung sambandsvogn.",
    "sort": 35,
+   "side": "de",
+   "service_from": 1938,
+   "url": null,
    "name_en": "Sd.Kfz. 263",
    "description_en": "Heavy signals vehicle."
   },
@@ -44977,6 +45377,9 @@
    "caliber_mm": null,
    "description": "Lett halvbelte-personellkjøretøy. Autorisert; i 1941 bare delvis utlevert.",
    "sort": 40,
+   "side": "de",
+   "service_from": 1941,
+   "url": "https://en.wikipedia.org/wiki/Sd.Kfz._250",
    "name_en": "Sd.Kfz. 250",
    "description_en": "Light half-track personnel carrier. Authorized; only partly issued in 1941."
   },
@@ -44988,6 +45391,9 @@
    "caliber_mm": null,
    "description": "Middels halvbelte-personellkjøretøy for en infanterigruppe. Autorisert; i 1941 som regel bare én bataljon per divisjon.",
    "sort": 41,
+   "side": "de",
+   "service_from": 1939,
+   "url": "https://en.wikipedia.org/wiki/Sd.Kfz._251",
    "name_en": "Sd.Kfz. 251",
    "description_en": "Medium half-track carrier for an infantry squad. Authorized; in 1941 usually only one battalion per division."
   },
@@ -44999,6 +45405,9 @@
    "caliber_mm": 105,
    "description": "Standard felthaubits i divisjonsartilleriet. Rekkevidde ca. 10,7 km.",
    "sort": 50,
+   "side": "de",
+   "service_from": 1935,
+   "url": "https://en.wikipedia.org/wiki/10.5_cm_leFH_18",
    "name_en": "10.5 cm light field howitzer 18",
    "description_en": "Standard field howitzer of the divisional artillery. Range approx. 10.7 km."
   },
@@ -45010,6 +45419,9 @@
    "caliber_mm": 150,
    "description": "Tung felthaubits. Rekkevidde ca. 13,3 km.",
    "sort": 51,
+   "side": "de",
+   "service_from": 1934,
+   "url": "https://en.wikipedia.org/wiki/15_cm_sFH_18",
    "name_en": "15 cm heavy field howitzer 18",
    "description_en": "Heavy field howitzer. Range approx. 13.3 km."
   },
@@ -45021,6 +45433,9 @@
    "caliber_mm": null,
    "description": "Den tunge artilleriavdelingen i panserdivisjonen. Kilden skiller ikke typene.",
    "sort": 52,
+   "side": "de",
+   "service_from": 1934,
+   "url": "https://en.wikipedia.org/wiki/15_cm_sFH_18",
    "name_en": "15 cm sFH 18 / 10 cm K 18 (heavy battalion)",
    "description_en": "The heavy artillery battalion of the panzer division. The source does not separate the types."
   },
@@ -45032,6 +45447,9 @@
    "caliber_mm": 75,
    "description": "Lett støtteskyts i regimentenes 13. kompani.",
    "sort": 55,
+   "side": "de",
+   "service_from": 1932,
+   "url": "https://en.wikipedia.org/wiki/7.5_cm_leichtes_Infanteriegesch%C3%BCtz_18",
    "name_en": "7.5 cm light infantry gun 18",
    "description_en": "Light support gun in the regiments' 13th company."
   },
@@ -45043,6 +45461,9 @@
    "caliber_mm": 150,
    "description": "Tungt støtteskyts i regimentenes 13. kompani.",
    "sort": 56,
+   "side": "de",
+   "service_from": 1933,
+   "url": "https://en.wikipedia.org/wiki/15_cm_sIG_33",
    "name_en": "15 cm heavy infantry gun 33",
    "description_en": "Heavy support gun in the regiments' 13th company."
   },
@@ -45054,6 +45475,9 @@
    "caliber_mm": 37,
    "description": "Standard panservernkanon. Virkningsløs mot T-34 og KV.",
    "sort": 60,
+   "side": "de",
+   "service_from": 1936,
+   "url": "https://en.wikipedia.org/wiki/3.7_cm_Pak_36",
    "name_en": "3.7 cm anti-tank gun 36",
    "description_en": "Standard anti-tank gun. Ineffective against the T-34 and KV."
   },
@@ -45065,6 +45489,9 @@
    "caliber_mm": 50,
    "description": "Ny og kraftigere panservernkanon, i små antall i 1941.",
    "sort": 61,
+   "side": "de",
+   "service_from": 1940,
+   "url": "https://en.wikipedia.org/wiki/5_cm_Pak_38",
    "name_en": "5 cm anti-tank gun 38",
    "description_en": "New and more powerful anti-tank gun, in small numbers in 1941."
   },
@@ -45076,6 +45503,9 @@
    "caliber_mm": 7.92,
    "description": "Lett panservernvåpen for infanteriet.",
    "sort": 62,
+   "side": "de",
+   "service_from": 1939,
+   "url": "https://en.wikipedia.org/wiki/Panzerb%C3%BCchse_39",
    "name_en": "Anti-tank rifle (Pz.B. 38/39)",
    "description_en": "Light anti-tank weapon for the infantry."
   },
@@ -45087,6 +45517,9 @@
    "caliber_mm": 50,
    "description": "Tropps-bombekaster.",
    "sort": 70,
+   "side": "de",
+   "service_from": 1936,
+   "url": "https://en.wikipedia.org/wiki/5_cm_leGrW_36",
    "name_en": "5 cm light mortar 36",
    "description_en": "Platoon mortar."
   },
@@ -45098,6 +45531,9 @@
    "caliber_mm": 81,
    "description": "Bataljonens tunge bombekaster.",
    "sort": 71,
+   "side": "de",
+   "service_from": 1934,
+   "url": "https://en.wikipedia.org/wiki/8_cm_GrW_34",
    "name_en": "8 cm mortar 34",
    "description_en": "The battalion's heavy mortar."
   },
@@ -45109,6 +45545,9 @@
    "caliber_mm": 7.92,
    "description": "MG 34 på tofot.",
    "sort": 75,
+   "side": "de",
+   "service_from": 1936,
+   "url": "https://en.wikipedia.org/wiki/MG_34",
    "name_en": "Light machine guns (MG 34)",
    "description_en": "MG 34 on bipod."
   },
@@ -45120,6 +45559,9 @@
    "caliber_mm": 7.92,
    "description": "MG 34 på lavett 34.",
    "sort": 76,
+   "side": "de",
+   "service_from": 1936,
+   "url": "https://en.wikipedia.org/wiki/MG_34",
    "name_en": "Heavy machine guns (MG 34 on tripod)",
    "description_en": "MG 34 on Lafette 34."
   },
@@ -45131,6 +45573,9 @@
    "caliber_mm": null,
    "description": "Alle størrelser.",
    "sort": 80,
+   "side": "de",
+   "service_from": 1930,
+   "url": "https://en.wikipedia.org/wiki/Opel_Blitz",
    "name_en": "Trucks",
    "description_en": "All sizes."
   },
@@ -45142,6 +45587,9 @@
    "caliber_mm": null,
    "description": "",
    "sort": 81,
+   "side": "de",
+   "service_from": 1940,
+   "url": "https://en.wikipedia.org/wiki/Volkswagen_K%C3%BCbelwagen",
    "name_en": "Light vehicles / cars",
    "description_en": ""
   },
@@ -45153,6 +45601,9 @@
    "caliber_mm": null,
    "description": "Trekkvogn for panservern og lett artilleri.",
    "sort": 82,
+   "side": "de",
+   "service_from": 1934,
+   "url": "https://en.wikipedia.org/wiki/Sd.Kfz._10",
    "name_en": "Light half-track tractors (Sd.Kfz. 10/11)",
    "description_en": "Prime mover for anti-tank guns and light artillery."
   },
@@ -45164,6 +45615,9 @@
    "caliber_mm": null,
    "description": "Trekkvogn for tungt artilleri.",
    "sort": 83,
+   "side": "de",
+   "service_from": 1934,
+   "url": "https://en.wikipedia.org/wiki/Sd.Kfz._7",
    "name_en": "Medium half-track tractors (Sd.Kfz. 7)",
    "description_en": "Prime mover for heavy artillery."
   },
@@ -45175,6 +45629,9 @@
    "caliber_mm": null,
    "description": "Bergingsvogn.",
    "sort": 84,
+   "side": "de",
+   "service_from": 1936,
+   "url": "https://en.wikipedia.org/wiki/Sd.Kfz._9",
    "name_en": "Heavy half-track tractors (Sd.Kfz. 9)",
    "description_en": "Recovery vehicle."
   },
@@ -45186,6 +45643,9 @@
    "caliber_mm": null,
    "description": "",
    "sort": 85,
+   "side": "de",
+   "service_from": 1941,
+   "url": "https://en.wikipedia.org/wiki/BMW_R75",
    "name_en": "Motorcycles",
    "description_en": ""
   },
@@ -45197,8 +45657,944 @@
    "caliber_mm": null,
    "description": "Antall spann (ikke antall hester). Infanteridivisjonen var i hovedsak hestetrukket.",
    "sort": 90,
+   "side": "de",
+   "service_from": null,
+   "url": "https://en.wikipedia.org/wiki/Horses_in_World_War_II",
    "name_en": "Horse teams",
    "description_en": "Number of teams (not number of horses). The infantry division was mainly horse-drawn."
+  },
+  {
+   "id": "pz4_long",
+   "category": "stridsvogn",
+   "name": "Panzer IV (lang 7,5 cm)",
+   "name_de": "Pz.Kpfw. IV Ausf. F2–J",
+   "caliber_mm": 75,
+   "description": "Panzer IV med lang 7,5 cm KwK 40 fra 1942. Ryggraden i panserdivisjonene til krigens slutt.",
+   "sort": 200,
+   "side": "de",
+   "service_from": 1942,
+   "url": "https://en.wikipedia.org/wiki/Panzer_IV",
+   "name_en": "Panzer IV (long 7.5 cm)",
+   "description_en": "Panzer IV with the long 7.5 cm KwK 40 from 1942. The backbone of the panzer divisions until the end of the war."
+  },
+  {
+   "id": "panther",
+   "category": "stridsvogn",
+   "name": "Panther (Panzer V)",
+   "name_de": "Pz.Kpfw. V Panther",
+   "caliber_mm": 75,
+   "description": "Middels stridsvogn utviklet som svar på T-34. Første innsats ved Kursk i juli 1943.",
+   "sort": 201,
+   "side": "de",
+   "service_from": 1943,
+   "url": "https://en.wikipedia.org/wiki/Panther_tank",
+   "name_en": "Panther (Panzer V)",
+   "description_en": "Medium tank developed in response to the T-34. First used at Kursk in July 1943."
+  },
+  {
+   "id": "tiger1",
+   "category": "stridsvogn",
+   "name": "Tiger I",
+   "name_de": "Pz.Kpfw. VI Tiger Ausf. E",
+   "caliber_mm": 88,
+   "description": "Tung stridsvogn med 8,8 cm KwK 36. Først brukt ved Leningrad i august 1942, i egne tunge panserbataljoner.",
+   "sort": 202,
+   "side": "de",
+   "service_from": 1942,
+   "url": "https://en.wikipedia.org/wiki/Tiger_I",
+   "name_en": "Tiger I",
+   "description_en": "Heavy tank with the 8.8 cm KwK 36. First used near Leningrad in August 1942, in separate heavy tank battalions."
+  },
+  {
+   "id": "tiger2",
+   "category": "stridsvogn",
+   "name": "Tiger II (Königstiger)",
+   "name_de": "Pz.Kpfw. Tiger Ausf. B",
+   "caliber_mm": 88,
+   "description": "Krigens tyngste tyske stridsvogn i serieproduksjon, med 8,8 cm KwK 43. På østfronten fra august 1944 (Sandomierz).",
+   "sort": 203,
+   "side": "de",
+   "service_from": 1944,
+   "url": "https://en.wikipedia.org/wiki/Tiger_II",
+   "name_en": "Tiger II (King Tiger)",
+   "description_en": "The heaviest German production tank of the war, with the 8.8 cm KwK 43. On the Eastern Front from August 1944 (Sandomierz)."
+  },
+  {
+   "id": "stug3",
+   "category": "stormkanon",
+   "name": "Sturmgeschütz III",
+   "name_de": "StuG III",
+   "caliber_mm": 75,
+   "description": "Stormkanon uten tårn på Panzer III-understell. Tysklands mest produserte pansrede kjøretøy; fra 1942 med lang kanon og viktig i panserverntjenesten.",
+   "sort": 204,
+   "side": "de",
+   "service_from": 1940,
+   "url": "https://en.wikipedia.org/wiki/Sturmgesch%C3%BCtz_III",
+   "name_en": "Sturmgeschütz III",
+   "description_en": "Turretless assault gun on the Panzer III chassis. Germany's most produced armoured vehicle; from 1942 with a long gun and important as a tank killer."
+  },
+  {
+   "id": "stug4",
+   "category": "stormkanon",
+   "name": "Sturmgeschütz IV",
+   "name_de": "StuG IV",
+   "caliber_mm": 75,
+   "description": "StuG III-overbygg på Panzer IV-understell, laget etter bombingen av Alkett-fabrikken i 1943.",
+   "sort": 205,
+   "side": "de",
+   "service_from": 1944,
+   "url": "https://en.wikipedia.org/wiki/Sturmgesch%C3%BCtz_IV",
+   "name_en": "Sturmgeschütz IV",
+   "description_en": "StuG III superstructure on the Panzer IV chassis, built after the bombing of the Alkett factory in 1943."
+  },
+  {
+   "id": "marder3",
+   "category": "panserjager",
+   "name": "Marder III",
+   "name_de": "Panzerjäger 38(t)",
+   "caliber_mm": 75,
+   "description": "Åpen panserjager med 7,5 cm Pak 40 (eller erobret sovjetisk 7,62 cm) på 38(t)-understell.",
+   "sort": 206,
+   "side": "de",
+   "service_from": 1942,
+   "url": "https://en.wikipedia.org/wiki/Marder_III",
+   "name_en": "Marder III",
+   "description_en": "Open-topped tank destroyer with the 7.5 cm Pak 40 (or a captured Soviet 7.62 cm gun) on the 38(t) chassis."
+  },
+  {
+   "id": "nashorn",
+   "category": "panserjager",
+   "name": "Nashorn",
+   "name_de": "8,8 cm Pak 43/1 (Sd.Kfz. 164)",
+   "caliber_mm": 88,
+   "description": "Tung panserjager med 8,8 cm Pak 43 på åpent understell. Svært lang rekkevidde, tynt pansret.",
+   "sort": 207,
+   "side": "de",
+   "service_from": 1943,
+   "url": "https://en.wikipedia.org/wiki/Nashorn",
+   "name_en": "Nashorn",
+   "description_en": "Heavy tank destroyer with the 8.8 cm Pak 43 on an open chassis. Very long range, thin armour."
+  },
+  {
+   "id": "elefant",
+   "category": "panserjager",
+   "name": "Elefant (Ferdinand)",
+   "name_de": "Panzerjäger Tiger (P)",
+   "caliber_mm": 88,
+   "description": "90 tunge panserjagere bygd på Porsches Tiger-understell. Første innsats ved Kursk i juli 1943.",
+   "sort": 208,
+   "side": "de",
+   "service_from": 1943,
+   "url": "https://en.wikipedia.org/wiki/Elefant",
+   "name_en": "Elefant (Ferdinand)",
+   "description_en": "90 heavy tank destroyers built on Porsche's Tiger chassis. First used at Kursk in July 1943."
+  },
+  {
+   "id": "jgpz4",
+   "category": "panserjager",
+   "name": "Jagdpanzer IV / Panzer IV/70",
+   "name_de": "Jagdpanzer IV",
+   "caliber_mm": 75,
+   "description": "Lavt, godt skrånende pansret panserjager på Panzer IV-understell; fra august 1944 med lang 7,5 cm L/70 (Panzer IV/70).",
+   "sort": 209,
+   "side": "de",
+   "service_from": 1944,
+   "url": "https://en.wikipedia.org/wiki/Jagdpanzer_IV",
+   "name_en": "Jagdpanzer IV / Panzer IV/70",
+   "description_en": "Low, well-sloped tank destroyer on the Panzer IV chassis; from August 1944 with the long 7.5 cm L/70 (Panzer IV/70)."
+  },
+  {
+   "id": "hetzer",
+   "category": "panserjager",
+   "name": "Hetzer",
+   "name_de": "Jagdpanzer 38",
+   "caliber_mm": 75,
+   "description": "Liten og billig panserjager på 38(t)-understell. Gikk fra 1944 til infanteridivisjonenes panserjagerkompanier; den vanligste i 1945.",
+   "sort": 210,
+   "side": "de",
+   "service_from": 1944,
+   "url": "https://en.wikipedia.org/wiki/Jagdpanzer_38(t)",
+   "name_en": "Hetzer",
+   "description_en": "Small and cheap tank destroyer on the 38(t) chassis. From 1944 issued to the infantry divisions' tank destroyer companies; the most common in 1945."
+  },
+  {
+   "id": "jagdpanther",
+   "category": "panserjager",
+   "name": "Jagdpanther",
+   "name_de": "Jagdpanther (Sd.Kfz. 173)",
+   "caliber_mm": 88,
+   "description": "Panserjager med 8,8 cm Pak 43 på Panther-understell. Få eksemplarer; i øst særlig i 1945.",
+   "sort": 211,
+   "side": "de",
+   "service_from": 1944,
+   "url": "https://en.wikipedia.org/wiki/Jagdpanther",
+   "name_en": "Jagdpanther",
+   "description_en": "Tank destroyer with the 8.8 cm Pak 43 on the Panther chassis. Few built; in the East mainly in 1945."
+  },
+  {
+   "id": "sturmtiger",
+   "category": "selvdrevet skyts",
+   "name": "Sturmtiger",
+   "name_de": "38 cm RW 61 auf Sturmmörser Tiger",
+   "caliber_mm": 380,
+   "description": "Tiger-understell med 38 cm rakettkaster for gatekamp. Første innsats under Warszawa-oppstanden i august 1944.",
+   "sort": 212,
+   "side": "de",
+   "service_from": 1944,
+   "url": "https://en.wikipedia.org/wiki/Sturmtiger",
+   "name_en": "Sturmtiger",
+   "description_en": "Tiger chassis with a 38 cm rocket launcher for street fighting. First used during the Warsaw Uprising in August 1944."
+  },
+  {
+   "id": "wespe",
+   "category": "selvdrevet skyts",
+   "name": "Wespe",
+   "name_de": "10,5 cm leFH 18/2 (Sf.) auf Pz.Kpfw. II",
+   "caliber_mm": 105,
+   "description": "Selvdrevet 10,5 cm felthaubits på Panzer II-understell i panserdivisjonenes artilleri. Første innsats ved Kursk.",
+   "sort": 213,
+   "side": "de",
+   "service_from": 1943,
+   "url": "https://en.wikipedia.org/wiki/Wespe",
+   "name_en": "Wespe",
+   "description_en": "Self-propelled 10.5 cm field howitzer on the Panzer II chassis in the panzer divisions' artillery. First used at Kursk."
+  },
+  {
+   "id": "hummel",
+   "category": "selvdrevet skyts",
+   "name": "Hummel",
+   "name_de": "15 cm sFH 18/1 (Sf.)",
+   "caliber_mm": 150,
+   "description": "Selvdrevet 15 cm tung felthaubits. Første innsats ved Kursk.",
+   "sort": 214,
+   "side": "de",
+   "service_from": 1943,
+   "url": "https://en.wikipedia.org/wiki/Hummel_(vehicle)",
+   "name_en": "Hummel",
+   "description_en": "Self-propelled 15 cm heavy field howitzer. First used at Kursk."
+  },
+  {
+   "id": "pak40",
+   "category": "panservern",
+   "name": "7,5 cm panservernkanon 40",
+   "name_de": "7,5 cm Pak 40",
+   "caliber_mm": 75,
+   "description": "Standard tysk panservernkanon fra 1942; kunne ødelegge T-34 og KV på normale avstander.",
+   "sort": 215,
+   "side": "de",
+   "service_from": 1942,
+   "url": "https://en.wikipedia.org/wiki/7.5_cm_Pak_40",
+   "name_en": "7.5 cm Pak 40 anti-tank gun",
+   "description_en": "The standard German anti-tank gun from 1942; could knock out the T-34 and KV at normal ranges."
+  },
+  {
+   "id": "pak43",
+   "category": "panservern",
+   "name": "8,8 cm panservernkanon 43",
+   "name_de": "8,8 cm Pak 43",
+   "caliber_mm": 88,
+   "description": "Krigens kraftigste tyske panservernkanon, også i Nashorn, Elefant, Jagdpanther og Tiger II.",
+   "sort": 216,
+   "side": "de",
+   "service_from": 1943,
+   "url": "https://en.wikipedia.org/wiki/8.8_cm_Pak_43",
+   "name_en": "8.8 cm Pak 43 anti-tank gun",
+   "description_en": "The most powerful German anti-tank gun of the war, also in the Nashorn, Elefant, Jagdpanther and Tiger II."
+  },
+  {
+   "id": "flak88",
+   "category": "luftvern",
+   "name": "8,8 cm luftvernkanon",
+   "name_de": "8,8 cm Flak 18/36/37",
+   "caliber_mm": 88,
+   "description": "Luftvernkanon som også ble brukt mot stridsvogner, særlig i 1941 mot KV og T-34.",
+   "sort": 217,
+   "side": "de",
+   "service_from": 1936,
+   "url": "https://en.wikipedia.org/wiki/8.8_cm_Flak_18/36/37/41",
+   "name_en": "8.8 cm anti-aircraft gun",
+   "description_en": "Anti-aircraft gun also used against tanks, especially in 1941 against the KV and T-34."
+  },
+  {
+   "id": "nebelwerfer",
+   "category": "rakettartilleri",
+   "name": "15 cm Nebelwerfer 41",
+   "name_de": "15 cm Nb.W. 41",
+   "caliber_mm": 150,
+   "description": "Seksløpet rakettkaster. Tysklands svar på Katjusja.",
+   "sort": 218,
+   "side": "de",
+   "service_from": 1941,
+   "url": "https://en.wikipedia.org/wiki/15_cm_Nebelwerfer_41",
+   "name_en": "15 cm Nebelwerfer 41",
+   "description_en": "Six-barrelled rocket launcher. Germany's answer to the Katyusha."
+  },
+  {
+   "id": "kar98k",
+   "category": "håndvåpen",
+   "name": "Karabiner 98k",
+   "name_de": "Kar 98k",
+   "caliber_mm": 7.92,
+   "description": "Standard repetergevær for den tyske infanteristen gjennom hele krigen.",
+   "sort": 219,
+   "side": "de",
+   "service_from": 1935,
+   "url": "https://en.wikipedia.org/wiki/Karabiner_98k",
+   "name_en": "Karabiner 98k",
+   "description_en": "The German infantryman's standard bolt-action rifle throughout the war."
+  },
+  {
+   "id": "mp40",
+   "category": "håndvåpen",
+   "name": "MP 40",
+   "name_de": "Maschinenpistole 40",
+   "caliber_mm": 9,
+   "description": "Maskinpistol for gruppeførere og kjøretøymannskaper.",
+   "sort": 220,
+   "side": "de",
+   "service_from": 1940,
+   "url": "https://en.wikipedia.org/wiki/MP_40",
+   "name_en": "MP 40",
+   "description_en": "Submachine gun for squad leaders and vehicle crews."
+  },
+  {
+   "id": "mg42",
+   "category": "håndvåpen",
+   "name": "MG 42",
+   "name_de": "Maschinengewehr 42",
+   "caliber_mm": 7.92,
+   "description": "Etterfølgeren til MG 34, med svært høy skuddtakt. Fra 1942.",
+   "sort": 221,
+   "side": "de",
+   "service_from": 1942,
+   "url": "https://en.wikipedia.org/wiki/MG_42",
+   "name_en": "MG 42",
+   "description_en": "The successor to the MG 34, with a very high rate of fire. From 1942."
+  },
+  {
+   "id": "stg44",
+   "category": "håndvåpen",
+   "name": "Sturmgewehr 44",
+   "name_de": "MP 43 / StG 44",
+   "caliber_mm": 7.92,
+   "description": "Verdens første automatgevær i masseproduksjon, prøvd på østfronten fra 1943 som MP 43.",
+   "sort": 222,
+   "side": "de",
+   "service_from": 1943,
+   "url": "https://en.wikipedia.org/wiki/StG_44",
+   "name_en": "Sturmgewehr 44",
+   "description_en": "The world's first mass-produced assault rifle, tried on the Eastern Front from 1943 as the MP 43."
+  },
+  {
+   "id": "panzerfaust",
+   "category": "håndvåpen",
+   "name": "Panzerfaust",
+   "name_de": "Panzerfaust 30/60/100",
+   "caliber_mm": 149,
+   "description": "Billig engangs panservernvåpen. Hundretusener ble brukt mot sovjetiske stridsvogner i 1944–45.",
+   "sort": 223,
+   "side": "de",
+   "service_from": 1943,
+   "url": "https://en.wikipedia.org/wiki/Panzerfaust",
+   "name_en": "Panzerfaust",
+   "description_en": "Cheap single-shot anti-tank weapon. Hundreds of thousands were used against Soviet tanks in 1944–45."
+  },
+  {
+   "id": "panzerschreck",
+   "category": "håndvåpen",
+   "name": "Panzerschreck",
+   "name_de": "8,8 cm RPzB 54",
+   "caliber_mm": 88,
+   "description": "Gjenbrukbar rakettkaster mot stridsvogner, utviklet etter den amerikanske bazookaen.",
+   "sort": 224,
+   "side": "de",
+   "service_from": 1943,
+   "url": "https://en.wikipedia.org/wiki/Panzerschreck",
+   "name_en": "Panzerschreck",
+   "description_en": "Reusable anti-tank rocket launcher, developed from the American bazooka."
+  },
+  {
+   "id": "bf109",
+   "category": "fly",
+   "name": "Messerschmitt Bf 109",
+   "name_de": "Bf 109",
+   "caliber_mm": null,
+   "description": "Luftwaffes viktigste jagerfly; versjonene F og G dominerte på østfronten.",
+   "sort": 225,
+   "side": "de",
+   "service_from": 1937,
+   "url": "https://en.wikipedia.org/wiki/Messerschmitt_Bf_109",
+   "name_en": "Messerschmitt Bf 109",
+   "description_en": "The Luftwaffe's main fighter; the F and G versions dominated on the Eastern Front."
+  },
+  {
+   "id": "fw190",
+   "category": "fly",
+   "name": "Focke-Wulf Fw 190",
+   "name_de": "Fw 190",
+   "caliber_mm": null,
+   "description": "Jager og slagfly; i øst fra 1942, og fra 1943 hovedflyet i slagfly-enhetene.",
+   "sort": 226,
+   "side": "de",
+   "service_from": 1941,
+   "url": "https://en.wikipedia.org/wiki/Focke-Wulf_Fw_190",
+   "name_en": "Focke-Wulf Fw 190",
+   "description_en": "Fighter and ground-attack aircraft; in the East from 1942, and from 1943 the main type in the ground-attack units."
+  },
+  {
+   "id": "bf110",
+   "category": "fly",
+   "name": "Messerschmitt Bf 110",
+   "name_de": "Bf 110",
+   "caliber_mm": null,
+   "description": "Tomotors tung jager, brukt som jagerbomber og nattjager.",
+   "sort": 227,
+   "side": "de",
+   "service_from": 1937,
+   "url": "https://en.wikipedia.org/wiki/Messerschmitt_Bf_110",
+   "name_en": "Messerschmitt Bf 110",
+   "description_en": "Twin-engine heavy fighter, used as a fighter-bomber and night fighter."
+  },
+  {
+   "id": "ju87",
+   "category": "fly",
+   "name": "Junkers Ju 87 «Stuka»",
+   "name_de": "Ju 87",
+   "caliber_mm": null,
+   "description": "Stupbomber som var avgjørende i 1941–42. Ju 87 G med to 3,7 cm kanoner jaktet stridsvogner fra 1943.",
+   "sort": 228,
+   "side": "de",
+   "service_from": 1937,
+   "url": "https://en.wikipedia.org/wiki/Junkers_Ju_87",
+   "name_en": "Junkers Ju 87 «Stuka»",
+   "description_en": "Dive bomber that was decisive in 1941–42. The Ju 87 G with two 3.7 cm guns hunted tanks from 1943."
+  },
+  {
+   "id": "ju88",
+   "category": "fly",
+   "name": "Junkers Ju 88",
+   "name_de": "Ju 88",
+   "caliber_mm": null,
+   "description": "Allsidig tomotors bombefly, også brukt til oppklaring og som nattjager.",
+   "sort": 229,
+   "side": "de",
+   "service_from": 1939,
+   "url": "https://en.wikipedia.org/wiki/Junkers_Ju_88",
+   "name_en": "Junkers Ju 88",
+   "description_en": "Versatile twin-engine bomber, also used for reconnaissance and as a night fighter."
+  },
+  {
+   "id": "he111",
+   "category": "fly",
+   "name": "Heinkel He 111",
+   "name_de": "He 111",
+   "caliber_mm": null,
+   "description": "Middels bombefly; brukt i luftbroen til Stalingrad.",
+   "sort": 230,
+   "side": "de",
+   "service_from": 1937,
+   "url": "https://en.wikipedia.org/wiki/Heinkel_He_111",
+   "name_en": "Heinkel He 111",
+   "description_en": "Medium bomber; used in the Stalingrad airlift."
+  },
+  {
+   "id": "hs129",
+   "category": "fly",
+   "name": "Henschel Hs 129",
+   "name_de": "Hs 129",
+   "caliber_mm": null,
+   "description": "Pansret slagfly bygd for å bekjempe stridsvogner, brukt nesten bare på østfronten.",
+   "sort": 231,
+   "side": "de",
+   "service_from": 1942,
+   "url": "https://en.wikipedia.org/wiki/Henschel_Hs_129",
+   "name_en": "Henschel Hs 129",
+   "description_en": "Armoured ground-attack aircraft built to destroy tanks, used almost only on the Eastern Front."
+  },
+  {
+   "id": "ju52",
+   "category": "fly",
+   "name": "Junkers Ju 52",
+   "name_de": "Ju 52/3m",
+   "caliber_mm": null,
+   "description": "Transportfly; luftbroene til Demjansk og Stalingrad.",
+   "sort": 232,
+   "side": "de",
+   "service_from": 1932,
+   "url": "https://en.wikipedia.org/wiki/Junkers_Ju_52",
+   "name_en": "Junkers Ju 52",
+   "description_en": "Transport aircraft; the airlifts to Demyansk and Stalingrad."
+  },
+  {
+   "id": "me262",
+   "category": "fly",
+   "name": "Messerschmitt Me 262",
+   "name_de": "Me 262",
+   "caliber_mm": null,
+   "description": "Verdens første operative jetjager. Fra 1944, nesten bare i vest og over Tyskland; noen få mot den røde armé i 1945.",
+   "sort": 233,
+   "side": "de",
+   "service_from": 1944,
+   "url": "https://en.wikipedia.org/wiki/Messerschmitt_Me_262",
+   "name_en": "Messerschmitt Me 262",
+   "description_en": "The world's first operational jet fighter. From 1944, almost only in the West and over Germany; a few against the Red Army in 1945."
+  },
+  {
+   "id": "t26",
+   "category": "stridsvogn",
+   "name": "T-26",
+   "name_de": "Т-26",
+   "caliber_mm": 45,
+   "description": "Lett stridsvogn; den vanligste sovjetiske i juni 1941.",
+   "sort": 234,
+   "side": "su",
+   "service_from": 1932,
+   "url": "https://en.wikipedia.org/wiki/T-26",
+   "name_en": "T-26",
+   "description_en": "Light tank; the most common Soviet tank in June 1941."
+  },
+  {
+   "id": "bt7",
+   "category": "stridsvogn",
+   "name": "BT-7",
+   "name_de": "БТ-7",
+   "caliber_mm": 45,
+   "description": "Rask lett stridsvogn med Christie-understell.",
+   "sort": 235,
+   "side": "su",
+   "service_from": 1935,
+   "url": "https://en.wikipedia.org/wiki/BT-7",
+   "name_en": "BT-7",
+   "description_en": "Fast light tank with Christie suspension."
+  },
+  {
+   "id": "t34",
+   "category": "stridsvogn",
+   "name": "T-34 (76 mm)",
+   "name_de": "Т-34",
+   "caliber_mm": 76,
+   "description": "Middels stridsvogn med skrånende pansring og 76 mm kanon. En stor overraskelse for tyskerne i 1941.",
+   "sort": 236,
+   "side": "su",
+   "service_from": 1940,
+   "url": "https://en.wikipedia.org/wiki/T-34",
+   "name_en": "T-34 (76 mm)",
+   "description_en": "Medium tank with sloped armour and a 76 mm gun. A great surprise to the Germans in 1941."
+  },
+  {
+   "id": "t34_85",
+   "category": "stridsvogn",
+   "name": "T-34-85",
+   "name_de": "Т-34-85",
+   "caliber_mm": 85,
+   "description": "T-34 med nytt tårn og 85 mm kanon fra 1944; den vanligste sovjetiske stridsvognen i 1945.",
+   "sort": 237,
+   "side": "su",
+   "service_from": 1944,
+   "url": "https://en.wikipedia.org/wiki/T-34#T-34-85",
+   "name_en": "T-34-85",
+   "description_en": "T-34 with a new turret and 85 mm gun from 1944; the most common Soviet tank in 1945."
+  },
+  {
+   "id": "kv1",
+   "category": "stridsvogn",
+   "name": "KV-1",
+   "name_de": "КВ-1",
+   "caliber_mm": 76,
+   "description": "Tung stridsvogn som tyske panservernkanoner ikke kunne trenge gjennom i 1941.",
+   "sort": 238,
+   "side": "su",
+   "service_from": 1939,
+   "url": "https://en.wikipedia.org/wiki/KV-1",
+   "name_en": "KV-1",
+   "description_en": "Heavy tank that German anti-tank guns could not penetrate in 1941."
+  },
+  {
+   "id": "t60",
+   "category": "stridsvogn",
+   "name": "T-60",
+   "name_de": "Т-60",
+   "caliber_mm": 20,
+   "description": "Lett stridsvogn bygd i stort antall i 1941–42.",
+   "sort": 239,
+   "side": "su",
+   "service_from": 1941,
+   "url": "https://en.wikipedia.org/wiki/T-60",
+   "name_en": "T-60",
+   "description_en": "Light tank built in large numbers in 1941–42."
+  },
+  {
+   "id": "t70",
+   "category": "stridsvogn",
+   "name": "T-70",
+   "name_de": "Т-70",
+   "caliber_mm": 45,
+   "description": "Lett stridsvogn, etterfølgeren til T-60.",
+   "sort": 240,
+   "side": "su",
+   "service_from": 1942,
+   "url": "https://en.wikipedia.org/wiki/T-70",
+   "name_en": "T-70",
+   "description_en": "Light tank, the successor to the T-60."
+  },
+  {
+   "id": "is2",
+   "category": "stridsvogn",
+   "name": "IS-2",
+   "name_de": "ИС-2",
+   "caliber_mm": 122,
+   "description": "Tung gjennombruddsstridsvogn med 122 mm kanon, fra 1944. Brukt i stormen på Berlin.",
+   "sort": 241,
+   "side": "su",
+   "service_from": 1944,
+   "url": "https://en.wikipedia.org/wiki/IS-2",
+   "name_en": "IS-2",
+   "description_en": "Heavy breakthrough tank with a 122 mm gun, from 1944. Used in the storming of Berlin."
+  },
+  {
+   "id": "su76",
+   "category": "selvdrevet skyts",
+   "name": "SU-76",
+   "name_de": "СУ-76",
+   "caliber_mm": 76,
+   "description": "Lett selvdrevet kanon; etter T-34 det mest produserte sovjetiske pansrede kjøretøyet.",
+   "sort": 242,
+   "side": "su",
+   "service_from": 1942,
+   "url": "https://en.wikipedia.org/wiki/SU-76",
+   "name_en": "SU-76",
+   "description_en": "Light self-propelled gun; after the T-34 the most produced Soviet armoured vehicle."
+  },
+  {
+   "id": "su152",
+   "category": "selvdrevet skyts",
+   "name": "SU-152",
+   "name_de": "СУ-152",
+   "caliber_mm": 152,
+   "description": "Tung selvdrevet haubits på KV-understell; kalt «dyredreperen» etter Kursk.",
+   "sort": 243,
+   "side": "su",
+   "service_from": 1943,
+   "url": "https://en.wikipedia.org/wiki/SU-152",
+   "name_en": "SU-152",
+   "description_en": "Heavy self-propelled howitzer on the KV chassis; nicknamed the «animal killer» after Kursk."
+  },
+  {
+   "id": "isu152",
+   "category": "selvdrevet skyts",
+   "name": "ISU-152",
+   "name_de": "ИСУ-152",
+   "caliber_mm": 152,
+   "description": "Tung selvdrevet kanon på IS-understell, brukt mot befestninger og stridsvogner i 1944–45.",
+   "sort": 244,
+   "side": "su",
+   "service_from": 1944,
+   "url": "https://en.wikipedia.org/wiki/ISU-152",
+   "name_en": "ISU-152",
+   "description_en": "Heavy self-propelled gun on the IS chassis, used against fortifications and tanks in 1944–45."
+  },
+  {
+   "id": "su100",
+   "category": "selvdrevet skyts",
+   "name": "SU-100",
+   "name_de": "СУ-100",
+   "caliber_mm": 100,
+   "description": "Panserjager med 100 mm kanon på T-34-understell, i strid fra januar 1945 (bl.a. ved Balaton).",
+   "sort": 245,
+   "side": "su",
+   "service_from": 1944,
+   "url": "https://en.wikipedia.org/wiki/SU-100",
+   "name_en": "SU-100",
+   "description_en": "Tank destroyer with a 100 mm gun on the T-34 chassis, in combat from January 1945 (including at Lake Balaton)."
+  },
+  {
+   "id": "zis3",
+   "category": "artilleri",
+   "name": "76 mm divisjonskanon ZiS-3",
+   "name_de": "ЗиС-3",
+   "caliber_mm": 76,
+   "description": "Den vanligste sovjetiske feltkanonen, også brukt mot stridsvogner.",
+   "sort": 246,
+   "side": "su",
+   "service_from": 1942,
+   "url": "https://en.wikipedia.org/wiki/76_mm_divisional_gun_M1942_(ZiS-3)",
+   "name_en": "76 mm divisional gun ZiS-3",
+   "description_en": "The most common Soviet field gun, also used against tanks."
+  },
+  {
+   "id": "katyusha",
+   "category": "rakettartilleri",
+   "name": "Katjusja (BM-13)",
+   "name_de": "БМ-13",
+   "caliber_mm": 132,
+   "description": "Rakettkaster på lastebil, første innsats ved Orsja i juli 1941.",
+   "sort": 247,
+   "side": "su",
+   "service_from": 1941,
+   "url": "https://en.wikipedia.org/wiki/Katyusha_rocket_launcher",
+   "name_en": "Katyusha (BM-13)",
+   "description_en": "Truck-mounted rocket launcher, first used at Orsha in July 1941."
+  },
+  {
+   "id": "ppsh41",
+   "category": "håndvåpen",
+   "name": "PPSj-41",
+   "name_de": "ППШ-41",
+   "caliber_mm": 7.62,
+   "description": "Maskinpistol med trommelmagasin, produsert i millioner.",
+   "sort": 248,
+   "side": "su",
+   "service_from": 1941,
+   "url": "https://en.wikipedia.org/wiki/PPSh-41",
+   "name_en": "PPSh-41",
+   "description_en": "Submachine gun with a drum magazine, produced in millions."
+  },
+  {
+   "id": "mosin",
+   "category": "håndvåpen",
+   "name": "Mosin–Nagant",
+   "name_de": "Винтовка Мосина",
+   "caliber_mm": 7.62,
+   "description": "Standard repetergevær i den røde armé.",
+   "sort": 249,
+   "side": "su",
+   "service_from": 1891,
+   "url": "https://en.wikipedia.org/wiki/Mosin%E2%80%93Nagant",
+   "name_en": "Mosin–Nagant",
+   "description_en": "The Red Army's standard bolt-action rifle."
+  },
+  {
+   "id": "ptrd41",
+   "category": "håndvåpen",
+   "name": "PTRD-41",
+   "name_de": "ПТРД-41",
+   "caliber_mm": 14.5,
+   "description": "Panserrifle fra 1941.",
+   "sort": 250,
+   "side": "su",
+   "service_from": 1941,
+   "url": "https://en.wikipedia.org/wiki/PTRD-41",
+   "name_en": "PTRD-41",
+   "description_en": "Anti-tank rifle from 1941."
+  },
+  {
+   "id": "i16",
+   "category": "fly",
+   "name": "Polikarpov I-16",
+   "name_de": "И-16",
+   "caliber_mm": null,
+   "description": "Den vanligste sovjetiske jageren i juni 1941, utdatert.",
+   "sort": 251,
+   "side": "su",
+   "service_from": 1934,
+   "url": "https://en.wikipedia.org/wiki/Polikarpov_I-16",
+   "name_en": "Polikarpov I-16",
+   "description_en": "The most common Soviet fighter in June 1941, obsolete."
+  },
+  {
+   "id": "mig3",
+   "category": "fly",
+   "name": "MiG-3",
+   "name_de": "МиГ-3",
+   "caliber_mm": null,
+   "description": "Høyhøydejager fra 1941.",
+   "sort": 252,
+   "side": "su",
+   "service_from": 1941,
+   "url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-3",
+   "name_en": "MiG-3",
+   "description_en": "High-altitude fighter from 1941."
+  },
+  {
+   "id": "yak1",
+   "category": "fly",
+   "name": "Jakovlev Jak-1",
+   "name_de": "Як-1",
+   "caliber_mm": null,
+   "description": "Første i Jak-familien av jagere.",
+   "sort": 253,
+   "side": "su",
+   "service_from": 1940,
+   "url": "https://en.wikipedia.org/wiki/Yakovlev_Yak-1",
+   "name_en": "Yakovlev Yak-1",
+   "description_en": "The first of the Yak family of fighters."
+  },
+  {
+   "id": "yak9",
+   "category": "fly",
+   "name": "Jakovlev Jak-9",
+   "name_de": "Як-9",
+   "caliber_mm": null,
+   "description": "Den mest produserte sovjetiske jageren.",
+   "sort": 254,
+   "side": "su",
+   "service_from": 1942,
+   "url": "https://en.wikipedia.org/wiki/Yakovlev_Yak-9",
+   "name_en": "Yakovlev Yak-9",
+   "description_en": "The most produced Soviet fighter."
+  },
+  {
+   "id": "yak3",
+   "category": "fly",
+   "name": "Jakovlev Jak-3",
+   "name_de": "Як-3",
+   "caliber_mm": null,
+   "description": "Lett og manøvrerbar jager fra 1944, regnet blant krigens beste i lav høyde.",
+   "sort": 255,
+   "side": "su",
+   "service_from": 1944,
+   "url": "https://en.wikipedia.org/wiki/Yakovlev_Yak-3",
+   "name_en": "Yakovlev Yak-3",
+   "description_en": "Light, agile fighter from 1944, counted among the best of the war at low altitude."
+  },
+  {
+   "id": "la5",
+   "category": "fly",
+   "name": "Lavotsjkin La-5",
+   "name_de": "Ла-5",
+   "caliber_mm": null,
+   "description": "Jager med stjernemotor; i strid fra Stalingrad.",
+   "sort": 256,
+   "side": "su",
+   "service_from": 1942,
+   "url": "https://en.wikipedia.org/wiki/Lavochkin_La-5",
+   "name_en": "Lavochkin La-5",
+   "description_en": "Radial-engined fighter; in combat from Stalingrad."
+  },
+  {
+   "id": "la7",
+   "category": "fly",
+   "name": "Lavotsjkin La-7",
+   "name_de": "Ла-7",
+   "caliber_mm": null,
+   "description": "Videreutviklet La-5; skjøt ned en Me 262 i 1945.",
+   "sort": 257,
+   "side": "su",
+   "service_from": 1944,
+   "url": "https://en.wikipedia.org/wiki/Lavochkin_La-7",
+   "name_en": "Lavochkin La-7",
+   "description_en": "Developed La-5; shot down an Me 262 in 1945."
+  },
+  {
+   "id": "il2",
+   "category": "fly",
+   "name": "Iljusjin Il-2 «Sjturmovik»",
+   "name_de": "Ил-2",
+   "caliber_mm": null,
+   "description": "Pansret slagfly, krigens mest produserte militærfly.",
+   "sort": 258,
+   "side": "su",
+   "service_from": 1941,
+   "url": "https://en.wikipedia.org/wiki/Ilyushin_Il-2",
+   "name_en": "Ilyushin Il-2 «Shturmovik»",
+   "description_en": "Armoured ground-attack aircraft, the most produced military aircraft of the war."
+  },
+  {
+   "id": "pe2",
+   "category": "fly",
+   "name": "Petljakov Pe-2",
+   "name_de": "Пе-2",
+   "caliber_mm": null,
+   "description": "Den viktigste sovjetiske lette bombeflyet.",
+   "sort": 259,
+   "side": "su",
+   "service_from": 1941,
+   "url": "https://en.wikipedia.org/wiki/Petlyakov_Pe-2",
+   "name_en": "Petlyakov Pe-2",
+   "description_en": "The most important Soviet light bomber."
+  },
+  {
+   "id": "tu2",
+   "category": "fly",
+   "name": "Tupolev Tu-2",
+   "name_de": "Ту-2",
+   "caliber_mm": null,
+   "description": "Middels bombefly, i større antall fra 1944.",
+   "sort": 260,
+   "side": "su",
+   "service_from": 1942,
+   "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-2",
+   "name_en": "Tupolev Tu-2",
+   "description_en": "Medium bomber, in larger numbers from 1944."
+  },
+  {
+   "id": "po2",
+   "category": "fly",
+   "name": "Polikarpov Po-2",
+   "name_de": "По-2",
+   "caliber_mm": null,
+   "description": "Toplans skolefly brukt til nattbombing, bl.a. av «nattheksene».",
+   "sort": 261,
+   "side": "su",
+   "service_from": 1929,
+   "url": "https://en.wikipedia.org/wiki/Polikarpov_Po-2",
+   "name_en": "Polikarpov Po-2",
+   "description_en": "Biplane trainer used for night bombing, including by the «Night Witches»."
+  },
+  {
+   "id": "p39",
+   "category": "fly",
+   "name": "Bell P-39 Airacobra",
+   "name_de": "P-39 (lend-lease)",
+   "caliber_mm": null,
+   "description": "Amerikansk jager levert gjennom låne- og leieavtalen; populær i sovjetiske jagerregimenter.",
+   "sort": 262,
+   "side": "su",
+   "service_from": 1942,
+   "url": "https://en.wikipedia.org/wiki/Bell_P-39_Airacobra",
+   "name_en": "Bell P-39 Airacobra",
+   "description_en": "American fighter supplied through Lend-Lease; popular in Soviet fighter regiments."
+  }
+ ],
+ "air_support": [
+  {
+   "unit": "lf1",
+   "supported": "hgr-nord",
+   "valid_from": "1941-06-22",
+   "valid_to": "1945-05-09",
+   "source": "wiki-luftflotten"
+  },
+  {
+   "unit": "lf2",
+   "supported": "hgr-mitte",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-11-15",
+   "source": "wiki-luftflotten"
+  },
+  {
+   "unit": "lf6",
+   "supported": "hgr-mitte",
+   "valid_from": "1942-04-01",
+   "valid_to": "1945-01-25",
+   "source": "wiki-luftflotten"
+  },
+  {
+   "unit": "lf6",
+   "supported": "hgr-don",
+   "valid_from": "1945-01-25",
+   "valid_to": "1945-05-09",
+   "source": "wiki-luftflotten"
+  },
+  {
+   "unit": "lf4",
+   "supported": "hgr-sued",
+   "valid_from": "1941-06-22",
+   "valid_to": "1943-02-09",
+   "source": "wiki-luftflotten"
+  },
+  {
+   "unit": "lf4",
+   "supported": "hgr-don",
+   "valid_from": "1943-02-09",
+   "valid_to": "1944-03-31",
+   "source": "wiki-luftflotten"
+  },
+  {
+   "unit": "lf4",
+   "supported": "hgr-a",
+   "valid_from": "1944-03-31",
+   "valid_to": "1945-05-09",
+   "source": "wiki-luftflotten"
   }
  ],
  "establishments": [
@@ -48530,6 +49926,886 @@
    "source": "bse-gpw",
    "note": "Begynnelsen av 1945, uten Leningradfronten og 37. armé.",
    "note_en": "Start of 1945, excluding the Leningrad Front and the 37th Army."
+  },
+  {
+   "date": "1941-06-22",
+   "side": "lw",
+   "category": "aircraft",
+   "value": 2770,
+   "approx": false,
+   "source": "murray-1983",
+   "note": "65 % av Luftwaffes frontstyrke.",
+   "note_en": "65% of the Luftwaffe's frontline strength."
+  },
+  {
+   "date": "1942-06-28",
+   "side": "lw",
+   "category": "aircraft",
+   "value": 2750,
+   "approx": true,
+   "source": "murray-1983",
+   "note": "«Omtrent 2750» før sommeroffensiven 1942.",
+   "note_en": "«Approximately 2,750» before the 1942 summer offensive."
+  },
+  {
+   "date": "1944-06-15",
+   "side": "lw",
+   "category": "aircraft",
+   "value": 2085,
+   "approx": true,
+   "source": "murray-1983",
+   "note": "Juni 1944 (dato i måneden ikke oppgitt).",
+   "note_en": "June 1944 (day of month not given)."
+  },
+  {
+   "date": "1944-07-31",
+   "side": "lw",
+   "category": "aircraft",
+   "value": 1760,
+   "approx": false,
+   "source": "murray-1983",
+   "note": "Slutten av juli 1944, etter tapene under Bagration.",
+   "note_en": "End of July 1944, after the losses during Bagration."
+  },
+  {
+   "date": "1945-01-10",
+   "side": "lw",
+   "category": "aircraft",
+   "value": 2030,
+   "approx": false,
+   "source": "ww2weapons-lw-1945",
+   "note": "Luftflotte 1, 4 og 6 (1604 operative).",
+   "note_en": "Luftflotten 1, 4 and 6 (1,604 serviceable)."
+  },
+  {
+   "date": "1941-06-22",
+   "side": "lw",
+   "category": "lw_fighter",
+   "value": 738,
+   "approx": false,
+   "source": "murray-1983",
+   "note": "Snitt juni–november 1941 (tabell XIII): jagere 661 + tunge jagere 77, stuka 293, bombefly 836, oppklaring 561, kystfly 34.",
+   "note_en": "Average June–November 1941 (table XIII): fighters 661 + twin-engine fighters 77, Stukas 293, bombers 836, reconnaissance 561, coastal 34."
+  },
+  {
+   "date": "1941-06-22",
+   "side": "lw",
+   "category": "lw_ground",
+   "value": 293,
+   "approx": false,
+   "source": "murray-1983",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-06-22",
+   "side": "lw",
+   "category": "lw_bomber",
+   "value": 836,
+   "approx": false,
+   "source": "murray-1983",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-06-22",
+   "side": "lw",
+   "category": "lw_recon",
+   "value": 561,
+   "approx": false,
+   "source": "murray-1983",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-06-22",
+   "side": "lw",
+   "category": "lw_other",
+   "value": 34,
+   "approx": false,
+   "source": "murray-1983",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-10",
+   "side": "lw",
+   "category": "lw_fighter",
+   "value": 478,
+   "approx": false,
+   "source": "ww2weapons-lw-1945",
+   "note": "Jagere 478, slagfly 601 + nattslagfly 225, bombefly 87, oppklaring 488 (inkl. 30 sjøfly), transport 151.",
+   "note_en": "Fighters 478, ground attack 601 + night ground attack 225, bombers 87, reconnaissance 488 (incl. 30 maritime), transport 151."
+  },
+  {
+   "date": "1945-01-10",
+   "side": "lw",
+   "category": "lw_ground",
+   "value": 826,
+   "approx": false,
+   "source": "ww2weapons-lw-1945",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-10",
+   "side": "lw",
+   "category": "lw_bomber",
+   "value": 87,
+   "approx": false,
+   "source": "ww2weapons-lw-1945",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-10",
+   "side": "lw",
+   "category": "lw_recon",
+   "value": 488,
+   "approx": false,
+   "source": "ww2weapons-lw-1945",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-10",
+   "side": "lw",
+   "category": "lw_other",
+   "value": 151,
+   "approx": false,
+   "source": "ww2weapons-lw-1945",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-06-22",
+   "side": "de",
+   "category": "de_light",
+   "value": 1675,
+   "approx": false,
+   "source": "panzerworld-1941",
+   "note": "17 panserdivisjoner (Jentz via Panzerworld): Panzer I 152, II 743, 35(t) 155, 38(t) 625; Panzer III 966; Panzer IV 439; befalsvogner 186 og 24 sIG 33 (Sfl.). Stormkanoner: ca. 272 (Spielberger).",
+   "note_en": "17 panzer divisions (Jentz via Panzerworld): Panzer I 152, II 743, 35(t) 155, 38(t) 625; Panzer III 966; Panzer IV 439; 186 command tanks and 24 sIG 33 (Sf). Assault guns: about 272 (Spielberger)."
+  },
+  {
+   "date": "1941-06-22",
+   "side": "de",
+   "category": "de_pz3",
+   "value": 966,
+   "approx": false,
+   "source": "panzerworld-1941",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-06-22",
+   "side": "de",
+   "category": "de_pz4",
+   "value": 439,
+   "approx": false,
+   "source": "panzerworld-1941",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-06-22",
+   "side": "de",
+   "category": "de_other",
+   "value": 210,
+   "approx": false,
+   "source": "panzerworld-1941",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-06-22",
+   "side": "de",
+   "category": "de_ag",
+   "value": 272,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-06-22",
+   "side": "de",
+   "category": "tanks",
+   "value": 3352,
+   "approx": false,
+   "source": "panzerworld-1941",
+   "note": "Stridsvogner + stormkanoner (uten panserjagere, befalsvogner og annet).",
+   "note_en": "Tanks + assault guns (excluding tank destroyers, command vehicles and other)."
+  },
+  {
+   "date": "1943-06-30",
+   "side": "de",
+   "category": "de_light",
+   "value": 129,
+   "approx": false,
+   "source": "ahf-rh10-62",
+   "note": "RH 10/62 for juni 1943: Panzer II 116, 38(t) 13, Panzer III 894, Panzer IV kort 46 og lang 862, Panther 204, Tiger 147, StuG 916. Müller-Hillebrand gir 2825 stridsvogner og 997 stormkanoner (andre typer og telling).",
+   "note_en": "RH 10/62 for June 1943: Panzer II 116, 38(t) 13, Panzer III 894, Panzer IV short 46 and long 862, Panther 204, Tiger 147, StuG 916. Müller-Hillebrand gives 2,825 tanks and 997 assault guns (other types and counting)."
+  },
+  {
+   "date": "1943-06-30",
+   "side": "de",
+   "category": "de_pz3",
+   "value": 894,
+   "approx": false,
+   "source": "ahf-rh10-62",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-06-30",
+   "side": "de",
+   "category": "de_pz4",
+   "value": 908,
+   "approx": false,
+   "source": "ahf-rh10-62",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-06-30",
+   "side": "de",
+   "category": "de_panther",
+   "value": 204,
+   "approx": false,
+   "source": "ahf-rh10-62",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-06-30",
+   "side": "de",
+   "category": "de_tiger",
+   "value": 147,
+   "approx": false,
+   "source": "ahf-rh10-62",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-06-30",
+   "side": "de",
+   "category": "de_ag",
+   "value": 916,
+   "approx": false,
+   "source": "ahf-rh10-62",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-06-30",
+   "side": "de",
+   "category": "tanks",
+   "value": 3822,
+   "approx": false,
+   "source": "ahf-rh10-62",
+   "note": "Müller-Hillebrand: 2825 stridsvogner + 997 stormkanoner.",
+   "note_en": "Müller-Hillebrand: 2,825 tanks + 997 assault guns."
+  },
+  {
+   "date": "1944-11-30",
+   "side": "de",
+   "category": "de_light",
+   "value": 26,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": "HGr A, Nord, Mitte og Süd. Panserjagere = selvdrevne panservernkanoner; i tillegg 580 selvdrevne artilleripjeser.",
+   "note_en": "Army Groups A, North, Centre and South. Tank destroyers = self-propelled anti-tank guns; in addition 580 self-propelled artillery pieces."
+  },
+  {
+   "date": "1944-11-30",
+   "side": "de",
+   "category": "de_pz3",
+   "value": 139,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-11-30",
+   "side": "de",
+   "category": "de_pz4",
+   "value": 783,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-11-30",
+   "side": "de",
+   "category": "de_panther",
+   "value": 727,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-11-30",
+   "side": "de",
+   "category": "de_tiger",
+   "value": 259,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-11-30",
+   "side": "de",
+   "category": "de_ag",
+   "value": 2248,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-11-30",
+   "side": "de",
+   "category": "de_td",
+   "value": 1020,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-11-30",
+   "side": "de",
+   "category": "tanks",
+   "value": 4182,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": "Stridsvogner + stormkanoner (uten panserjagere, befalsvogner og annet).",
+   "note_en": "Tanks + assault guns (excluding tank destroyers, command vehicles and other)."
+  },
+  {
+   "date": "1944-12-30",
+   "side": "de",
+   "category": "de_light",
+   "value": 25,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": "HGr A, Nord, Mitte og Süd. Selvdrevne panservernkanoner er ikke oppgitt for denne datoen.",
+   "note_en": "Army Groups A, North, Centre and South. Self-propelled anti-tank guns are not given for this date."
+  },
+  {
+   "date": "1944-12-30",
+   "side": "de",
+   "category": "de_pz3",
+   "value": 118,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-12-30",
+   "side": "de",
+   "category": "de_pz4",
+   "value": 1031,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-12-30",
+   "side": "de",
+   "category": "de_panther",
+   "value": 863,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-12-30",
+   "side": "de",
+   "category": "de_tiger",
+   "value": 309,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-12-30",
+   "side": "de",
+   "category": "de_ag",
+   "value": 2384,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-12-30",
+   "side": "de",
+   "category": "tanks",
+   "value": 4730,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": "Stridsvogner + stormkanoner (uten panserjagere, befalsvogner og annet).",
+   "note_en": "Tanks + assault guns (excluding tank destroyers, command vehicles and other)."
+  },
+  {
+   "date": "1945-01-15",
+   "side": "de",
+   "category": "de_light",
+   "value": 25,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": "HGr Kurland, Weichsel, Nord, Mitte og Süd, like etter starten på Weichsel–Oder-offensiven.",
+   "note_en": "Army Groups Courland, Vistula, North, Centre and South, just after the start of the Vistula–Oder offensive."
+  },
+  {
+   "date": "1945-01-15",
+   "side": "de",
+   "category": "de_pz3",
+   "value": 98,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-15",
+   "side": "de",
+   "category": "de_pz4",
+   "value": 1046,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-15",
+   "side": "de",
+   "category": "de_panther",
+   "value": 816,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-15",
+   "side": "de",
+   "category": "de_tiger",
+   "value": 245,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-15",
+   "side": "de",
+   "category": "de_ag",
+   "value": 2631,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-15",
+   "side": "de",
+   "category": "tanks",
+   "value": 4861,
+   "approx": false,
+   "source": "panzerworld-panzerlage",
+   "note": "Stridsvogner + stormkanoner (uten panserjagere, befalsvogner og annet).",
+   "note_en": "Tanks + assault guns (excluding tank destroyers, command vehicles and other)."
+  },
+  {
+   "date": "1945-04-05",
+   "side": "de",
+   "category": "de_pz3",
+   "value": 18,
+   "approx": true,
+   "source": "panzerworld-panzerlage",
+   "note": "HGr Süd, Mitte, Weichsel, Nord og Kurland. Stormkanoner: StuG III 817, StuG IV ca. 155 (trykkfeil i kilden), StuH 86. Panserjagere: Hetzer 519, Panzer IV/70 270, Jagdpanther 25. Annet: Sturmpanzer/Nashorn 66, luftvernvogner 59, erobrede 82.",
+   "note_en": "Army Groups South, Centre, Vistula, North and Courland. Assault guns: StuG III 817, StuG IV about 155 (misprint in the source), StuH 86. Tank destroyers: Hetzer 519, Panzer IV/70 270, Jagdpanther 25. Other: Sturmpanzer/Nashorn 66, anti-aircraft tanks 59, captured 82."
+  },
+  {
+   "date": "1945-04-05",
+   "side": "de",
+   "category": "de_pz4",
+   "value": 369,
+   "approx": true,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-04-05",
+   "side": "de",
+   "category": "de_panther",
+   "value": 544,
+   "approx": true,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-04-05",
+   "side": "de",
+   "category": "de_tiger",
+   "value": 52,
+   "approx": true,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-04-05",
+   "side": "de",
+   "category": "de_ag",
+   "value": 1058,
+   "approx": true,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-04-05",
+   "side": "de",
+   "category": "de_td",
+   "value": 814,
+   "approx": true,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-04-05",
+   "side": "de",
+   "category": "de_other",
+   "value": 207,
+   "approx": true,
+   "source": "panzerworld-panzerlage",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-04-05",
+   "side": "de",
+   "category": "tanks",
+   "value": 2041,
+   "approx": true,
+   "source": "panzerworld-panzerlage",
+   "note": "Stridsvogner + stormkanoner (uten panserjagere, befalsvogner og annet).",
+   "note_en": "Tanks + assault guns (excluding tank destroyers, command vehicles and other)."
+  },
+  {
+   "date": "1941-12-01",
+   "side": "su",
+   "category": "su_heavy",
+   "value": 212,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": "Ved fronten, uten Stavka-reserven.",
+   "note_en": "At the front, excluding the Stavka reserve."
+  },
+  {
+   "date": "1941-12-01",
+   "side": "su",
+   "category": "su_medium",
+   "value": 322,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-12-01",
+   "side": "su",
+   "category": "su_light",
+   "value": 1393,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-12-01",
+   "side": "su",
+   "category": "su_spg",
+   "value": 0,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-12-01",
+   "side": "su",
+   "category": "tanks",
+   "value": 1927,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": "Stridsvogner og selvdrevet skyts ved fronten (Dejstvujusjtsjaja armija); GSE har ikke tall for denne datoen.",
+   "note_en": "Tanks and self-propelled guns at the front (Deistvuyushchaya armiya); the GSE has no figure for this date."
+  },
+  {
+   "date": "1942-05-01",
+   "side": "su",
+   "category": "su_heavy",
+   "value": 660,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-05-01",
+   "side": "su",
+   "category": "su_medium",
+   "value": 1291,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-05-01",
+   "side": "su",
+   "category": "su_light",
+   "value": 2025,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-05-01",
+   "side": "su",
+   "category": "su_spg",
+   "value": 0,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-11-01",
+   "side": "su",
+   "category": "su_heavy",
+   "value": 922,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-11-01",
+   "side": "su",
+   "category": "su_medium",
+   "value": 2714,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-11-01",
+   "side": "su",
+   "category": "su_light",
+   "value": 3542,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-11-01",
+   "side": "su",
+   "category": "su_spg",
+   "value": 0,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-07-01",
+   "side": "su",
+   "category": "su_heavy",
+   "value": 893,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-07-01",
+   "side": "su",
+   "category": "su_medium",
+   "value": 5492,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-07-01",
+   "side": "su",
+   "category": "su_light",
+   "value": 3447,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-07-01",
+   "side": "su",
+   "category": "su_spg",
+   "value": 364,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-01-01",
+   "side": "su",
+   "category": "su_heavy",
+   "value": 349,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-01-01",
+   "side": "su",
+   "category": "su_medium",
+   "value": 2609,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-01-01",
+   "side": "su",
+   "category": "su_light",
+   "value": 1438,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-01-01",
+   "side": "su",
+   "category": "su_spg",
+   "value": 906,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-01-01",
+   "side": "su",
+   "category": "tanks",
+   "value": 5302,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": "Stridsvogner og selvdrevet skyts ved fronten (Dejstvujusjtsjaja armija); GSE har ikke tall for denne datoen.",
+   "note_en": "Tanks and self-propelled guns at the front (Deistvuyushchaya armiya); the GSE has no figure for this date."
+  },
+  {
+   "date": "1944-06-01",
+   "side": "su",
+   "category": "su_heavy",
+   "value": 467,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-06-01",
+   "side": "su",
+   "category": "su_medium",
+   "value": 3766,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-06-01",
+   "side": "su",
+   "category": "su_light",
+   "value": 1147,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-06-01",
+   "side": "su",
+   "category": "su_spg",
+   "value": 2031,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-01",
+   "side": "su",
+   "category": "su_heavy",
+   "value": 976,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-01",
+   "side": "su",
+   "category": "su_medium",
+   "value": 6059,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-01",
+   "side": "su",
+   "category": "su_light",
+   "value": 564,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-01",
+   "side": "su",
+   "category": "su_spg",
+   "value": 4661,
+   "approx": false,
+   "source": "chris-intel-afv",
+   "note": null,
+   "note_en": null
   }
  ],
  "front_losses": [

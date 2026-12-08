@@ -9,6 +9,8 @@ Webapplikasjon og database som viser østfronten fra Operasjon Barbarossa (22.06
 - **Kildesporing.** Alle data har sikkerhetsgrad, presisjon og kildehenvisning, med et register over arkivbestander i Tyskland, Østerrike, Romania, USA og Russland.
 - **Slag i flere nivåer.** Under fanen «Slag» går man fra operasjon via slag til enkelttrefninger (for eksempel Kursk → Prokhorovka). Hvert stort slag har sjefer og styrker på begge sider, tap med kilde for hvert tall og et klikkbart forløp dag for dag. Trefninger har eget kartmerke (kryssede sverd).
 - **Statistikk.** Knappen «Statistikk» øverst viser samlet personell for tyske styrker, Tysklands allierte og Den røde armé, stridsvogner, kanoner og fly på begge sider og tap per dag. Tall for valgt dag står øverst; hver graf kan vises som tabell. Mellom rapporterte datoer interpoleres det lineært, og det står alltid om et tall er rapportert, interpolert eller et anslag.
+- **Panser og flyvåpen.** Stridsvogner etter type på tyske rapportdatoer 1941–45 (lette, Panzer III og IV, Panther, Tiger, stormkanoner, panserjagere) og sovjetisk panser per klasse vises som stablede søyler. Luftwaffe har egen fiolett merket seksjon med fly i øst mot sovjetisk flyvåpen og fordeling per rolle. Luftflåtene vises på kartet med fiolett ramme og «LW»-merke ved armégruppen de støttet, og SS-avdelinger med svart ramme og «SS»-merke.
+- **Våpenkatalog.** 99 våpentyper for begge sider, også de siste fra 1944–45 (Tiger II, Jagdpanther, Hetzer, Me 262, IS-2, T-34-85, SU-100 …). Hvert navn lenker til en side der man kan lese om våpenet. Katalogen viser hva som var i tjeneste på valgt dag.
 - **Engelsk og norsk.** Engelsk er standardspråk; norsk velges med EN/NO-knappen øverst til høyre (huskes i nettleseren, eller `?lang=nb` i adressen). Tyske avdelingsnavn er originalnavn og vises likt på begge språk.
 
 > **English:** A web app and database showing the Eastern Front day by day from Operation Barbarossa (22 June 1941) to Germany's surrender (8 May 1945), from the German side. Timeline map with NATO symbols, battles with phase sketches, a drill-down order of battle from army group to squad, each division's weapons and tanks (actual holdings kept separate from authorized KStN establishments), and a statistics view of personnel, equipment and losses for the whole front over time. The interface and all data texts are in English by default, with Norwegian as an option. The documentation in this repository is in Norwegian.
@@ -65,7 +67,7 @@ infra/nginx/    Reverse proxy for web + /api
 docs/           Arkitektur, datamodell, kilder, import, sikkerhet, veikart
 ```
 
-## Datastatus (v0.5.0)
+## Datastatus (v0.6.0)
 
 | Nivå | Dekning |
 |---|---|
@@ -78,6 +80,8 @@ docs/           Arkitektur, datamodell, kilder, import, sikkerhet, veikart
 | Frontlinjer | 32 nøkkeldatoer, skjematiske og interpolert dag for dag |
 | Våpen og materiell | **Faktisk:** stridsvogner etter type, panserbiler og selvdrevet skyts for 17 panserdivisjoner 22.06.1941. **Autorisert (KStN):** personell, artilleri, infanteriskyts, panservern, bombekastere, MG, kjøretøy og hestespann for infanteri- og panserdivisjoner, med avvik per divisjon. Summeres automatisk for korps, armeer og armégrupper |
 | Samlet statistikk | Personell per side på 26 datoer 1941–45 (Glantz & House, tabell C). Stridsvogner/stormkanoner, kanoner/bombekastere og kampfly for aksemaktene og Sovjetunionen på 7 datoer (Meltjukhov; Store sovjetiske encyclopedi). Sovjetiske tap per kvartal (Krivosjejev) og tyske døde per år (Overmans) |
+| Panser og fly | Tysk panser i øst per type på 6 datoer (Jentz; Generalinspekteur der Panzertruppen RH 10/62; Panzerlage 1944–45) og sovjetisk panser per klasse på 7 datoer. Luftwaffe i øst på 5 datoer (Murray; slagorden januar 1945) og per rolle i 1941 og 1945. Luftflåtene 1, 2, 4 og 6 og Luftwaffenkommando Ost med navn, sjefer og hvilken armégruppe de støttet |
+| Våpenkatalog | 99 typer (70 tyske, 29 sovjetiske; 63 nye i v0.6) med kaliber, første år i tjeneste og lenke |
 | Språk | Alle tekster i grensesnittet og datainnholdet (slag, faser, skjebner, materiell, kilder, bynavn) finnes på engelsk og norsk |
 
 Neste trinn er beskrevet i [docs/VEIKART.md](docs/VEIKART.md). Arbeidsflyten for å fylle databasen fra arkivene står i [docs/IMPORT.md](docs/IMPORT.md) og [docs/KILDER.md](docs/KILDER.md).

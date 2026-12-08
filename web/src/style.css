@@ -10,7 +10,12 @@
   --border:light-dark(#a9ada3,#36404a);--de:light-dark(#1f5aa6,#6ea8ef);--ctrl:light-dark(rgb(31 90 166 / .06),rgb(110 168 239 / .07));--ctrl-line:light-dark(rgb(31 90 166 / .22),rgb(110 168 239 / .26));--su:light-dark(#b3261e,#f06b5f);
   --hi:light-dark(#fff3b0,#5a4c10);--chip:light-dark(#e3e6df,#1f272f);
   /* grafer: validert palett (dataviz-validatoren) mot --panel i lys og mørk modus */
-  --c-de:light-dark(#1f5aa6,#4a8be0);--c-su:light-dark(#b3261e,#e5554b);--c-al:light-dark(#00896f,#00a888)}
+  --c-de:light-dark(#1f5aa6,#4a8be0);--c-su:light-dark(#b3261e,#e5554b);--c-al:light-dark(#00896f,#00a888);
+  /* Luftwaffe: fiolett, validert mot sovjetisk rød (vises aldri sammen med tysk blå i samme graf) */
+  --c-lw:light-dark(#8a3ffc,#a77bff);
+  /* typer i stablede søyler: validert kategorisk palett (8 farger) */
+  --t1:light-dark(#257de0,#338ced);--t2:light-dark(#f47230,#e76624);--t3:light-dark(#00b894,#00a888);--t4:light-dark(#f2a600,#d28e05);
+  --t5:light-dark(#ee7fac,#e24d8b);--t6:light-dark(#008a17,#0aac23);--t7:light-dark(#6a4ce2,#9887ef);--t8:light-dark(#ec4647,#eb6263)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -304,3 +309,49 @@ table.st .num{text-align:right;font-variant-numeric:tabular-nums}
 table.st td.nt{white-space:normal;color:var(--muted);min-width:16em}
 @media (max-width:900px){.eqgrid{grid-template-columns:minmax(0,1fr)}.st-inner{padding:12px 12px 140px}}
 @media (max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .kpv{font-size:22px}.st-head h2{font-size:20px}}
+
+/* Waffen-SS og Luftwaffe: merkelapp på kartet, i treet og i panelene */
+#map .tags{pointer-events:none}
+#map .tag rect{stroke:var(--land);stroke-width:1.2}
+#map .tag text{font:700 8.5px "Barlow Semi Condensed",sans-serif;text-anchor:middle;stroke:none;paint-order:normal}
+#map .tag-ss rect{fill:#111}#map .tag-ss text{fill:#fff}
+#map .tag-lw rect{fill:#5b2bd0}#map .tag-lw text{fill:#fff}
+#map .u.mk-lw.derived{opacity:.9}
+.br{display:inline-block;font:700 10.5px/1 "Barlow Semi Condensed",sans-serif;padding:2px 4px;border-radius:3px;vertical-align:1px;color:#fff;letter-spacing:.02em}
+.br-ss{background:#111}.br-lw{background:#5b2bd0}
+.badge.br-ss{background:#111;color:#fff}.badge.br-lw{background:#5b2bd0;color:#fff}
+@media (prefers-color-scheme:dark){.br-ss,.badge.br-ss{background:#000;outline:1px solid #888}}
+
+/* v0.6: stablede søyler (panser per type, Luftwaffe per rolle) */
+.eqgrid.eq2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stack{position:relative;margin:4px 0}
+.stack .lg{margin-bottom:6px}
+.srow{display:grid;grid-template-columns:88px minmax(0,1fr) 56px;align-items:center;gap:8px;padding:3px 4px;border-radius:5px;cursor:pointer}
+.srow:hover{background:var(--chip)}
+.srow.cur{background:var(--hi)}
+.srow.cur .sdate{font-weight:700}
+.sdate{font-size:13px;text-align:left;font-variant-numeric:tabular-nums}
+.sbar{height:16px}
+.sfill{display:flex;height:100%;min-width:2px}
+.seg{height:100%;border-right:2px solid var(--panel)}
+.seg:first-child{border-radius:3px 0 0 3px}.seg:last-child{border-right:0;border-radius:0 3px 3px 0}.seg:only-child{border-radius:3px}
+.stot{font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.stack .ctip{max-width:260px}
+.card h4{margin:12px 0 2px}
+/* flyvåpen: egen fiolett markering, som på kartet */
+.card.air{border-left:4px solid var(--c-lw)}
+.card.air h3{display:flex;align-items:center;gap:8px}
+.airic{color:var(--c-lw)}
+/* våpenkatalog */
+.catctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0}
+.catctl select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.wcat{list-style:none;margin:2px 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 16px}
+.wi{padding:3px 0;border-bottom:1px solid var(--line);font-size:14px}
+.wi small{display:block;color:var(--muted);font-size:12px}
+.wi.notyet{opacity:.45}
+.wi .flag{display:inline-block;font:700 10px/1 "Barlow Semi Condensed",sans-serif;padding:2px 3px;border-radius:3px;margin-right:6px;color:#fff;vertical-align:1px}
+.wi.side-de .flag{background:var(--c-de)}.wi.side-su .flag{background:var(--c-su)}
+.wi .badge{margin-left:6px;font-size:11px}
+a.wlink{color:inherit;text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:2px}
+a.wlink:hover{text-decoration-color:currentColor}
+@media (max-width:900px){.eqgrid.eq2{grid-template-columns:minmax(0,1fr)}}

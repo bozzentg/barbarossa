@@ -548,5 +548,9 @@ COVERAGE = {
         "Battles with their engagements; commanders, strengths, losses and day-by-day course for the major battles",
     "Samlet personell på 26 datoer, materiell på 7 datoer og tap per kvartal/år for hele østfronten":
         "Total personnel on 26 dates, equipment on 7 dates and losses per quarter/year for the whole Eastern Front",
+    "Luftflåtene i øst med sjefer (skjematisk plassert ved armégruppen de støttet); fly i øst på 5 datoer og fordeling på roller 1941 og 1945":
+        "The air fleets in the East with commanders (placed schematically at the army group they supported); aircraft in the East on 5 dates and their split by role in 1941 and 1945",
+    "Tyske stridsvogner og stormkanoner per type på 6 datoer; sovjetiske per klasse på 7 datoer; våpenkatalog med 63 nye typer og lenker":
+        "German tanks and assault guns by type on 6 dates; Soviet by class on 7 dates; weapons catalogue with 63 new types and links",
 }
 FRONTLINE_NOTE = "Schematic – to be verified against the OKH situation maps"

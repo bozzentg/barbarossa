@@ -37,7 +37,7 @@ async def lifespan(_app):
     db.close()
 
 
-app = FastAPI(title="Barbarossa API", version="0.5.2", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
+app = FastAPI(title="Barbarossa API", version="0.6.0", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
               description="Østfronten 1941–45 dag for dag: tidsavhengig slagorden, posisjoner, hendelser og kilder.")
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 _cors = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
@@ -104,8 +104,9 @@ par AS (SELECT unit_id, parent_id, confidence FROM subordination WHERE valid @> 
 prv AS (SELECT DISTINCT ON (unit_id) unit_id, day, lon, lat, status, precision, hold_days
         FROM position WHERE day <= %(day)s::date ORDER BY unit_id, day DESC),
 nxt AS (SELECT DISTINCT ON (unit_id) unit_id, day, lon, lat FROM position WHERE day > %(day)s::date ORDER BY unit_id, day ASC),
-cmd AS (SELECT DISTINCT ON (unit_id) unit_id, name FROM unit_commander WHERE valid @> %(day)s::date ORDER BY unit_id, lower(valid) DESC)
-SELECT a.*, par.parent_id, par.confidence AS sub_confidence, cmd.name AS commander,
+cmd AS (SELECT DISTINCT ON (unit_id) unit_id, name FROM unit_commander WHERE valid @> %(day)s::date ORDER BY unit_id, lower(valid) DESC),
+sup AS (SELECT unit_id, supported_id FROM air_support WHERE valid @> %(day)s::date)
+SELECT a.*, par.parent_id, par.confidence AS sub_confidence, cmd.name AS commander, sup.supported_id AS support,
        prv.day AS p_day, prv.lon AS p_lon, prv.lat AS p_lat, prv.status AS p_status, prv.precision AS p_precision, prv.hold_days AS p_hold,
        nxt.day AS n_day, nxt.lon AS n_lon, nxt.lat AS n_lat
 FROM active a
@@ -113,6 +114,7 @@ LEFT JOIN par ON par.unit_id = a.id
 LEFT JOIN prv ON prv.unit_id = a.id
 LEFT JOIN nxt ON nxt.unit_id = a.id
 LEFT JOIN cmd ON cmd.unit_id = a.id
+LEFT JOIN sup ON sup.unit_id = a.id
 """
 
 
@@ -134,7 +136,8 @@ def state(date_: str = Query(..., alias="date", max_length=10)):
                           echelon=r["echelon"], type=r["unit_type"],
                           nation=r["nation"], branch=r["branch"], confidence=r["confidence"], template=r["is_template"],
                           parent=r["parent_id"] if r["parent_id"] in active_parent else None,
-                          commander=r["commander"], pos=interpolate(day, prev, nxt)))
+                          commander=r["commander"], pos=interpolate(day, prev, nxt),
+                          support=r["support"] if r["support"] in active_parent else None))
     return {"date": day.isoformat(), "units": units,
             "events": [dict(e, start=e.pop("start_day").isoformat(), end=e.pop("end_day").isoformat()) for e in events]}
 
@@ -171,6 +174,10 @@ def unit_detail(uid: str = PathParam(..., max_length=100)):
                                   (SELECT n.name_en FROM unit_name n WHERE n.unit_id=s.unit_id AND n.valid @> lower(s.valid) LIMIT 1) unit_name_en
                            FROM subordination s WHERE s.parent_id=%s ORDER BY lower(s.valid), s.unit_id""", (uid,)).fetchall()
         pos = c.execute("SELECT day, lon, lat, status, precision FROM position WHERE unit_id=%s ORDER BY day", (uid,)).fetchall()
+        supports = c.execute("""SELECT lower(a.valid) f, upper(a.valid) t, a.supported_id,
+                                  (SELECT n.name FROM unit_name n WHERE n.unit_id=a.supported_id AND n.valid @> lower(a.valid) LIMIT 1) unit_name,
+                                  (SELECT n.name_en FROM unit_name n WHERE n.unit_id=a.supported_id AND n.valid @> lower(a.valid) LIMIT 1) unit_name_en
+                               FROM air_support a WHERE a.unit_id=%s ORDER BY lower(a.valid)""", (uid,)).fetchall()
         evs = c.execute("""SELECT e.id, e.name_no, e.name_en, e.start_day, e.end_day, e.importance FROM event e
                            JOIN event_participant p ON p.event_id=e.id WHERE p.unit_id=%s ORDER BY e.start_day""", (uid,)).fetchall()
         srcs = c.execute("""SELECT s.* FROM source s WHERE s.id IN (
@@ -179,7 +186,8 @@ def unit_detail(uid: str = PathParam(..., max_length=100)):
                                 UNION SELECT e.source_id FROM unit_establishment ue JOIN establishment e ON e.id=ue.establishment_id WHERE ue.unit_id=%(u)s)""",
                          {"u": uid}).fetchall()
         equip = unit_equipment(c, uid)
-    return dict(unit=u, names=names, commanders=cmds, superiors=sup, subordinates=sub, positions=pos, events=evs, sources=srcs, equipment=equip)
+    return dict(unit=u, names=names, commanders=cmds, superiors=sup, subordinates=sub, positions=pos, events=evs, sources=srcs, equipment=equip,
+                supports=supports)
 
 
 # ------------------------------------------------------------------ hendelser
@@ -299,7 +307,8 @@ def _est_items(c, est_ids):
 @app.get("/api/equipment/types")
 def equipment_types():
     with db.conn() as c:
-        return c.execute("""SELECT id, category, name, name_de, name_en, caliber_mm::float AS caliber_mm, description, description_en, sort
+        return c.execute("""SELECT id, category, name, name_de, name_en, caliber_mm::float AS caliber_mm, description, description_en, sort,
+                                   side, service_from, url
                             FROM equipment_type ORDER BY sort""").fetchall()
 
 

@@ -15,7 +15,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 from psycopg.types.range import Range
 
-TABLES = ["front_losses", "front_strength", "strength_item", "strength_report", "unit_establishment", "establishment_item", "establishment", "equipment_type",
+TABLES = ["air_support", "front_losses", "front_strength", "strength_item", "strength_report", "unit_establishment", "establishment_item", "establishment", "equipment_type",
           "event_chronology", "event_figure", "event_commander", "event_source", "event_phase", "event_participant", "event", "position", "unit_source", "subordination",
           "unit_commander", "unit_name", "unit", "frontline", "city", "source", "dataset_meta"]
 
@@ -132,6 +132,14 @@ def load(cur: psycopg.Cursor, data: dict, mode: str = "merge") -> dict:
                      Jsonb(f.get("areas", []))))
     counts["frontlines"] = len(data.get("frontlines", []))
 
+    if "air_support" in data:  # luftflåte → armégruppen den støttet
+        if mode == "merge":
+            cur.execute("DELETE FROM air_support WHERE unit_id = ANY(%s)", (list({a["unit"] for a in data["air_support"]}),))
+        for a in data["air_support"]:
+            cur.execute("INSERT INTO air_support (unit_id, supported_id, valid, source_id) VALUES (%s,%s,%s,%s)",
+                        (a["unit"], a["supported"], _rng(a["valid_from"], a.get("valid_to")), a.get("source")))
+        counts["air_support"] = len(data["air_support"])
+
     if data.get("cities"):
         cur.execute("DELETE FROM city")
         for c in data["cities"]:
@@ -150,13 +158,19 @@ def load(cur: psycopg.Cursor, data: dict, mode: str = "merge") -> dict:
 
 def load_equipment(cur, data: dict, mode: str) -> dict:
     for t in data.get("equipment_types", []):
-        cur.execute("""INSERT INTO equipment_type (id, category, name, name_de, caliber_mm, description, sort, name_en, description_en)
-                       VALUES (%(id)s,%(category)s,%(name)s,%(name_de)s,%(caliber_mm)s,%(description)s,%(sort)s,%(name_en)s,%(description_en)s)
+        cur.execute("""INSERT INTO equipment_type (id, category, name, name_de, caliber_mm, description, sort, name_en, description_en,
+                                                   side, service_from, url)
+                       VALUES (%(id)s,%(category)s,%(name)s,%(name_de)s,%(caliber_mm)s,%(description)s,%(sort)s,%(name_en)s,%(description_en)s,
+                               %(side)s,%(service_from)s,%(url)s)
                        ON CONFLICT (id) DO UPDATE SET category=EXCLUDED.category, name=EXCLUDED.name, name_de=EXCLUDED.name_de,
                        caliber_mm=EXCLUDED.caliber_mm, description=EXCLUDED.description, sort=EXCLUDED.sort,
-                       name_en=EXCLUDED.name_en, description_en=EXCLUDED.description_en""",
-                    {k: t.get(k) for k in ("id", "category", "name", "name_de", "caliber_mm", "description", "sort", "name_en", "description_en")}
-                    | {"sort": t.get("sort", 100)})
+                       name_en=EXCLUDED.name_en, description_en=EXCLUDED.description_en, side=EXCLUDED.side,
+                       service_from=EXCLUDED.service_from, url=EXCLUDED.url""",
+                    {k: t.get(k) for k in ("id", "category", "name", "name_de", "caliber_mm", "description", "sort", "name_en", "description_en",
+                                           "service_from", "url")}
+                    | {"sort": t.get("sort", 100), "side": t.get("side") or "de"})
+        if t.get("url") and not str(t["url"]).lower().startswith(("https://", "http://")):
+            raise ValueError(f"Materielltype {t['id']}: url må begynne med http:// eller https://")
     for e in data.get("establishments", []):
         cur.execute("""INSERT INTO establishment (id, name, unit_kind, valid, basis, source_id, note, name_en, note_en)
                        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)
@@ -226,7 +240,8 @@ def export_equipment(cur) -> dict:
     def iso(d):
         return d.isoformat() if d else None
     types = [dict(id=r["id"], category=r["category"], name=r["name"], name_de=r["name_de"], name_en=r["name_en"], description_en=r["description_en"],
-                  caliber_mm=float(r["caliber_mm"]) if r["caliber_mm"] is not None else None, description=r["description"], sort=r["sort"])
+                  caliber_mm=float(r["caliber_mm"]) if r["caliber_mm"] is not None else None, description=r["description"], sort=r["sort"],
+                  side=r["side"], service_from=r["service_from"], url=r["url"])
              for r in cur.execute("SELECT * FROM equipment_type ORDER BY sort, id")]
     ests = []
     for e in cur.execute("SELECT * FROM establishment ORDER BY id").fetchall():
@@ -330,7 +345,9 @@ def export(cur) -> dict:
     cities = [dict(name=r["name"], name_en=r["name_en"], alt=r["alt"], lon=r["lon"], lat=r["lat"], rank=r["rank"])
               for r in cur.execute("SELECT * FROM city ORDER BY rank, name")]
     return dict(meta=meta["value"] if meta else {}, sources=sources, units=list(units.values()), subordinations=subs,
-                positions=positions, events=events, frontlines=frontlines, cities=cities, **export_equipment(cur), **export_stats(cur))
+                positions=positions, events=events, frontlines=frontlines, cities=cities, **export_equipment(cur), **export_stats(cur),
+                air_support=[dict(unit=r["unit_id"], supported=r["supported_id"], valid_from=iso(r["valid"].lower), valid_to=iso(r["valid"].upper),
+                                  source=r["source_id"]) for r in cur.execute("SELECT * FROM air_support ORDER BY unit_id, lower(valid)")])
 
 
 def load_file(cur, path: Path, mode: str = "merge") -> dict:

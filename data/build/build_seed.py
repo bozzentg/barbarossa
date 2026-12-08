@@ -21,11 +21,12 @@ import i18n_en as EN  # noqa: E402
 import engagements as EG  # noqa: E402
 import battle_details as BD  # noqa: E402
 import front_stats as FS  # noqa: E402
+import arsenal as AS  # noqa: E402
 import oob_1941 as OOB  # noqa: E402
 import regiments as RG  # noqa: E402
 from sources import SOURCES as BASE_SOURCES  # noqa: E402
 
-SOURCES = BASE_SOURCES + EQ.SOURCES + EG.SOURCES + FS.SOURCES
+SOURCES = BASE_SOURCES + EQ.SOURCES + EG.SOURCES + FS.SOURCES + AS.SOURCES
 
 D0 = "1941-06-22"
 END = "1945-05-09"
@@ -92,6 +93,17 @@ for a in AR.ARMIES:
         add_sub(a["id"], p, x, y, conf=a.get("conf", "high"), src="barch-rh20")
     if a["id"] in AR.TRACKS:
         add_track(a["id"], AR.TRACKS[a["id"]])
+
+# ---------------------------------------------------------------- Luftwaffe (luftflåtene i øst)
+for uid, ech, names, cmds, (desc, desc_en) in AS.LW_UNITS:
+    add_unit(uid, echelon=ech, type="hq" if ech == "command" else "air", branch="Luftwaffe", description=desc,
+             names=[dict(valid_from=a, valid_to=b, name=n, short=s) for a, b, n, s in names],
+             commanders=[dict(valid_from=a, valid_to=b, name=n) for a, b, n in cmds],
+             archive_ref="BArch RL 2" if uid == "okl" else "BArch RL 7", sources=["wiki-luftflotten"])
+    units[uid]["_desc_en"] = desc_en
+    if uid != "okl":
+        add_sub(uid, "okl", names[0][0], names[-1][1], src="wiki-luftflotten")
+air_support = [dict(unit=u, supported=g, valid_from=a, valid_to=b, source="wiki-luftflotten") for u, a, b, g in AS.SUPPORT]
 
 # ---------------------------------------------------------------- slagorden 22.06.1941
 DEFAULT_UNTIL = {"corps": "1941-07-15", "division": "1941-07-10", "brigade": "1941-07-31", "regiment": "1941-07-31"}
@@ -243,8 +255,15 @@ for e in EV.EVENTS:
     events.append(ev)
 
 # ---------------------------------------------------------------- våpen og materiell
-equipment_types = [dict(id=i, category=c, name=n, name_de=de, caliber_mm=cal, description=desc, sort=so)
+equipment_types = [dict(id=i, category=c, name=n, name_de=de, caliber_mm=cal, description=desc, sort=so, side="de",
+                        service_from=AS.EXISTING[i][0], url=AS.EXISTING[i][1])
                    for i, c, n, de, cal, desc, so in EQ.TYPES]
+for k, (i, side, c, yr, n, de, cal, url, desc, n_en, desc_en) in enumerate(AS.CATALOG):
+    equipment_types.append(dict(id=i, category=c, name=n, name_de=de, caliber_mm=cal, description=desc, sort=200 + k, side=side,
+                                service_from=yr, url=url, _en=(n_en, desc_en)))
+for t in equipment_types:
+    assert t["side"] in ("de", "su") and (t["url"] is None or t["url"].startswith("https://")), t["id"]
+    assert t["service_from"] is None or 1890 <= t["service_from"] <= 1945, t["id"]
 eq_ids = {e["id"] for e in equipment_types}
 est_by = {}
 establishments = []
@@ -403,10 +422,11 @@ _src = {s["id"] for s in SOURCES}
 
 # ---------------------------------------------------------------- samlet styrke og tap (statistikk)
 front_strength, front_losses = FS.build()
+front_strength += AS.build()
 _seen = set()
 for r in front_strength:
-    assert r["source"] in _src and r["side"] in ("de", "axis_allies", "axis", "su"), r
-    assert r["category"] in ("personnel", "tanks", "guns", "aircraft") and r["value"] > 0, r
+    assert r["source"] in _src and r["side"] in ("de", "axis_allies", "axis", "su", "lw"), r
+    assert (r["category"] in ("personnel", "tanks", "guns", "aircraft") and r["value"] > 0) or (r["category"] in AS.STAT_CATEGORIES and r["value"] >= 0), r
     assert d("1941-06-22") <= d(r["date"]) <= d("1945-05-09"), r
     assert bool(r["note"]) == bool(r["note_en"]), r
     k = (r["date"], r["side"], r["category"], r["source"])
@@ -453,11 +473,11 @@ for uid, (nm, sh) in EN.UNIT_NAMES.items():
             n.update(name_en=nm, short_en=sh)
 for u in units.values():
     u["fate_en"] = EN.FATES.get(u["id"]) if u.get("fate") else None
-    u["description_en"] = EN.DESCRIPTIONS.get(u["id"]) if u.get("description") else None
+    u["description_en"] = (u.pop("_desc_en", None) or EN.DESCRIPTIONS.get(u["id"])) if u.get("description") else None
     assert bool(u.get("fate")) == bool(u["fate_en"]), ("fate", u["id"])
     assert bool(u.get("description")) == bool(u["description_en"]), ("desc", u["id"])
 for t in equipment_types:
-    t["name_en"], t["description_en"] = EN.EQUIPMENT[t["id"]]
+    t["name_en"], t["description_en"] = t.pop("_en", None) or EN.EQUIPMENT[t["id"]]
 def _en_note(n):
     if not n:
         return None
@@ -482,7 +502,7 @@ for s_ in SOURCES:
     assert not s_.get("note") or s_["note_en"], ("source note", s_["id"])
 
 seed = dict(
-    meta=dict(name="Barbarossa – østfronten dag for dag", name_en="Barbarossa – the Eastern Front day by day", version="0.5.2", period=dict(start=D0, end="1945-05-08"),
+    meta=dict(name="Barbarossa – østfronten dag for dag", name_en="Barbarossa – the Eastern Front day by day", version="0.6.0", period=dict(start=D0, end="1945-05-08"),
               perspective="Tysk side (inkl. aksemaktenes armeer på armé-nivå)",
               coverage=[
                   dict(level="army_group", from_="1941-06-22", to="1945-05-08", note="Navnehistorikk og sjefer"),
@@ -494,6 +514,8 @@ seed = dict(
                   dict(level="equipment", from_="1941-06-22", to="1941-12-31", note="Faktiske stridsvogntall for 17 panserdivisjoner (22.06.1941); autorisert KStN-oppsett for infanteri- og panserdivisjoner"),
                   dict(level="battle", from_="1941-06-22", to="1945-05-08", note="Slag med trefninger under; sjefer, styrker, tap og forløp dag for dag for de store slagene"),
                   dict(level="stats", from_="1941-06-22", to="1945-05-08", note="Samlet personell på 26 datoer, materiell på 7 datoer og tap per kvartal/år for hele østfronten"),
+                  dict(level="air", from_="1941-06-22", to="1945-05-08", note="Luftflåtene i øst med sjefer (skjematisk plassert ved armégruppen de støttet); fly i øst på 5 datoer og fordeling på roller 1941 og 1945"),
+                  dict(level="armour", from_="1941-06-22", to="1945-05-08", note="Tyske stridsvogner og stormkanoner per type på 6 datoer; sovjetiske per klasse på 7 datoer; våpenkatalog med 63 nye typer og lenker"),
               ]),
     sources=SOURCES,
     units=list(units.values()),
@@ -503,6 +525,7 @@ seed = dict(
     frontlines=frontlines,
     cities=cities,
     equipment_types=equipment_types,
+    air_support=air_support,
     establishments=establishments,
     unit_establishments=unit_establishments,
     strength_reports=strength_reports, front_strength=front_strength, front_losses=front_losses,

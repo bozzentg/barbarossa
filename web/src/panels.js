@@ -1,5 +1,5 @@
 // Detaljpanel (enhet/hendelse/intro), «Om dataene» og tegnforklaring. Alle tekster går via i18n.
-import { iconSVG } from './symbols.js';
+import { iconSVG, markOf } from './symbols.js';
 import { TANK_IDS, ACTUAL_VALID_DAYS } from './data/equipment.js';
 import { diffDays } from './data/temporal.js';
 import { h, longDate, period, validPeriod, fmtN } from './format.js';
@@ -8,6 +8,8 @@ import { evIconSVG } from './evicons.js';
 
 /** Bare http(s)-lenker fra dataene blir klikkbare (aldri javascript: o.l.). */
 const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
+/** Våpennavn som lenke til artikkelen om våpenet (når den finnes). */
+export const wlink = (ty, text) => (safeUrl(ty?.url) ? `<a class="wlink" href="${h(ty.url)}" target="_blank" rel="noopener noreferrer">${h(text)}</a>` : h(text));
 export const srcHTML = (s) => { const title = L(s, 'title'), note = L(s, 'note'), url = safeUrl(s.url);
   return `<p class="src"><span class="role">${h(tm('role', s.role))}</span>${url ? `<a href="${h(url)}" target="_blank" rel="noopener">${h(title)}</a>` : h(title)}` +
   `${s.signature ? ` · <b>${h(s.signature)}</b>` : ''}${s.archive ? ` · ${h(s.archive)}` : ''}${note ? `<br><span style="color:var(--muted)">${h(note)}</span>` : ''}</p>`; };
@@ -25,8 +27,8 @@ export function introHTML(day, events, coverage) {
 }
 
 // ------------------------------------------------------------------ våpen og materiell
-const CAT_ORDER = ['personell', 'stridsvogn', 'selvdrevet skyts', 'panserbil', 'pansret personellkjøretøy', 'artilleri', 'infanteriskyts',
-  'panservern', 'bombekaster', 'maskingevær', 'kjøretøy', 'hester'];
+export const CAT_ORDER = ['personell', 'stridsvogn', 'selvdrevet skyts', 'panserbil', 'pansret personellkjøretøy', 'artilleri', 'infanteriskyts',
+  'panservern', 'bombekaster', 'maskingevær', 'kjøretøy', 'hester', 'stormkanon', 'panserjager', 'luftvern', 'rakettartilleri', 'håndvåpen', 'fly'];
 
 export function barsHTML(items, T) {
   const rows = [...TANK_IDS, 'sig33sf'].filter((k) => items[k]).map((k) => [k, items[k]]);
@@ -34,7 +36,7 @@ export function barsHTML(items, T) {
   const max = Math.max(...rows.map((r) => r[1]));
   const total = TANK_IDS.reduce((a, k) => a + (items[k] || 0), 0);
   return `<div class="bars" role="img" aria-label="${h(t('tanksAria'))}">${rows.map(([k, v]) => `<div class="bar-row" title="${h(L(T[k], 'description'))}">
-    <span class="bl">${h(L(T[k], 'name') || k)}</span><span class="bt"><span class="bf" style="width:${((v / max) * 100).toFixed(1)}%"></span></span><span class="bv">${fmtN(v)}</span></div>`).join('')}
+    <span class="bl">${wlink(T[k], L(T[k], 'name') || k)}</span><span class="bt"><span class="bf" style="width:${((v / max) * 100).toFixed(1)}%"></span></span><span class="bv">${fmtN(v)}</span></div>`).join('')}
     <div class="bar-sum">${h(t('tanksTotal'))}<b>${fmtN(total)}</b></div></div>`;
 }
 
@@ -46,7 +48,7 @@ export function tableHTML(rows, T, opts = {}) {
   if (!cats.length) return '';
   return `<table class="eq">${cats.map((c) => `<tr class="cat"><td colspan="2">${h(tm('cats', c))}</td></tr>` + byCat.get(c).sort((a, b) => a.t.sort - b.t.sort)
     .map((r) => { const nm = L(r.t, 'name'), note = L(r, 'note');
-      return `<tr title="${h(L(r.t, 'description'))}"><td>${h(nm)}${r.t.name_de && r.t.name_de !== nm ? `<small>${h(r.t.name_de)}</small>` : ''}${note ? `<small class="nt">${h(note)}</small>` : ''}</td>
+      return `<tr title="${h(L(r.t, 'description'))}"><td>${wlink(r.t, nm)}${r.t.name_de && r.t.name_de !== nm ? `<small>${h(r.t.name_de)}</small>` : ''}${note ? `<small class="nt">${h(note)}</small>` : ''}</td>
       <td class="num">${fmtN(r.quantity)}${r.base_quantity != null && r.base_quantity !== r.quantity ? `<small>${h(t('standard'))} ${fmtN(r.base_quantity)}</small>` : ''}</td></tr>`; }).join('')).join('')}</table>`;
 }
 
@@ -91,12 +93,13 @@ export function unitHTML(d, cur, day, extra = '') {
   const pos = cur?.p;
   const kidsNow = d.subordinates.filter((s) => s.from <= day && (!s.to || day < s.to));
   return `<div class="hd">${iconSVG({ ...u, type: u.type || u.unit_type }, 30)}<div><h2>${h(nm)}</h2>
-    <p class="alt">${h(tm('ech', u.echelon))} · ${h(tm('type', u.type || u.unit_type))} · ${h(tm('nation', u.nation))}${u.branch ? ' · ' + h(u.branch) : ''}</p></div></div>
-  <div class="badges"><span class="badge ${u.confidence === 'high' ? 'ok' : 'warn'}">${h(tm('conf', u.confidence))}</span>
+    <p class="alt">${h((u.type || u.unit_type) === 'air' && u.echelon === 'army' ? t('airFleet') : tm('ech', u.echelon))} · ${h(tm('type', u.type || u.unit_type))} · ${h(tm('nation', u.nation))}${u.branch ? ' · ' + h(u.branch) : ''}</p></div></div>
+  <div class="badges">${markOf(u) ? `<span class="badge br-${markOf(u)}">${markOf(u) === 'ss' ? 'Waffen-SS' : 'Luftwaffe'}</span>` : ''}<span class="badge ${u.confidence === 'high' ? 'ok' : 'warn'}">${h(tm('conf', u.confidence))}</span>
     ${pos ? `<span class="badge">${h(tm('mode', pos.mode))}</span><span class="badge">${h(tm('status', pos.status))}</span>` : ''}
     ${pos && pos.precision === 'schematic' || pos?.mode === 'derived' || pos?.mode === 'centroid' ? `<span class="badge warn">${h(t('schematicPlace'))}</span>` : ''}</div>
   ${cur ? `<dl class="kv"><dt>${h(t('date'))}</dt><dd>${h(longDate(day))}</dd>
     <dt>${h(t('subordinated'))}</dt><dd>${cur.parent ? lnkUnit(cur.parent, cur.parentName) : '–'}</dd>
+    ${cur.support ? `<dt>${h(t('supports'))}</dt><dd>${lnkUnit(cur.support, cur.supportName || cur.support)}</dd>` : ''}
     <dt>${h(t('commander'))}</dt><dd>${h(cur.commander || '–')}</dd>
     ${pos ? `<dt>${h(t('position'))}</dt><dd>${h(t('posFmt', pos.lat.toFixed(2), pos.lon.toFixed(2)))}</dd>` : ''}</dl>` : `<p class="note">${h(t('notActive', longDate(day)))}</p>`}
   ${u.fate ? `<h3>${h(t('fate'))}</h3><p>${h(L(u, 'fate'))}</p>` : ''}
@@ -105,6 +108,7 @@ export function unitHTML(d, cur, day, extra = '') {
   ${extra}
   ${d.names.length > 1 ? `<h3>${h(t('nameHist'))}</h3><table class="hist">${d.names.map((n) => `<tr><td>${h(validPeriod(n.from, n.to))}</td><td>${h(L(n, 'name'))}</td></tr>`).join('')}</table>` : ''}
   ${d.commanders.length ? `<h3>${h(t('commanders'))}</h3><table class="hist">${d.commanders.map((c) => `<tr><td>${h(validPeriod(c.from, c.to))}</td><td>${h(c.name)}</td></tr>`).join('')}</table>` : ''}
+  ${d.supports?.length ? `<h3>${h(t('supHistAir'))}</h3><table class="hist">${d.supports.map((s) => `<tr><td>${h(validPeriod(s.from, s.to))}</td><td>${lnkUnit(s.unit, L(s, 'unitName'))}</td></tr>`).join('')}</table>` : ''}
   ${d.superiors.length ? `<h3>${h(t('supHist'))}</h3><table class="hist">${d.superiors.map((s) => `<tr><td>${h(validPeriod(s.from, s.to))}</td><td>${lnkUnit(s.parent, L(s, 'parentName'))}${s.confidence !== 'high' ? ` <span class="badge warn">${h(tm('conf', s.confidence))}</span>` : ''}</td></tr>`).join('')}</table>` : ''}
   ${d.events.length ? `<h3>${h(t('events'))}</h3><ul class="evlist">${d.events.map((e) => `<li>${lnkEvent(e.id, L(e, 'name'))} <span style="color:var(--muted)">${h(period(e.start, e.end))}</span></li>`).join('')}</ul>` : ''}
   <h3>${h(t('knownPos'))}</h3><p>${d.positions.length ? h(t('posText', d.positions.length, period(d.positions[0].date, d.positions[d.positions.length - 1].date))) : h(t('posNone'))}</p>
@@ -163,6 +167,8 @@ export function legendHTML() {
   return ex.map(([k, u]) => `<div class="row">${iconSVG(u, 15)}<span>${h(t(k))}</span></div>`).join('') +
     `<div class="row"><svg width="26" height="10"><path d="M1 5H25" stroke="var(--su)" stroke-width="3"/></svg><span>${h(t('lgFront'))}</span></div>
      <div class="row"><svg width="26" height="14"><rect x="1" y="1" width="24" height="12" rx="2" fill="var(--land)"/><defs><pattern id="ctrl-hatch-lg" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--ctrl)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--ctrl-line)" stroke-width="2"/></pattern></defs><rect x="1" y="1" width="24" height="12" rx="2" fill="url(#ctrl-hatch-lg)" stroke="var(--line)"/></svg><span>${h(t('lgCtrl'))}</span></div>
+     <div class="row">${iconSVG({ echelon: 'army', type: 'air', nation: 'DE', branch: 'Luftwaffe' }, 15)}<span>${h(t('lgLw'))}</span></div>
+     <div class="row">${iconSVG({ echelon: 'division', type: 'motorized', nation: 'DE', branch: 'Waffen-SS' }, 15)}<span>${h(t('lgSs'))}</span></div>
      <div class="row"><svg width="26" height="12"><path d="M2 6H18" stroke="var(--su)" stroke-width="3"/><path d="M17 1L25 6L17 11z" fill="var(--su)"/></svg><span>${h(t('lgSovAtt'))}<span style="color:var(--de)">${h(t('lgBlue'))}</span></span></div>
      <div class="row"><svg width="26" height="14"><rect x="1" y="1" width="24" height="12" fill="url(#hatch-su)" stroke="var(--su)" stroke-dasharray="3 2"/></svg><span>${h(t('lgPocket'))}</span></div>
      <div class="row">${evIconSVG('battle', 16)}<span>${h(t('legendBattle'))}</span></div>

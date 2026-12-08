@@ -1,5 +1,5 @@
 // Slagorden som tre for valgt dato. Ekspansjon huskes på tvers av datoer.
-import { iconSVG } from './symbols.js';
+import { iconSVG, markOf } from './symbols.js';
 import { echRank } from './data/temporal.js';
 import { h } from './format.js';
 import { t, L, locale } from './i18n.js';
@@ -48,7 +48,7 @@ export function createTree(el, { onSelect, templates }) {
     const hasKids = ch.length > 0;
     let s = `<div class="node${selected === u.id ? ' sel' : ''}${u.template ? ' tpl' : ''}" role="treeitem" aria-expanded="${hasKids ? open : ''}" data-id="${h(u.id)}">` +
       `<button class="tog" ${hasKids ? '' : 'disabled'} aria-label="${t(open ? 'close' : 'open')}">${open ? '▾' : '▸'}</button>` +
-      `<span class="nm">${icon(u)}<span>${h(u.name)}${u.commander ? `<small>${h(u.commander)}</small>` : ''}</span></span>` +
+      `<span class="nm">${icon(u)}<span>${h(u.name)}${markOf(u) ? ` <b class="br br-${markOf(u)}">${markOf(u) === 'ss' ? 'SS' : 'LW'}</b>` : ''}${u.commander ? `<small>${h(u.commander)}</small>` : ''}</span></span>` +
       (u.template ? `<span class="mark">${h(t('tplMark'))}</span>` : u.confidence === 'low' ? `<span class="mark">${h(t('lowMark'))}</span>` : '') + '</div>';
     if (hasKids && open) s += `<div class="kids" role="group">${ch.map((c) => nodeHTML(c, depth + 1)).join('')}</div>`;
     if (tpl) {

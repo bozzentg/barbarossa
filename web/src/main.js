@@ -53,6 +53,7 @@ async function boot() {
     evTree = createEventTree($('evtree'), { onSelect: (id) => { selectEvent(id); ui.left.classList.remove('open'); } });
     evTree.setEvents(init.events);
     stats = createStats($('stats'), { onDate: (d) => setDay(d) });
+    stats.setTypes(T);
     $('legend').innerHTML = legendHTML();
     bindUI();
     const hm = HASH.exec(location.hash);
@@ -153,6 +154,7 @@ async function renderDetail() {
     if (!d) { st.unit = null; return renderDetail(); }
     const cur = st.byId.get(st.unit);
     if (cur && cur.parent) cur.parentName = st.byId.get(cur.parent)?.name;
+    if (cur && cur.support) cur.supportName = st.byId.get(cur.support)?.name;
     const hasOwn = d.equipment && (d.equipment.reports?.length || d.equipment.establishments?.length);
     const extra = hasOwn ? equipmentHTML(d.equipment, T, st.day)
       : cur && echRank(cur.echelon) < echRank('division') ? aggregateHTML(aggregate(st.unit, st.kids, st.equip), T, st.day) : '';
@@ -251,6 +253,7 @@ function bindUI() {
   ui.ech.onchange = () => map.update({ threshold: ui.ech.value });
   $('optFront').onchange = (e) => map.update({ showFront: e.target.checked });
   $('optEvents').onchange = (e) => map.update({ showEvents: e.target.checked });
+  $('optAir').onchange = (e) => map.update({ showAir: e.target.checked });
   $('optBorders').onchange = (e) => map.setBorders(e.target.checked);
   $('btnReset').onclick = () => map.reset();
   $('search').oninput = (e) => (tab === 'battles' ? evTree : tree).search(e.target.value);

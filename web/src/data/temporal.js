@@ -69,6 +69,16 @@ export function derivePositions(units) {
     ch.forEach(place);
   };
   units.filter((u) => !u.parent || !byId.has(u.parent)).forEach(place);
+  // 3) luftflåter uten egen posisjon: skjematisk litt bak (vest for) armégruppen de støttet
+  let moved = false;
+  for (const u of units) {
+    const g = !u.p && u.support ? byId.get(u.support) : null;
+    if (!g?.p) continue;
+    const k = Math.cos((g.p.lat * Math.PI) / 180);
+    u.p = { lon: g.p.lon - 90 / (111.32 * k), lat: g.p.lat + 30 / 110.57, mode: 'support', status: 'reserve' };
+    moved = true;
+  }
+  if (moved) units.filter((u) => !u.parent || !byId.has(u.parent)).forEach((u) => visit(u)); // f.eks. OKL: tyngdepunkt av luftflåtene
   return { byId, kids };
 }
 

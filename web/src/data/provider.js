@@ -48,6 +48,7 @@ function apiProvider(meta) {
         commanders: d.commanders.map((c) => ({ from: c.f, to: c.t, name: c.name })),
         superiors: d.superiors.map((s) => ({ from: s.f, to: s.t, parent: s.parent_id, parentName: s.parent_name, parentName_en: s.parent_name_en, confidence: s.confidence, source: s.source_id })),
         subordinates: d.subordinates.map((s) => ({ from: s.f, to: s.t, unit: s.unit_id, unitName: s.unit_name, unitName_en: s.unit_name_en })),
+        supports: (d.supports || []).map((s) => ({ from: s.f, to: s.t, unit: s.supported_id, unitName: s.unit_name, unitName_en: s.unit_name_en })),
         positions: d.positions.map((p) => ({ date: p.day, lon: p.lon, lat: p.lat, status: p.status, precision: p.precision })),
         events: d.events.map((e) => ({ id: e.id, name: e.name_no, name_en: e.name_en, start: e.start_day, end: e.end_day })),
         sources: d.sources,
@@ -78,6 +79,7 @@ async function staticProvider() {
   const group = (arr, key) => { const m = new Map(); for (const x of arr) { const k = x[key]; if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return m; };
   const subsBy = group(data.subordinations, 'unit');
   const subsByParent = group(data.subordinations, 'parent');
+  const supBy = group(data.air_support || [], 'unit');
   const posBy = group([...data.positions].sort((a, b) => (a.date < b.date ? -1 : 1)), 'unit');
   const srcBy = new Map(data.sources.map((s) => [s.id, s]));
   const evBy = new Map(data.events.map((e) => [e.id, e]));
@@ -109,10 +111,10 @@ async function staticProvider() {
         const cmd = u.commanders.filter((c) => inRange(day, c.valid_from, c.valid_to)).pop();
         out.push({ id: u.id, name: n.name, short: n.short, name_en: n.name_en || null, short_en: n.short_en || null, echelon: u.echelon, type: u.type, nation: u.nation, branch: u.branch,
           confidence: u.confidence, template: u.template, parent: sub ? sub.parent : null, commander: cmd ? cmd.name : null,
-          pos: interpolate(day, prev, next) });
+          pos: interpolate(day, prev, next), support: (supBy.get(u.id) || []).find((s) => inRange(day, s.valid_from, s.valid_to))?.supported || null });
       }
       const active = new Set(out.map((u) => u.id));
-      for (const u of out) if (u.parent && !active.has(u.parent)) u.parent = null;
+      for (const u of out) { if (u.parent && !active.has(u.parent)) u.parent = null; if (u.support && !active.has(u.support)) u.support = null; }
       const events = data.events.filter((e) => e.start <= day && e.end >= day)
         .map(({ id, name_no, name_en, kind, importance, start, end, lon, lat, parent }) => ({ id, name_no, name_en, kind, importance, start, end, lon, lat, parent: parent || null }))
         .sort((a, b) => a.importance - b.importance);
@@ -132,6 +134,7 @@ async function staticProvider() {
         commanders: u.commanders.map((c) => ({ from: c.valid_from, to: c.valid_to, name: c.name })),
         superiors: (subsBy.get(id) || []).map((s) => ({ from: s.valid_from, to: s.valid_to, parent: s.parent, parentName: nm(s.parent, s.valid_from), parentName_en: nmEn(s.parent, s.valid_from), confidence: s.confidence, source: s.source })),
         subordinates: (subsByParent.get(id) || []).map((s) => ({ from: s.valid_from, to: s.valid_to, unit: s.unit, unitName: nm(s.unit, s.valid_from), unitName_en: nmEn(s.unit, s.valid_from) })),
+        supports: (supBy.get(id) || []).map((s) => ({ from: s.valid_from, to: s.valid_to, unit: s.supported, unitName: nm(s.supported, s.valid_from), unitName_en: nmEn(s.supported, s.valid_from) })),
         positions: posBy.get(id) || [],
         events: (evByUnit.get(id) || []).map((e) => ({ id: e.id, name: e.name_no, name_en: e.name_en, start: e.start, end: e.end })),
         sources: [...new Set([...u.sources, ...(data.strength_reports || []).filter((r) => r.unit === id).map((r) => r.source),
