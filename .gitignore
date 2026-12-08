@@ -1,0 +1,9 @@
+/.env
+node_modules/
+web/dist/
+web/dist-static/
+web/public/data/snapshot.json
+backups/*.dump
+__pycache__/
+.pytest_cache/
+data/export_*.json

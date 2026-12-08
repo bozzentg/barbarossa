@@ -1,0 +1,24 @@
+{
+  "name": "barbarossa-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run snapshot && vite build",
+    "build:static": "npm run snapshot && vite build --mode static --outDir dist-static",
+    "basemap": "node scripts/build-basemap.mjs",
+    "snapshot": "node scripts/make-snapshot.mjs",
+    "test": "node scripts/test-temporal.mjs"
+  },
+  "dependencies": {
+    "d3-geo": "3.1.1",
+    "d3-selection": "3.0.0",
+    "d3-zoom": "3.0.0",
+    "milsymbol": "2.2.0",
+    "topojson-client": "3.1.0"
+  },
+  "devDependencies": {
+    "vite": "5.4.11"
+  }
+}

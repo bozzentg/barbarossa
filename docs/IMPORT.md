@@ -1,0 +1,68 @@
+# Fylle databasen
+
+Alle veier fører til det kanoniske JSON-formatet (se DATAMODELL.md) eller til spesialimportene nedenfor. Alt importeres med `merge`, slik at eksisterende data oppdateres per enhet og per hendelse. Hver kjøring logges i `ingest_run`.
+
+## 1. Kildemodulene (anbefalt for kuraterte data)
+
+Rediger filene i `data/build/` (slagorden, armeer, hendelser, frontlinjer) og bygg på nytt:
+
+```bash
+python3 data/build/build_seed.py          # validerer: kilder, perioder, sykluser, koordinater
+docker compose exec api python -m app.cli load /srv/data/seed/barbarossa_seed.json   # eller POST /api/import
+```
+
+## 2. Posisjoner fra regneark (CSV)
+
+```csv
+unit,date,lon,lat,status,precision,hold_days,source,note
+pd-7,1941-07-09,30.20,55.19,attack,approx,,barch-rh2-lagekarten,Lagekarte 09.07.1941
+```
+
+```bash
+python -m app.cli positions-csv posisjoner.csv
+```
+
+## 3. Frontlinjer fra QGIS (digitalisering av Lagekarten)
+
+1. Last ned Lagekarte-skannet (BArch Kart RH 2 / germandocsinrussia).
+2. Georeferer i QGIS (Georeferencer, minst 6 kontrollpunkter på byer og elveløp, polynomisk 2. grad, EPSG:4326).
+3. Tegn frontlinjen som LineString i et nytt lag. Rekkefølge: nordfronten først, deretter hovedfronten fra nord mot sør, til slutt lommer.
+4. Eksporter som GeoJSON og importer:
+
+```bash
+python -m app.cli frontline-geojson front_1941-07-17.geojson 1941-07-17 --source barch-rh2-lagekarten --precision approx
+```
+
+Med PostGIS kan QGIS også koble seg direkte til databasen og vise visningene `gis_*` for kontroll.
+
+## 4. Slagorden fra Tessin / Archivportal
+
+Bestandsbeskrivelsene for RH 20-<nr> inneholder linjer av typen:
+
+```
+Juni 1: LVII: 17. Pz., 198, 15 - XXIV: SSW, 3. Pz., 19. Pz. - XXXX: 257, 46
+```
+
+En parser for dette formatet hører til i neste versjon (se VEIKART.md). Resultatet blir `subordination`-rader per måned med `confidence=medium` og kilde `tessin` eller `barch-rh20`.
+
+## 5. Wikidata (kandidater, ikke ferdige data)
+
+```bash
+python -m app.cli wikidata kandidater.json
+```
+
+Kommandoen henter tyske militære enheter med «del av», opprettet og oppløst til en staging-fil. Gå gjennom filen før du konverterer den til kanonisk format, siden Wikidata har varierende kvalitet.
+
+## 6. API
+
+```bash
+curl -X POST "http://localhost:8080/api/import?mode=merge" \
+     -H "X-Admin-Token: $ADMIN_TOKEN" -H "Content-Type: application/json" --data @endringer.json
+```
+
+## Sikkerhetskopi
+
+```bash
+make backup                    # pg_dump til backups/
+make export                    # kanonisk JSON (lesbar, versjonerbar i git)
+```

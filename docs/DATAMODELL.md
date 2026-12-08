@@ -1,0 +1,50 @@
+# Datamodell
+
+Alle gyldighetsperioder er halvåpne: `[fra, til)`. `til` er første dag det **ikke** lenger gjelder.
+
+## Tabeller
+
+| Tabell | Nøkkelfelt | Merknad |
+|---|---|---|
+| `unit` | `id`, `nation`, `branch`, `echelon`, `unit_type`, `confidence`, `is_template`, `archive_ref`, `fate` | Én stab/avdeling med kontinuitet. `echelon` ∈ command, army_group, army, corps, division, brigade, regiment, battalion, company, platoon, squad |
+| `unit_name` | `unit_id`, `valid`, `name`, `short_name` | Navn og **aktive perioder**. Ingen overlapp (eksklusjonsbegrensning). Eksempel: `hgr-don` heter Don → Süd → Nordukraine → A → Mitte |
+| `unit_commander` | `unit_id`, `valid`, `name` | Sjefer over tid |
+| `subordination` | `unit_id`, `parent_id`, `valid`, `kind`, `confidence`, `source_id` | Én overordnet per dag (eksklusjonsbegrensning) |
+| `position` | `unit_id`, `day`, `lon`, `lat`, `status`, `precision`, `hold_days`, `source_id` | Glisne kjente punkter. `status` ∈ attack, defend, retreat, encircled, destroyed, reserve. `precision` ∈ exact, approx, schematic |
+| `event` | `id`, `kind`, `importance`, `start_day`, `end_day`, `lon`, `lat`, tekstfelt | Slag og operasjoner. Navn på norsk, tysk og russisk |
+| `event_phase` | `event_id`, `seq`, `day`, `title`, `body`, `arrows` (jsonb), `areas` (jsonb) | Skisser: piler `{side:'de'\|'su', coords:[[lon,lat],…]}`, områder `{kind:'pocket'\|'siege', coords:[…]}` |
+| `event_participant` | `event_id`, `unit_id`, `side`, `role` | Deltakende avdelinger |
+| `frontline` | `day`, `segments` (jsonb), `precision` | Nøkkeldatoer for frontlinjen |
+| `source`, `unit_source`, `event_source` | | Kilderegister. `role` ∈ used (brukt), pointer (arkivbestand til verifisering), reference (litteratur) |
+| `city`, `dataset_meta`, `ingest_run` | | Byer, metadata (inkl. dekning) og importlogg |
+
+PostGIS-migreringen legger til `geom`-kolonner (Point 4326) og visningene `gis_frontline`, `gis_event_arrow`, `gis_event_area` og `gis_unit_position`. Disse kan åpnes direkte i QGIS.
+
+## Kanonisk JSON-format (seed, eksport, import)
+
+```json
+{
+  "meta": {"version": "0.1.0", "coverage": [...]},
+  "sources": [{"id": "barch-rh19-ii", "kind": "archive", "role": "pointer", "title": "...", "signature": "RH 19-II", "url": "..."}],
+  "units": [{"id": "pd-7", "nation": "DE", "branch": "Heer", "echelon": "division", "type": "armour",
+             "names": [{"valid_from": "1941-06-22", "valid_to": "1941-08-25", "name": "7. Panzer-Division", "short": "7. PD"}],
+             "commanders": [{"valid_from": "1941-06-22", "valid_to": "1941-08-25", "name": "Hans Frhr. von Funck"}],
+             "confidence": "high", "template": false, "sources": ["wiki-oob-barbarossa"]}],
+  "subordinations": [{"unit": "pd-7", "parent": "k-xxxix", "valid_from": "1941-06-22", "valid_to": "1941-08-25", "confidence": "high", "source": "..."}],
+  "positions": [{"unit": "k-xxxix", "date": "1941-06-24", "lon": 25.28, "lat": 54.69, "status": "attack", "precision": "schematic", "hold_days": null, "source": "..."}],
+  "events": [{"id": "kursk", "kind": "battle", "importance": 1, "start": "1943-07-05", "end": "1943-07-16", "lon": 36.2, "lat": 51.7,
+              "name_no": "...", "summary": "...", "description": "...", "participants": [{"unit": "aok9", "side": "axis"}],
+              "phases": [{"date": "1943-07-05", "title": "...", "text": "...", "arrows": [...], "areas": [...]}], "sources": ["drzw"]}],
+  "frontlines": [{"date": "1941-06-22", "segments": [[[lon, lat], ...], ...], "precision": "schematic"}],
+  "cities": [{"name": "Kyiv", "alt": "Kiev", "lon": 30.52, "lat": 50.45, "rank": 1}]
+}
+```
+
+## Konvensjoner for id-er
+
+`hgr-*` armégrupper (stabslinje), `aok*` / `pzgr*` armeer og panserarmeer, `k-<romertall>` korps, `id-N`, `idmot-N`, `pd-N`, `gd-N`, `led-N`, `sd-N`, `kd-N` divisjoner, `ir-N` og `ar-N` regimenter, `ss-*` Waffen-SS. Allierte har prefiks for nasjon: `ro-`, `hu-`, `it-`, `sk-`.
+
+## Sikkerhet og presisjon
+
+- `confidence`: high (to samstemte kilder eller én autoritativ), medium (én sekundærkilde / standardlitteratur), low (motstridende kilder), template (KStN-mal).
+- `precision`: exact (koordinat fra kart eller dokument), approx (±5–10 km), schematic (±25–60 km, illustrativ).

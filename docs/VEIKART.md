@@ -1,0 +1,20 @@
+# Veikart
+
+## v0.2 – tysk side, bredere dekning
+- [ ] **Tessin-parser**: månedlig underlagt-forhold for alle korps og divisjoner 1941–45 fra Tessin og Archivportal-beskrivelsene (RH 20/21).
+- [ ] **Slagorden på nøkkeldatoer** ned til divisjon: 28.06.1942 (Blau), 19.11.1942 (Uranus), 05.07.1943 (Zitadelle), 22.06.1944 (Bagration), 12.01.1945 (Weichsel–Oder), 16.04.1945 (Berlin).
+- [ ] **Lagekarten-digitalisering**: ukentlige frontlinjer (ca. 200 kart) erstatter de skjematiske. Presisjon `approx`.
+- [ ] Regimenter for alle divisjoner 1941 (Niehorster/Tessin) og fullt oppsett for panserdivisjonene.
+- [ ] Sidehenvisninger til DRZW og arkivsignaturer per hendelse.
+- [ ] Styrkemeldinger (Zustandsberichte): personell og stridsvogner per divisjon og måned.
+
+## v0.3 – sovjetisk side
+- [ ] Fronter og armeer (Glantz' slagordener; Boevoj sostav Sovetskoj armii) med samme tidsmodell, vist som fiendtlige symboler (rød ramme).
+- [ ] Pamjat naroda / TsAMO-kart som kilde.
+
+## v0.4 – verktøy
+- [ ] Redigeringsgrensesnitt med innlogging og godkjenningsflyt (forslag → kontroll → publisert).
+- [ ] Versjonering og «hvem endret hva» per rad.
+- [ ] Engelsk og tysk grensesnitt.
+- [ ] Luftwaffe (Luftflotten, Fliegerkorps) og Kriegsmarine i Østersjøen og Svartehavet.
+- [ ] Eksport av kartutsnitt og animasjon (video) for en valgt periode.

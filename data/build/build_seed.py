@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""Bygger kanonisk seed-fil (data/seed/barbarossa_seed.json) fra kildemodulene i denne mappen.
+
+Kjør:  python3 data/build/build_seed.py
+Formatet er det samme som API-ets /api/export og loaderen leser.
+"""
+import json
+import re
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import armies as AR  # noqa: E402
+import events as EV  # noqa: E402
+import geo  # noqa: E402
+import oob_1941 as OOB  # noqa: E402
+import regiments as RG  # noqa: E402
+from sources import SOURCES  # noqa: E402
+
+D0 = "1941-06-22"
+END = "1945-05-09"
+OUT = HERE.parent / "seed" / "barbarossa_seed.json"
+
+units: dict = {}
+subs: list = []
+positions: list = []
+warnings: list = []
+
+
+def d(s):
+    return date.fromisoformat(s)
+
+
+def add_unit(uid, **kw):
+    if uid in units:
+        warnings.append(f"duplikat enhet ignorert: {uid}")
+        return False
+    base = dict(id=uid, nation="DE", branch="Heer", echelon=None, type="infantry", names=[], commanders=[],
+                archive_ref=None, description=None, fate=None, confidence="high", sources=[], template=False)
+    base.update(kw)
+    units[uid] = base
+    return True
+
+
+def add_sub(unit, parent, f, t, conf="high", src=None, kind="organic"):
+    subs.append(dict(unit=unit, parent=parent, valid_from=f, valid_to=t, kind=kind, confidence=conf, source=src))
+
+
+def add_track(uid, pts, src="barch-rh2-lagekarten", precision="schematic", hold_days=None):
+    for (dt, lon, lat, status) in pts:
+        positions.append(dict(unit=uid, date=dt, lon=lon, lat=lat, status=status, precision=precision,
+                              source=src, hold_days=hold_days))
+
+
+RANK = re.compile(r"^(GenLt|GenMaj|GenOberst|GFM|Oberst|Gen\.d\.[A-Za-z]+\.|Gen\.|SS-[A-Za-z]+\.)\s+")
+
+# ---------------------------------------------------------------- rot og armégrupper
+for r in AR.ROOTS:
+    add_unit(r["id"], echelon=r["echelon"], type=r["type"], branch="Wehrmacht",
+             names=[dict(valid_from=a, valid_to=b, name=n, short=s) for a, b, n, s in r["names"]],
+             archive_ref=r["archive"], description=r["description"], sources=["barch-ma"])
+for g in AR.ARMY_GROUPS:
+    add_unit(g["id"], echelon="army_group", type="hq", archive_ref=g["archive"], fate=g["fate"],
+             confidence=g.get("conf", "high"),
+             names=[dict(valid_from=a, valid_to=b, name=n, short=s) for a, b, n, s in g["names"]],
+             commanders=[dict(valid_from=a, valid_to=b, name=n) for a, b, n in g["cmds"]],
+             sources=["barch-ma", g["archive"].replace("BArch ", "barch-").replace(" ", "").lower().replace("rh19-", "rh19-")])
+    for a, b, p in AR.AG_PARENT[g["id"]]:
+        add_sub(g["id"], p, a, b, src="barch-ma")
+
+# ---------------------------------------------------------------- armeer
+for a in AR.ARMIES:
+    add_unit(a["id"], echelon="army", type=a["type"], nation=a.get("nation", "DE"),
+             branch={"DE": "Heer", "RO": "Armata Română", "IT": "Regio Esercito", "HU": "Magyar Királyi Honvédség"}[a.get("nation", "DE")],
+             archive_ref=a["archive"], fate=a["fate"], confidence=a.get("conf", "high"),
+             names=[dict(valid_from=x, valid_to=y, name=n, short=s) for x, y, n, s in a["names"]],
+             commanders=[dict(valid_from=x, valid_to=y, name=n) for x, y, n in a["cmds"]],
+             sources=["barch-rh20", "drzw"])
+    if a["id"].startswith("ss-pzaok"):
+        units[a["id"]]["branch"] = "Waffen-SS"
+    for x, y, p in a["parents"]:
+        add_sub(a["id"], p, x, y, conf=a.get("conf", "high"), src="barch-rh20")
+    if a["id"] in AR.TRACKS:
+        add_track(a["id"], AR.TRACKS[a["id"]])
+
+# ---------------------------------------------------------------- slagorden 22.06.1941
+DEFAULT_UNTIL = {"corps": "1941-07-15", "division": "1941-07-10", "brigade": "1941-07-31", "regiment": "1941-07-31"}
+FAST = {"armour", "motorized"}
+ARMY_LEVEL = {a["id"] for a in AR.ARMIES}
+
+
+def node_until(node, parent_id):
+    uid = node["id"]
+    if uid in AR.DIV_SUBORD_UNTIL:
+        return AR.DIV_SUBORD_UNTIL[uid]
+    ech = node["echelon"]
+    if node.get("nation", "DE") != "DE":
+        return "1941-08-31"
+    if ech == "division" and node["type"] in FAST:
+        return "1941-07-31"
+    if ech == "division" and node["type"] == "security":
+        return "1941-08-31"
+    return DEFAULT_UNTIL.get(ech, "1941-07-15")
+
+
+def walk(node, parent_id, valid_from=D0):
+    uid = node["id"]
+    ech = node["echelon"]
+    if uid in ARMY_LEVEL or ech == "army_group":
+        for c in node.get("children", []):
+            walk(c, uid, valid_from)
+        return
+    # perioder
+    if uid in AR.CORPS_PARENTS:
+        periods = AR.CORPS_PARENTS[uid]
+    else:
+        periods = [(valid_from, node_until(node, parent_id), parent_id)]
+    last = max(p[1] for p in periods)
+    names = [dict(valid_from=periods[0][0], valid_to=last, name=node["name"], short=node["short"])]
+    if uid in AR.CORPS_RENAMES:
+        names = [dict(valid_from=a, valid_to=b, name=n, short=s) for a, b, n, s in AR.CORPS_RENAMES[uid]]
+    cmd = node.get("cmd")
+    if cmd and ech in ("division", "brigade", "regiment"):
+        cmd = RANK.sub("", cmd)
+    ok = add_unit(uid, echelon=ech, type=node["type"], nation=node.get("nation", "DE"),
+                  branch=node.get("branch", "Heer" if node.get("nation", "DE") == "DE" else {"RO": "Armata Română", "HU": "Magyar Királyi Honvédség", "SK": "Slovenská armáda", "IT": "Regio Esercito"}[node.get("nation")]),
+                  names=names, confidence=node.get("conf", "high"), sources=[node.get("src", "wiki-oob-barbarossa")],
+                  commanders=[dict(valid_from=periods[0][0], valid_to=min(last, "1941-12-31") if ech != "corps" else periods[0][1], name=cmd)] if cmd else [],
+                  description=None)
+    if not ok:
+        return
+    for a, b, p in periods:
+        add_sub(uid, p, a, b, conf=node.get("conf", "high"), src=node.get("src", "wiki-oob-barbarossa"))
+    if uid in AR.CORPS_TRACKS:
+        add_track(uid, AR.CORPS_TRACKS[uid])
+    elif uid in AR.EXTRA_CORPS_TRACKS:
+        add_track(uid, AR.EXTRA_CORPS_TRACKS[uid])
+    elif node.get("pos"):
+        positions.append(dict(unit=uid, date=valid_from, lon=node["pos"][0], lat=node["pos"][1], status="attack",
+                              precision="schematic", source=node.get("src", "wiki-oob-barbarossa"), hold_days=2))
+    for c in node.get("children", []):
+        walk(c, uid, valid_from)
+
+
+for top in OOB.TOP:
+    walk(top, None)
+for la in OOB.LATE_ALLIES:
+    node = la["node"]
+    end = {"hu-gyorshadtest": "1941-11-24", "sk-armee": "1941-10-31", "it-csir": "1942-07-09"}[node["id"]]
+    AR.CORPS_PARENTS[node["id"]] = [(la["valid_from"], end, la["parent"])]
+    for c in node["children"]:
+        AR.DIV_SUBORD_UNTIL[c["id"]] = end
+    walk(node, la["parent"], la["valid_from"])
+
+# ---------------------------------------------------------------- regimenter
+def unit_window(uid):
+    us = [s for s in subs if s["unit"] == uid]
+    return min(s["valid_from"] for s in us), max(s["valid_to"] for s in us)
+
+
+used_ids = set(units)
+for div_id, (irs, ar, src) in RG.VERIFIED.items():
+    if div_id not in units:
+        warnings.append(f"regimenter: ukjent divisjon {div_id}")
+        continue
+    f, t = unit_window(div_id)
+    mot = div_id.startswith("idmot")
+    for n in irs:
+        rid = f"ir-{n}"
+        if rid in used_ids:
+            rid = f"ir-{n}-{div_id}"
+        used_ids.add(rid)
+        nm = f"Infanterie-Regiment {n}" + (" (mot.)" if mot else "")
+        add_unit(rid, echelon="regiment", type="motorized" if mot else "infantry", names=[dict(valid_from=f, valid_to=t, name=nm, short=f"IR {n}")],
+                 sources=[src], confidence="high")
+        add_sub(rid, div_id, f, t, src=src)
+    if ar:
+        aid = f"ar-{ar}"
+        if aid in used_ids:
+            aid = f"ar-{ar}-{div_id}"
+        used_ids.add(aid)
+        add_unit(aid, echelon="regiment", type="artillery", names=[dict(valid_from=f, valid_to=t, name=f"Artillerie-Regiment {ar}", short=f"AR {ar}")],
+                 sources=[src], confidence="high" if div_id in ("id-44", "id-45", "id-72") else "medium")
+        add_sub(aid, div_id, f, t, src=src)
+
+f, t = unit_window("pd-7")
+for uid, nm, short, ech, typ in RG.PD7:
+    add_unit(uid, echelon=ech, type=typ, names=[dict(valid_from=f, valid_to=t, name=nm, short=short)],
+             sources=["drzw"], confidence="medium")
+    add_sub(uid, "pd-7", f, t, conf="medium", src="drzw")
+
+# Detaljmal: IR 135 ned til lag
+f, t = unit_window("ir-135")
+TPL = dict(sources=["kstn-1941"], confidence="template", template=True)
+for bi, b in enumerate(RG.ROMAN[:3]):
+    bid = f"ir-135-{b.lower()}-btl"
+    add_unit(bid, echelon="battalion", type="infantry", names=[dict(valid_from=f, valid_to=t, name=f"{b}. Bataillon / IR 135", short=f"{b}./IR 135")], **TPL)
+    add_sub(bid, "ir-135", f, t, conf="template", src="kstn-1941")
+    for k in range(1, 5):
+        kn = bi * 4 + k
+        kid = f"{bid}-{kn}kp"
+        heavy = (k == 4)
+        add_unit(kid, echelon="company", type="infantry", names=[dict(valid_from=f, valid_to=t, name=f"{kn}. Kompanie{' (MG)' if heavy else ''} / IR 135", short=f"{kn}./IR 135")], **TPL)
+        add_sub(kid, bid, f, t, conf="template", src="kstn-1941")
+        if kid == "ir-135-i-btl-1kp":
+            for z in range(1, 4):
+                zid = f"{kid}-zug{z}"
+                add_unit(zid, echelon="platoon", type="infantry", names=[dict(valid_from=f, valid_to=t, name=f"{z}. Zug / 1./IR 135", short=f"{z}. Zug")], **TPL)
+                add_sub(zid, kid, f, t, conf="template", src="kstn-1941")
+                for g in range(1, 5):
+                    gid = f"{zid}-gr{g}"
+                    add_unit(gid, echelon="squad", type="infantry", names=[dict(valid_from=f, valid_to=t, name=f"{g}. Gruppe / {z}. Zug", short=f"{g}. Gr.")], **TPL)
+                    add_sub(gid, zid, f, t, conf="template", src="kstn-1941")
+for kn, nm in ((13, "13. (Infanteriegeschütz-)Kompanie"), (14, "14. (Panzerabwehr-)Kompanie")):
+    kid = f"ir-135-{kn}kp"
+    add_unit(kid, echelon="company", type="artillery" if kn == 13 else "antitank",
+             names=[dict(valid_from=f, valid_to=t, name=f"{nm} / IR 135", short=f"{kn}./IR 135")], **TPL)
+    add_sub(kid, "ir-135", f, t, conf="template", src="kstn-1941")
+
+# ---------------------------------------------------------------- hendelser
+events = []
+for e in EV.EVENTS:
+    bad = [u for u in e["german"] if u not in units]
+    if bad:
+        warnings.append(f"hendelse {e['id']}: ukjente enheter {bad}")
+    ev = {k: v for k, v in e.items() if k != "german"}
+    ev["participants"] = [dict(unit=u, side="axis", role="deltaker") for u in e["german"] if u in units]
+    ev.setdefault("losses", None)
+    ev.setdefault("phases", [])
+    for ph in ev["phases"]:
+        ph.setdefault("arrows", [])
+        ph.setdefault("areas", [])
+    events.append(ev)
+
+# ---------------------------------------------------------------- validering
+src_ids = {s["id"] for s in SOURCES}
+for u in units.values():
+    for s in u["sources"]:
+        if s not in src_ids:
+            warnings.append(f"enhet {u['id']}: ukjent kilde {s}")
+    u["sources"] = [s for s in u["sources"] if s in src_ids]
+    for n in u["names"]:
+        assert d(n["valid_from"]) <= d(n["valid_to"]), (u["id"], n)
+for s in subs:
+    assert s["parent"] in units, s
+    assert d(s["valid_from"]) <= d(s["valid_to"]), s
+    if s["source"] not in src_ids:
+        s["source"] = None
+for p in positions:
+    assert 10 <= p["lon"] <= 46 and 43 <= p["lat"] <= 71, p
+    assert p["unit"] in units, p
+for e in events:
+    for s in e["sources"]:
+        assert s in src_ids, (e["id"], s)
+    assert d(e["start"]) <= d(e["end"]), e["id"]
+
+# syklussjekk på utvalgte datoer
+def parent_at(uid, day):
+    for s in subs:
+        if s["unit"] == uid and s["valid_from"] <= day < s["valid_to"]:
+            return s["parent"]
+    return None
+
+
+day = date(1941, 6, 22)
+while day <= date(1945, 5, 8):
+    ds = day.isoformat()
+    for uid in units:
+        seen, cur = set(), uid
+        while cur:
+            assert cur not in seen, f"syklus ved {ds}: {uid}"
+            seen.add(cur)
+            cur = parent_at(cur, ds)
+    day += timedelta(days=97)
+
+frontlines = [dict(date=dt, segments=[[list(p) for p in seg] for seg in segs], precision="schematic",
+                   note="Skjematisk – må verifiseres mot OKH Lagekarten", source="barch-rh2-lagekarten")
+              for dt, segs in geo.FRONTLINES]
+cities = [dict(name=n, alt=a, lon=lo, lat=la, rank=r) for n, a, lo, la, r in geo.CITIES]
+
+seed = dict(
+    meta=dict(name="Barbarossa – østfronten dag for dag", version="0.1.0", period=dict(start=D0, end="1945-05-08"),
+              perspective="Tysk side (inkl. aksemaktenes armeer på armé-nivå)",
+              coverage=[
+                  dict(level="army_group", from_="1941-06-22", to="1945-05-08", note="Navnehistorikk og sjefer"),
+                  dict(level="army", from_="1941-06-22", to="1945-05-08", note="Tilknytning, sjefer og skjematiske spor"),
+                  dict(level="corps", from_="1941-06-22", to="1941-12-31", note="Slagorden 22.06.1941; panserkorps sporet ut 1941"),
+                  dict(level="division", from_="1941-06-22", to="1941-07-31", note="Full slagorden 22.06.1941; utvalgte panserdivisjoner til høsten 1941"),
+                  dict(level="regiment", from_="1941-06-22", to="1941-07-31", note="Regimentsnumre for 36 divisjoner + 7. PD"),
+                  dict(level="company", from_="1941-06-22", to="1941-07-31", note="Demonstrasjon: IR 135 ned til lag (KStN-mal)"),
+              ]),
+    sources=SOURCES,
+    units=list(units.values()),
+    subordinations=subs,
+    positions=positions,
+    events=events,
+    frontlines=frontlines,
+    cities=cities,
+)
+OUT.parent.mkdir(parents=True, exist_ok=True)
+OUT.write_text(json.dumps(seed, ensure_ascii=False, indent=1))
+print(f"skrev {OUT} – enheter={len(units)} tilknytninger={len(subs)} posisjoner={len(positions)} "
+      f"hendelser={len(events)} frontlinjer={len(frontlines)} byer={len(cities)}")
+for w in warnings:
+    print("ADVARSEL:", w)

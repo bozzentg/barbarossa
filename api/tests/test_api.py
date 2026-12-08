@@ -1,0 +1,108 @@
+"""Integrasjonstester mot en ekte PostgreSQL (DATABASE_URL). Kjør: pytest -q (fra api/)."""
+import json
+import os
+from datetime import date
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.temporal import frontline_pair, interpolate
+
+SEED = Path(__file__).resolve().parents[2] / "data" / "seed" / "barbarossa_seed.json"
+needs_db = pytest.mark.skipif(not os.environ.get("DATABASE_URL"), reason="DATABASE_URL ikke satt")
+
+
+def P(d, lon, lat, status="attack", hold=None):
+    return dict(day=date.fromisoformat(d), lon=lon, lat=lat, status=status, precision="schematic", hold_days=hold)
+
+
+def test_interpolate_midpoint():
+    r = interpolate(date(1941, 6, 24), P("1941-06-22", 20, 50), P("1941-06-26", 24, 54))
+    assert r["mode"] == "interpolated" and r["lon"] == 22 and r["lat"] == 52
+
+
+def test_interpolate_known_and_hold():
+    assert interpolate(date(1941, 6, 22), P("1941-06-22", 20, 50), None)["mode"] == "known"
+    assert interpolate(date(1941, 6, 23), P("1941-06-22", 20, 50, hold=2), None)["mode"] == "held"
+    assert interpolate(date(1941, 6, 30), P("1941-06-22", 20, 50, hold=2), None) is None
+    assert interpolate(date(1941, 6, 20), None, P("1941-06-22", 20, 50)) is None
+
+
+def test_frontline_pair():
+    lines = [dict(day=date(1941, 6, 22)), dict(day=date(1941, 7, 2))]
+    assert frontline_pair(date(1941, 6, 27), lines)["t"] == 0.5
+    assert frontline_pair(date(1945, 1, 1), lines)["next"] is None
+
+
+@pytest.fixture(scope="module")
+def client():
+    from app.main import app
+    with TestClient(app) as c:
+        yield c
+
+
+@needs_db
+def test_meta(client):
+    m = client.get("/api/meta").json()
+    assert m["counts"]["units"] > 300 and m["counts"]["events"] > 50
+
+
+@needs_db
+def test_state_day_one(client):
+    s = client.get("/api/state", params={"date": "1941-06-22"}).json()
+    by = {u["id"]: u for u in s["units"]}
+    assert by["hgr-mitte"]["name"] == "Heeresgruppe Mitte"
+    assert by["pzgr2"]["parent"] == "hgr-mitte"
+    assert by["k-xxxxvii"]["parent"] == "pzgr2"
+    assert by["pd-17"]["parent"] == "k-xxxxvii"
+    assert by["pzgr2"]["pos"]["mode"] == "known"
+    assert by["ir-135"]["parent"] == "id-45"
+    assert any(e["id"] == "barbarossa-start" for e in s["events"])
+
+
+@needs_db
+def test_state_renames_and_interpolation(client):
+    s = client.get("/api/state", params={"date": "1943-01-10"}).json()
+    by = {u["id"]: u for u in s["units"]}
+    assert by["hgr-don"]["name"] == "Heeresgruppe Don"
+    assert by["hgr-sued"]["name"] == "Heeresgruppe B"
+    assert by["aok6"]["pos"]["status"] == "encircled"
+    assert "pd-17" not in by  # utenfor verifisert periode
+    s2 = client.get("/api/state", params={"date": "1945-02-01"}).json()
+    by2 = {u["id"]: u for u in s2["units"]}
+    assert by2["hgr-nord"]["name"] == "Heeresgruppe Kurland"
+    assert by2["hgr-mitte"]["name"] == "Heeresgruppe Nord"
+    assert "aok6" not in by2
+
+
+@needs_db
+def test_frontline_and_events(client):
+    f = client.get("/api/frontline", params={"date": "1941-06-25"}).json()
+    assert f["prev"]["date"] == "1941-06-22" and 0 < f["t"] < 1
+    e = client.get("/api/events/stalingrad").json()
+    assert e["phases"] and any(p["unit_id"] == "aok6" for p in e["participants"])
+    assert client.get("/api/events", params={"from": "1944-06-01", "to": "1944-07-01"}).json()
+
+
+@needs_db
+def test_unit_detail_and_search(client):
+    d = client.get("/api/units/hgr-don").json()
+    assert len(d["names"]) == 5 and d["commanders"]
+    r = client.get("/api/search", params={"q": "Kurland"}).json()
+    assert any(u["id"] == "hgr-nord" for u in r["units"])
+
+
+@needs_db
+def test_export_roundtrip(client):
+    exp = client.get("/api/export").json()
+    seed = json.loads(SEED.read_text())
+    assert len(exp["units"]) == len(seed["units"])
+    assert len(exp["subordinations"]) == len(seed["subordinations"])
+    assert len(exp["positions"]) == len(seed["positions"])
+    assert {e["id"] for e in exp["events"]} == {e["id"] for e in seed["events"]}
+
+
+@needs_db
+def test_import_requires_token(client):
+    assert client.post("/api/import", json={}).status_code == 401

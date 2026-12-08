@@ -1,0 +1,78 @@
+# Østfronten 1941–1945 – dag for dag
+
+Webapplikasjon og database som viser østfronten fra Operasjon Barbarossa (22.06.1941) til Tysklands kapitulasjon (08.05.1945), i første omgang fra tysk side.
+
+- **Kart med tidslinje dag for dag.** Frontlinjer, armeer og korps vises som NATO-symboler (APP-6/MIL-STD-2525). Slag har faseskisser med piler og lommer.
+- **Drill-down i slagordenen.** Treet går fra OKH/OKW via armégruppe, armé, korps og divisjon til regiment, bataljon, kompani, tropp og lag.
+- **Tidsavhengig datamodell.** Navn, sjefer, underlagt-forhold og posisjoner har gyldighetsperioder. API-et beregner tilstanden for hver dag og interpolerer mellom kjente punkter.
+- **Kildesporing.** Alle data har sikkerhetsgrad, presisjon og kildehenvisning, med et register over arkivbestander i Tyskland, Østerrike, Romania, USA og Russland.
+
+## Hurtigstart (Docker)
+
+```bash
+cp .env.example .env          # bytt passord og ADMIN_TOKEN
+docker compose up -d --build
+```
+
+| Tjeneste | Adresse |
+|---|---|
+| Webapp | http://localhost:8080 |
+| API-dokumentasjon (OpenAPI) | http://localhost:8080/api/docs |
+| PostGIS (QGIS, psql) | localhost:5432 (bruker/passord fra `.env`) |
+
+Ved første oppstart kjører API-et databasemigreringene og laster `data/seed/barbarossa_seed.json` hvis databasen er tom.
+
+## Lokal utvikling uten Docker
+
+```bash
+# Database (PostgreSQL ≥ 13; PostGIS valgfritt lokalt)
+createdb barbarossa && psql -d barbarossa -c "CREATE EXTENSION btree_gist"
+export DATABASE_URL=postgresql://localhost/barbarossa
+
+# API
+cd api && pip install -r requirements.txt
+python -m app.cli migrate && python -m app.cli load ../data/seed/barbarossa_seed.json --replace
+uvicorn app.main:app --reload            # http://localhost:8000/api/docs
+pytest -q
+
+# Web
+cd web && npm install && npm run dev     # http://localhost:5173 (proxy til API)
+npm test                                 # tester tidslogikken
+npm run build:static                     # frittstående versjon uten server (dist-static/)
+```
+
+Webappen finner selv ut om API-et er tilgjengelig. Hvis ikke, bruker den `data/snapshot.json` (et øyeblikksbilde av databasen) med nøyaktig samme logikk. Slik kan den statiske versjonen publiseres hvor som helst.
+
+## Struktur
+
+```
+api/            FastAPI, loader (JSON/CSV/GeoJSON), CLI, tester
+db/migrations/  001_core.sql (PostgreSQL), 002_postgis.sql (romlige kolonner + GIS-visninger)
+data/build/     Kildemoduler: slagorden, armeer, hendelser, frontlinjer, kilder (Python)
+data/seed/      Kanonisk datasett (bygges med data/build/build_seed.py)
+web/            Vite-app: kart (d3-geo), symboler (milsymbol), tidslinje, slagorden, paneler
+infra/nginx/    Reverse proxy for web + /api
+docs/           Arkitektur, datamodell, kilder, import, veikart
+```
+
+## Datastatus (v0.1.0)
+
+| Nivå | Dekning |
+|---|---|
+| Armégrupper og armeer | Hele perioden 1941–45: navnehistorikk, sjefer, tilknytning og skjematiske spor |
+| Korps | Slagorden 22.06.1941; panserkorpsene er sporet gjennom 1941 |
+| Divisjoner | Full slagorden 22.06.1941 (139 divisjoner, også rumenske; 144 med senere allierte kontingenter); utvalgte panserdivisjoner til høsten 1941 |
+| Regimenter | Regimentsnumre for 36 divisjoner + 7. Panzer-Division |
+| Kompani → lag | Demonstrert for IR 135 (45. ID, Brest) som KStN-mal |
+| Hendelser | 59 slag og operasjoner 1941–45 med beskrivelse, utfall og deltakere; 42 faseskisser fordelt på 28 av dem |
+| Frontlinjer | 32 nøkkeldatoer, skjematiske og interpolert dag for dag |
+
+Neste trinn er beskrevet i [docs/VEIKART.md](docs/VEIKART.md). Arbeidsflyten for å fylle databasen fra arkivene står i [docs/IMPORT.md](docs/IMPORT.md) og [docs/KILDER.md](docs/KILDER.md).
+
+## Viktig om presisjon
+
+Posisjoner og frontlinjer i v0.1 er **skjematiske** (±25–60 km). De er tegnet gjennom kjente byer og elver og ikke digitalisert fra OKH-ens Lagekarten ennå. Appen markerer hva som er kjent, interpolert, avledet eller mal. Tapstall er bare tatt med der de er mye sitert, og alltid med kildeforbehold.
+
+## Lisenser for tredjepartsdata
+
+Grunnkartet er fra Natural Earth (public domain). Symbolene lages med milsymbol (MIT). Sekundærkildene er listet i kilderegisteret med URL.

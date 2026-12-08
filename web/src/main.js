@@ -1,0 +1,214 @@
+import './style.css';
+import { createProvider } from './data/provider.js';
+import { START, END, addDays, diffDays, clampDay, TOTAL_DAYS, derivePositions, morphFront, echRank } from './data/temporal.js';
+import { createMap } from './map.js';
+import { createTimeline } from './timeline.js';
+import { createTree } from './tree.js';
+import { introHTML, unitHTML, eventHTML, aboutHTML, legendHTML } from './panels.js';
+import { longDate, weekday, h } from './format.js';
+
+const $ = (id) => document.getElementById(id);
+const ui = { date: $('dateLabel'), dayno: $('dayLabel'), cov: $('coverage'), detail: $('detail'), pick: $('datePick'), play: $('btnPlay'),
+  speed: $('speed'), ech: $('echelon'), loading: $('loading'), left: $('left') };
+
+const st = { day: START, unit: null, event: null, phase: null, units: [], byId: new Map(), events: [], playing: false, reqId: 0 };
+let P, init, map, tl, tree;
+const evCache = new Map();
+const unitCache = new Map();
+const getEvent = (id) => { if (!evCache.has(id)) evCache.set(id, P.event(id)); return evCache.get(id); };
+const getUnit = (id) => { if (!unitCache.has(id)) unitCache.set(id, P.unit(id)); return unitCache.get(id); };
+
+async function boot() {
+  try {
+    P = await createProvider();
+    const [ini, basemap] = await Promise.all([P.init(), fetch('data/basemap.json').then((r) => r.json())]);
+    init = { ...ini, mode: P.mode };
+    map = createMap($('map'), $('tip'), { basemap, cities: init.cities });
+    map.on('unit', selectUnit);
+    map.on('event', selectEvent);
+    tl = createTimeline($('tl'), init.events, { onDate: (d) => setDay(d), onEvent: selectEvent });
+    tree = createTree($('tree'), { onSelect: (id) => { selectUnit(id); ui.left.classList.remove('open'); }, templates: init.templates });
+    $('legend').innerHTML = legendHTML();
+    bindUI();
+    const fromHash = /^#\d{4}-\d{2}-\d{2}$/.test(location.hash) ? clampDay(location.hash.slice(1)) : START;
+    await setDay(fromHash, true);
+    ui.loading.hidden = true;
+  } catch (err) {
+    ui.loading.textContent = 'Kunne ikke laste data: ' + err.message;
+    console.error(err);
+  }
+}
+
+let lastSlow = 0;
+async function setDay(day, force = false) {
+  day = clampDay(day);
+  if (day === st.day && !force) return;
+  st.day = day;
+  const id = ++st.reqId;
+  ui.date.textContent = longDate(day);
+  ui.dayno.textContent = `${weekday(day)} · dag ${diffDays(day, START) + 1} av ${TOTAL_DAYS}`;
+  ui.pick.value = day;
+  tl.set(day, st.event);
+  try { history.replaceState(null, '', '#' + day); } catch { /* sandbox */ }
+  const [state, pair] = await Promise.all([P.state(day), P.frontline(day)]);
+  if (id !== st.reqId) return; // utdatert svar
+  st.units = state.units.map((u) => ({ ...u }));
+  const { byId } = derivePositions(st.units);
+  st.byId = byId;
+  st.events = state.events;
+  const gfx = await eventGraphics(day);
+  if (id !== st.reqId) return;
+  map.update({ units: st.units, front: morphFront(pair), events: st.events, eventGfx: gfx, selected: st.unit, selEvent: st.event, threshold: ui.ech.value });
+  const now = performance.now();
+  if (!st.playing || now - lastSlow > 300) { lastSlow = now; slowUpdates(); }
+}
+
+function slowUpdates() {
+  tree.setUnits(st.units);
+  if (st.unit) tree.select(st.unit, false);
+  renderCoverage();
+  renderDetail();
+}
+
+async function eventGraphics(day) {
+  const pick = (e) => {
+    if (!e.phases?.length) return null;
+    if (st.event === e.id && st.phase != null) return e.phases[st.phase];
+    let ph = null;
+    for (const p of e.phases) if (p.date <= day) ph = p;
+    return ph || (day >= e.start && day <= e.end ? e.phases[0] : null);
+  };
+  const ids = new Set(st.events.filter((e) => e.importance <= 2).map((e) => e.id));
+  if (st.event) ids.add(st.event);
+  const arrows = [], areas = [];
+  for (const id of ids) {
+    const e = await getEvent(id);
+    const inPeriod = day >= e.start && day <= e.end;
+    if (!inPeriod && st.event !== id) continue;
+    const ph = pick(e);
+    if (ph) { arrows.push(...(ph.arrows || [])); areas.push(...(ph.areas || [])); }
+  }
+  return { arrows, areas };
+}
+
+function renderCoverage() {
+  const levels = [['army', 'Armé'], ['corps', 'Korps'], ['division', 'Divisjon'], ['regiment', 'Regiment'], ['company', 'Kompani']];
+  ui.cov.innerHTML = levels.map(([e, t]) => {
+    const list = st.units.filter((u) => u.echelon === e);
+    const own = list.filter((u) => u.pos).length;
+    const cls = own ? 'on' : list.length ? 'part' : '';
+    return `<span class="chip ${cls}" title="${list.length} aktive, ${own} med egen posisjon">${h(t)}</span>`;
+  }).join('');
+}
+
+function coverageLines() {
+  const names = { army_group: 'Armégrupper', army: 'Armeer', corps: 'Korps', division: 'Divisjoner', brigade: 'Brigader', regiment: 'Regimenter',
+    battalion: 'Bataljoner', company: 'Kompanier', platoon: 'Tropper', squad: 'Lag' };
+  return Object.entries(names).map(([e, t]) => {
+    const list = st.units.filter((u) => u.echelon === e);
+    if (!list.length) return null;
+    const own = list.filter((u) => u.pos).length, tpl = list.filter((u) => u.template).length;
+    return `${t}: ${list.length} registrert` + (own ? `, ${own} med egen posisjon` : ', plassering avledet') + (tpl ? ` (${tpl} mal)` : '');
+  }).filter(Boolean).concat(st.units.some((u) => u.echelon === 'division') ? [] : ['Divisjonsnivået er ikke kartlagt for denne datoen ennå (se «Om dataene»).']);
+}
+
+let detailToken = 0;
+async function renderDetail() {
+  const tok = ++detailToken;
+  if (st.unit) {
+    const d = await getUnit(st.unit).catch(() => null);
+    if (tok !== detailToken) return;
+    if (!d) { st.unit = null; return renderDetail(); }
+    const cur = st.byId.get(st.unit);
+    if (cur && cur.parent) cur.parentName = st.byId.get(cur.parent)?.name;
+    ui.detail.innerHTML = unitHTML(d, cur, st.day);
+  } else if (st.event) {
+    const e = await getEvent(st.event);
+    if (tok !== detailToken) return;
+    ui.detail.innerHTML = eventHTML(e, st.phase);
+  } else {
+    ui.detail.innerHTML = introHTML(st.day, st.events, coverageLines());
+  }
+}
+
+const FOCUS_K = { army_group: 1.3, army: 2, corps: 3, division: 5, brigade: 6, regiment: 10, battalion: 25, company: 60, platoon: 150, squad: 300 };
+async function selectUnit(id) {
+  st.unit = id; st.event = null; st.phase = null;
+  const u = st.byId.get(id);
+  if (u?.p) map.focus(u.p.lon, u.p.lat, FOCUS_K[u.echelon]);
+  if (u && ui.ech.value !== 'auto' && echRank(u.echelon) > echRank(ui.ech.value) && echRank(u.echelon) <= echRank('division')) ui.ech.value = u.echelon;
+  tree.select(id);
+  map.update({ selected: id, selEvent: null, eventGfx: await eventGraphics(st.day) });
+  tl.set(st.day, null);
+  renderDetail();
+}
+
+async function selectEvent(id) {
+  const e = await getEvent(id);
+  st.event = id; st.unit = null; st.phase = null;
+  tree.select(null, false);
+  if (st.day < e.start || st.day > e.end) await setDay(e.phases?.[0]?.date && e.phases[0].date >= e.start ? e.phases[0].date : e.start);
+  const pts = [];
+  for (const ph of e.phases || []) { for (const a of ph.arrows || []) pts.push(...a.coords); for (const a of ph.areas || []) pts.push(...a.coords); }
+  if (e.lon != null) pts.push([e.lon, e.lat]);
+  if (pts.length > 1) map.fitTo(pts); else if (e.lon != null) map.focus(e.lon, e.lat, 4);
+  map.update({ selected: null, selEvent: id, eventGfx: await eventGraphics(st.day) });
+  tl.set(st.day, id);
+  renderDetail();
+}
+
+function stepDays(n) { setDay(addDays(st.day, n)); }
+
+let raf = 0, last = 0, acc = 0;
+function togglePlay(force) {
+  st.playing = force ?? !st.playing;
+  ui.play.textContent = st.playing ? '❚❚' : '▶';
+  ui.play.setAttribute('aria-label', st.playing ? 'Pause' : 'Spill av');
+  if (st.playing) {
+    if (st.day >= END) setDay(START);
+    last = performance.now(); acc = 0;
+    const loop = (t) => {
+      if (!st.playing) return;
+      acc += ((t - last) / 1000) * +ui.speed.value; last = t;
+      if (acc >= 1) { const n = Math.floor(acc); acc -= n; const nd = addDays(st.day, n); setDay(nd); if (nd >= END) { togglePlay(false); slowUpdates(); return; } }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+  } else { cancelAnimationFrame(raf); slowUpdates(); }
+}
+
+function bindUI() {
+  ui.play.onclick = () => togglePlay();
+  $('btnPrev').onclick = () => stepDays(-1);
+  $('btnNext').onclick = () => stepDays(1);
+  $('btnBack').onclick = () => stepDays(-7);
+  $('btnFwd').onclick = () => stepDays(7);
+  ui.pick.onchange = () => ui.pick.value && setDay(ui.pick.value);
+  ui.ech.onchange = () => map.update({ threshold: ui.ech.value });
+  $('optFront').onchange = (e) => map.update({ showFront: e.target.checked });
+  $('optEvents').onchange = (e) => map.update({ showEvents: e.target.checked });
+  $('optBorders').onchange = (e) => map.setBorders(e.target.checked);
+  $('btnReset').onclick = () => map.reset();
+  $('search').oninput = (e) => tree.search(e.target.value);
+  $('btnTree').onclick = () => ui.left.classList.toggle('open');
+  $('btnTreeClose').onclick = () => ui.left.classList.remove('open');
+  const about = $('about');
+  $('btnAbout').onclick = () => { about.innerHTML = aboutHTML(init); about.showModal(); $('aboutClose').onclick = () => about.close(); };
+  ui.detail.addEventListener('click', (ev) => {
+    const u = ev.target.closest('[data-unit]'); if (u) return selectUnit(u.dataset.unit);
+    const e = ev.target.closest('[data-event]'); if (e) return selectEvent(e.dataset.event);
+    const ph = ev.target.closest('[data-phase]');
+    if (ph && st.event) { getEvent(st.event).then(async (evd) => { st.phase = +ph.dataset.phase; await setDay(evd.phases[st.phase].date, true); renderDetail(); }); }
+  });
+  $('map').addEventListener('click', () => { if (st.unit || st.event) { st.unit = null; st.event = null; st.phase = null; map.update({ selected: null, selEvent: null }); tree.select(null, false); tl.set(st.day, null); setDay(st.day, true); } });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.target.matches('input, select, textarea') || ev.target.id === 'tl') return;
+    if (ev.key === ' ') { togglePlay(); ev.preventDefault(); }
+    else if (ev.key === 'ArrowRight') { stepDays(ev.shiftKey ? 7 : 1); ev.preventDefault(); }
+    else if (ev.key === 'ArrowLeft') { stepDays(ev.shiftKey ? -7 : -1); ev.preventDefault(); }
+    else if (ev.key === 'Escape') { ui.left.classList.remove('open'); }
+  });
+  window.addEventListener('hashchange', () => { if (/^#\d{4}-\d{2}-\d{2}$/.test(location.hash) && location.hash.slice(1) !== st.day) setDay(location.hash.slice(1)); });
+}
+
+boot();

@@ -1,0 +1,264 @@
+"""Barbarossa API – FastAPI.
+
+Start lokalt:  uvicorn app.main:app --reload   (fra mappen api/)
+Miljø:         DATABASE_URL, ADMIN_TOKEN (for import), AUTO_MIGRATE=1, SEED_ON_EMPTY=/sti/til/seed.json
+"""
+from __future__ import annotations
+
+import logging
+import os
+from datetime import date
+from pathlib import Path
+
+from contextlib import asynccontextmanager
+
+from fastapi import Body, FastAPI, Header, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
+
+from . import db, loader
+from .temporal import frontline_pair, interpolate
+
+logging.basicConfig(level=os.environ.get("LOG_LEVEL", "INFO"))
+log = logging.getLogger("barbarossa.api")
+
+START, END = date(1941, 6, 22), date(1945, 5, 8)
+
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    startup()
+    yield
+    db.close()
+
+
+app = FastAPI(title="Barbarossa API", version="0.1.0", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
+              description="Østfronten 1941–45 dag for dag: tidsavhengig slagorden, posisjoner, hendelser og kilder.")
+app.add_middleware(GZipMiddleware, minimum_size=1000)
+app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("CORS_ORIGINS", "*").split(","), allow_methods=["GET", "POST"],
+                   allow_headers=["*"])
+
+
+def startup() -> None:
+    if os.environ.get("AUTO_MIGRATE", "1") == "1":
+        db.migrate()
+    seed = os.environ.get("SEED_ON_EMPTY")
+    if seed and Path(seed).exists():
+        with db.conn() as c, c.cursor() as cur:
+            if cur.execute("SELECT count(*) AS n FROM unit").fetchone()["n"] == 0:
+                counts = loader.load_file(cur, Path(seed), mode="replace")
+                cur.execute("INSERT INTO ingest_run (kind, origin, finished_at, rows, status) VALUES ('seed', %s, now(), %s, 'ok')",
+                            (seed, sum(counts.values())))
+                log.info("Seed lastet: %s", counts)
+
+
+def parse_day(s: str) -> date:
+    try:
+        d = date.fromisoformat(s)
+    except ValueError as exc:
+        raise HTTPException(400, "Dato må være ÅÅÅÅ-MM-DD") from exc
+    return min(max(d, START), END)
+
+
+# ------------------------------------------------------------------ meta
+@app.get("/api/health")
+def health():
+    with db.conn() as c:
+        c.execute("SELECT 1")
+    return {"ok": True}
+
+
+@app.get("/api/meta")
+def meta():
+    with db.conn() as c:
+        m = c.execute("SELECT value FROM dataset_meta WHERE key='meta'").fetchone()
+        counts = c.execute("""SELECT (SELECT count(*) FROM unit) units, (SELECT count(*) FROM subordination) subordinations,
+                                     (SELECT count(*) FROM position) positions, (SELECT count(*) FROM event) events,
+                                     (SELECT count(*) FROM frontline) frontlines, (SELECT count(*) FROM source) sources""").fetchone()
+        postgis = c.execute("SELECT count(*) AS n FROM pg_extension WHERE extname='postgis'").fetchone()["n"] > 0
+    return {"meta": m["value"] if m else {}, "counts": counts, "postgis": postgis,
+            "period": {"start": START.isoformat(), "end": END.isoformat()}}
+
+
+# ------------------------------------------------------------------ tilstand for én dag
+STATE_SQL = """
+WITH active AS (
+    SELECT u.id, u.nation, u.branch, u.echelon, u.unit_type, u.confidence, u.is_template, n.name, n.short_name
+    FROM unit u JOIN unit_name n ON n.unit_id = u.id AND n.valid @> %(day)s::date
+),
+par AS (SELECT unit_id, parent_id, confidence FROM subordination WHERE valid @> %(day)s::date),
+prv AS (SELECT DISTINCT ON (unit_id) unit_id, day, lon, lat, status, precision, hold_days
+        FROM position WHERE day <= %(day)s::date ORDER BY unit_id, day DESC),
+nxt AS (SELECT DISTINCT ON (unit_id) unit_id, day, lon, lat FROM position WHERE day > %(day)s::date ORDER BY unit_id, day ASC),
+cmd AS (SELECT DISTINCT ON (unit_id) unit_id, name FROM unit_commander WHERE valid @> %(day)s::date ORDER BY unit_id, lower(valid) DESC)
+SELECT a.*, par.parent_id, par.confidence AS sub_confidence, cmd.name AS commander,
+       prv.day AS p_day, prv.lon AS p_lon, prv.lat AS p_lat, prv.status AS p_status, prv.precision AS p_precision, prv.hold_days AS p_hold,
+       nxt.day AS n_day, nxt.lon AS n_lon, nxt.lat AS n_lat
+FROM active a
+LEFT JOIN par ON par.unit_id = a.id
+LEFT JOIN prv ON prv.unit_id = a.id
+LEFT JOIN nxt ON nxt.unit_id = a.id
+LEFT JOIN cmd ON cmd.unit_id = a.id
+"""
+
+
+@app.get("/api/state")
+def state(date_: str = Query(..., alias="date")):
+    """Alle aktive enheter på dagen med overordnet, sjef og (interpolert) egen posisjon."""
+    day = parse_day(date_)
+    with db.conn() as c:
+        rows = c.execute(STATE_SQL, {"day": day}).fetchall()
+        active_parent = {r["id"] for r in rows}
+        events = c.execute("""SELECT id, name_no, kind, importance, start_day, end_day, lon, lat FROM event
+                              WHERE start_day <= %s AND end_day >= %s ORDER BY importance, start_day""", (day, day)).fetchall()
+    units = []
+    for r in rows:
+        prev = dict(day=r["p_day"], lon=r["p_lon"], lat=r["p_lat"], status=r["p_status"], precision=r["p_precision"],
+                    hold_days=r["p_hold"]) if r["p_day"] else None
+        nxt = dict(day=r["n_day"], lon=r["n_lon"], lat=r["n_lat"]) if r["n_day"] else None
+        units.append(dict(id=r["id"], name=r["name"], short=r["short_name"], echelon=r["echelon"], type=r["unit_type"],
+                          nation=r["nation"], branch=r["branch"], confidence=r["confidence"], template=r["is_template"],
+                          parent=r["parent_id"] if r["parent_id"] in active_parent else None,
+                          commander=r["commander"], pos=interpolate(day, prev, nxt)))
+    return {"date": day.isoformat(), "units": units,
+            "events": [dict(e, start=e.pop("start_day").isoformat(), end=e.pop("end_day").isoformat()) for e in events]}
+
+
+@app.get("/api/frontline")
+def frontline(date_: str = Query(..., alias="date")):
+    day = parse_day(date_)
+    with db.conn() as c:
+        lines = c.execute("SELECT day, segments, precision, note FROM frontline ORDER BY day").fetchall()
+    pair = frontline_pair(day, lines)
+    out = {"t": pair["t"]}
+    for k in ("prev", "next"):
+        ln = pair[k]
+        out[k] = dict(date=ln["day"].isoformat(), segments=ln["segments"], precision=ln["precision"], note=ln["note"]) if ln else None
+    return out
+
+
+# ------------------------------------------------------------------ enheter
+@app.get("/api/units/{uid}")
+def unit_detail(uid: str):
+    with db.conn() as c:
+        u = c.execute("SELECT * FROM unit WHERE id=%s", (uid,)).fetchone()
+        if not u:
+            raise HTTPException(404, "Ukjent enhet")
+        names = c.execute("SELECT lower(valid) f, upper(valid) t, name, short_name FROM unit_name WHERE unit_id=%s ORDER BY lower(valid)", (uid,)).fetchall()
+        cmds = c.execute("SELECT lower(valid) f, upper(valid) t, name FROM unit_commander WHERE unit_id=%s ORDER BY lower(valid)", (uid,)).fetchall()
+        sup = c.execute("""SELECT lower(s.valid) f, upper(s.valid) t, s.parent_id, s.confidence, s.source_id,
+                                  (SELECT n.name FROM unit_name n WHERE n.unit_id=s.parent_id AND n.valid @> lower(s.valid) LIMIT 1) parent_name
+                           FROM subordination s WHERE s.unit_id=%s ORDER BY lower(s.valid)""", (uid,)).fetchall()
+        sub = c.execute("""SELECT lower(s.valid) f, upper(s.valid) t, s.unit_id,
+                                  (SELECT n.name FROM unit_name n WHERE n.unit_id=s.unit_id AND n.valid @> lower(s.valid) LIMIT 1) unit_name
+                           FROM subordination s WHERE s.parent_id=%s ORDER BY lower(s.valid), s.unit_id""", (uid,)).fetchall()
+        pos = c.execute("SELECT day, lon, lat, status, precision FROM position WHERE unit_id=%s ORDER BY day", (uid,)).fetchall()
+        evs = c.execute("""SELECT e.id, e.name_no, e.start_day, e.end_day, e.importance FROM event e
+                           JOIN event_participant p ON p.event_id=e.id WHERE p.unit_id=%s ORDER BY e.start_day""", (uid,)).fetchall()
+        srcs = c.execute("""SELECT s.* FROM source s JOIN unit_source us ON us.source_id=s.id WHERE us.unit_id=%s""", (uid,)).fetchall()
+    return dict(unit=u, names=names, commanders=cmds, superiors=sup, subordinates=sub, positions=pos, events=evs, sources=srcs)
+
+
+# ------------------------------------------------------------------ hendelser
+@app.get("/api/events")
+def events(from_: str | None = Query(None, alias="from"), to: str | None = None, q: str | None = None):
+    sql = "SELECT id, kind, importance, theatre, name_no, name_de, start_day, end_day, lon, lat, summary FROM event WHERE true"
+    args: list = []
+    if from_:
+        sql += " AND end_day >= %s"
+        args.append(parse_day(from_))
+    if to:
+        sql += " AND start_day <= %s"
+        args.append(parse_day(to))
+    if q:
+        sql += " AND (name_no ILIKE %s OR name_de ILIKE %s OR summary ILIKE %s)"
+        args += [f"%{q}%"] * 3
+    with db.conn() as c:
+        return c.execute(sql + " ORDER BY start_day, importance", args).fetchall()
+
+
+@app.get("/api/events/{eid}")
+def event_detail(eid: str):
+    with db.conn() as c:
+        e = c.execute("SELECT * FROM event WHERE id=%s", (eid,)).fetchone()
+        if not e:
+            raise HTTPException(404, "Ukjent hendelse")
+        e["phases"] = c.execute("SELECT seq, day, title, body, arrows, areas FROM event_phase WHERE event_id=%s ORDER BY seq", (eid,)).fetchall()
+        e["participants"] = c.execute("""SELECT p.unit_id, p.side, p.role, u.echelon, u.unit_type, u.nation,
+                    coalesce((SELECT n.name FROM unit_name n WHERE n.unit_id=p.unit_id AND n.valid @> %s::date LIMIT 1),
+                             (SELECT n.name FROM unit_name n WHERE n.unit_id=p.unit_id ORDER BY lower(n.valid) LIMIT 1)) AS name
+                 FROM event_participant p JOIN unit u ON u.id=p.unit_id WHERE p.event_id=%s
+                 ORDER BY array_position(ARRAY['command','army_group','army','corps','division','brigade','regiment'], u.echelon)""",
+                                      (e["start_day"], eid)).fetchall()
+        e["sources"] = c.execute("SELECT s.* FROM source s JOIN event_source es ON es.source_id=s.id WHERE es.event_id=%s", (eid,)).fetchall()
+    return e
+
+
+# ------------------------------------------------------------------ kilder, søk, byer, eksport
+@app.get("/api/sources")
+def sources():
+    with db.conn() as c:
+        return c.execute("SELECT * FROM source ORDER BY role, kind, title").fetchall()
+
+
+@app.get("/api/cities")
+def cities():
+    with db.conn() as c:
+        return c.execute("SELECT name, alt, lon, lat, rank FROM city ORDER BY rank").fetchall()
+
+
+@app.get("/api/search")
+def search(q: str = Query(..., min_length=2)):
+    like = f"%{q}%"
+    with db.conn() as c:
+        units = c.execute("""SELECT DISTINCT ON (u.id) u.id, n.name, n.short_name, u.echelon, lower(n.valid) AS valid_from, upper(n.valid) AS valid_to
+                             FROM unit u JOIN unit_name n ON n.unit_id=u.id
+                             WHERE n.name ILIKE %s OR n.short_name ILIKE %s OR u.id ILIKE %s
+                             ORDER BY u.id, lower(n.valid) LIMIT 50""", (like, like, like)).fetchall()
+        evs = c.execute("SELECT id, name_no, start_day, end_day FROM event WHERE name_no ILIKE %s OR name_de ILIKE %s LIMIT 20",
+                        (like, like)).fetchall()
+    return {"units": units, "events": evs}
+
+
+@app.get("/api/export")
+def export():
+    """Hele datasettet i kanonisk JSON-format (samme som seed-filen). Brukes for statisk bygg og sikkerhetskopi."""
+    with db.conn() as c, c.cursor() as cur:
+        return loader.export(cur)
+
+
+@app.post("/api/import")
+def import_data(payload: dict = Body(...), mode: str = "merge", x_admin_token: str | None = Header(None)):
+    token = os.environ.get("ADMIN_TOKEN")
+    if not token or x_admin_token != token:
+        raise HTTPException(401, "Krever gyldig X-Admin-Token")
+    if mode not in ("merge", "replace"):
+        raise HTTPException(400, "mode må være merge eller replace")
+    with db.conn() as c, c.cursor() as cur:
+        counts = loader.load(cur, payload, mode=mode)
+        cur.execute("INSERT INTO ingest_run (kind, origin, finished_at, rows, status) VALUES ('api-import', %s, now(), %s, 'ok')",
+                    (mode, sum(counts.values())))
+    return {"ok": True, "counts": counts}
+
+
+# KStN-maler (typisk struktur) – brukes av klienten for nivåer uten egne data
+TEMPLATES = {
+    "infantry_regiment_1941": {
+        "note": "Typisk infanteriregiment 1941 (KStN). Ikke verifisert for den enkelte avdeling.",
+        "children": [
+            {"suffix": "I. Bataillon", "echelon": "battalion", "children": [{"suffix": f"{k}. Kompanie", "echelon": "company"} for k in (1, 2, 3, 4)]},
+            {"suffix": "II. Bataillon", "echelon": "battalion", "children": [{"suffix": f"{k}. Kompanie", "echelon": "company"} for k in (5, 6, 7, 8)]},
+            {"suffix": "III. Bataillon", "echelon": "battalion", "children": [{"suffix": f"{k}. Kompanie", "echelon": "company"} for k in (9, 10, 11, 12)]},
+            {"suffix": "13. (IG) Kompanie", "echelon": "company"}, {"suffix": "14. (PzJg) Kompanie", "echelon": "company"}]},
+    "artillery_regiment_1941": {
+        "note": "Typisk artilleriregiment 1941 (3 lette + 1 tung avdeling). Ikke verifisert for den enkelte avdeling.",
+        "children": [{"suffix": f"{r}. Abteilung", "echelon": "battalion",
+                      "children": [{"suffix": f"{b}. Batterie", "echelon": "company"} for b in range(i * 3 + 1, i * 3 + 4)]}
+                     for i, r in enumerate(("I", "II", "III", "IV"))]},
+}
+
+
+@app.get("/api/templates")
+def templates():
+    return TEMPLATES

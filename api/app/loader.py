@@ -1,0 +1,195 @@
+"""Import/eksport mellom kanonisk JSON-format (data/seed/*.json) og databasen.
+
+Formatet er dokumentert i docs/DATAMODELL.md. Import er idempotent:
+  * mode="replace": tømmer alle tabeller og laster alt på nytt (brukes ved første oppstart)
+  * mode="merge":   upsert per enhet/hendelse; underliggende rader for berørte objekter erstattes
+"""
+from __future__ import annotations
+
+import csv
+import json
+from datetime import date
+from pathlib import Path
+
+import psycopg
+from psycopg.types.json import Jsonb
+from psycopg.types.range import Range
+
+TABLES = ["event_source", "event_phase", "event_participant", "event", "position", "unit_source", "subordination",
+          "unit_commander", "unit_name", "unit", "frontline", "city", "source", "dataset_meta"]
+
+
+def _rng(a: str, b: str | None) -> Range:
+    return Range(date.fromisoformat(a), date.fromisoformat(b) if b else None, "[)")
+
+
+def load(cur: psycopg.Cursor, data: dict, mode: str = "merge") -> dict:
+    counts = {}
+    if mode == "replace":
+        cur.execute("TRUNCATE " + ", ".join(TABLES) + " RESTART IDENTITY CASCADE")
+
+    for s in data.get("sources", []):
+        cur.execute("""INSERT INTO source (id, kind, role, title, archive, signature, url, note)
+                       VALUES (%(id)s, %(kind)s, %(role)s, %(title)s, %(archive)s, %(signature)s, %(url)s, %(note)s)
+                       ON CONFLICT (id) DO UPDATE SET kind=EXCLUDED.kind, role=EXCLUDED.role, title=EXCLUDED.title,
+                       archive=EXCLUDED.archive, signature=EXCLUDED.signature, url=EXCLUDED.url, note=EXCLUDED.note""",
+                    {k: s.get(k) for k in ("id", "kind", "role", "title", "archive", "signature", "url", "note")})
+    counts["sources"] = len(data.get("sources", []))
+
+    units = data.get("units", [])
+    for u in units:
+        cur.execute("""INSERT INTO unit (id, nation, branch, echelon, unit_type, archive_ref, description, fate, confidence, is_template, sidc)
+                       VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                       ON CONFLICT (id) DO UPDATE SET nation=EXCLUDED.nation, branch=EXCLUDED.branch, echelon=EXCLUDED.echelon,
+                       unit_type=EXCLUDED.unit_type, archive_ref=EXCLUDED.archive_ref, description=EXCLUDED.description,
+                       fate=EXCLUDED.fate, confidence=EXCLUDED.confidence, is_template=EXCLUDED.is_template, sidc=EXCLUDED.sidc,
+                       updated_at=now()""",
+                    (u["id"], u.get("nation", "DE"), u.get("branch"), u["echelon"], u.get("type", "infantry"),
+                     u.get("archive_ref"), u.get("description"), u.get("fate"), u.get("confidence", "high"),
+                     bool(u.get("template")), u.get("sidc")))
+    ids = [u["id"] for u in units]
+    if ids and mode == "merge":
+        for t in ("unit_name", "unit_commander", "unit_source"):
+            cur.execute(f"DELETE FROM {t} WHERE unit_id = ANY(%s)", (ids,))
+    for u in units:
+        for n in u.get("names", []):
+            cur.execute("INSERT INTO unit_name (unit_id, valid, name, short_name) VALUES (%s,%s,%s,%s)",
+                        (u["id"], _rng(n["valid_from"], n.get("valid_to")), n["name"], n.get("short")))
+        for c in u.get("commanders", []):
+            cur.execute("INSERT INTO unit_commander (unit_id, valid, name) VALUES (%s,%s,%s)",
+                        (u["id"], _rng(c["valid_from"], c.get("valid_to")), c["name"]))
+        for s in u.get("sources", []):
+            cur.execute("INSERT INTO unit_source (unit_id, source_id) VALUES (%s,%s) ON CONFLICT DO NOTHING", (u["id"], s))
+    counts["units"] = len(units)
+
+    subs = data.get("subordinations", [])
+    if subs and mode == "merge":
+        cur.execute("DELETE FROM subordination WHERE unit_id = ANY(%s)", (list({s["unit"] for s in subs}),))
+    for s in subs:
+        cur.execute("""INSERT INTO subordination (unit_id, parent_id, valid, kind, confidence, source_id, note)
+                       VALUES (%s,%s,%s,%s,%s,%s,%s)""",
+                    (s["unit"], s["parent"], _rng(s["valid_from"], s.get("valid_to")), s.get("kind", "organic"),
+                     s.get("confidence", "high"), s.get("source"), s.get("note")))
+    counts["subordinations"] = len(subs)
+
+    for p in data.get("positions", []):
+        upsert_position(cur, p)
+    counts["positions"] = len(data.get("positions", []))
+
+    for e in data.get("events", []):
+        cur.execute("""INSERT INTO event (id, kind, importance, theatre, name_no, name_de, name_ru, start_day, end_day, lon, lat,
+                       summary, description, outcome, losses, opponent)
+                       VALUES (%(id)s,%(kind)s,%(importance)s,%(theatre)s,%(name_no)s,%(name_de)s,%(name_ru)s,%(start)s,%(end)s,
+                       %(lon)s,%(lat)s,%(summary)s,%(description)s,%(outcome)s,%(losses)s,%(opponent)s)
+                       ON CONFLICT (id) DO UPDATE SET kind=EXCLUDED.kind, importance=EXCLUDED.importance, theatre=EXCLUDED.theatre,
+                       name_no=EXCLUDED.name_no, name_de=EXCLUDED.name_de, name_ru=EXCLUDED.name_ru, start_day=EXCLUDED.start_day,
+                       end_day=EXCLUDED.end_day, lon=EXCLUDED.lon, lat=EXCLUDED.lat, summary=EXCLUDED.summary,
+                       description=EXCLUDED.description, outcome=EXCLUDED.outcome, losses=EXCLUDED.losses, opponent=EXCLUDED.opponent""",
+                    {**{k: e.get(k) for k in ("id", "kind", "theatre", "name_no", "name_de", "name_ru", "start", "end", "lon", "lat",
+                                              "summary", "description", "outcome", "losses", "opponent")},
+                     "importance": e.get("importance", 2)})
+        for t in ("event_phase", "event_participant", "event_source"):
+            cur.execute(f"DELETE FROM {t} WHERE event_id=%s", (e["id"],))
+        for i, ph in enumerate(e.get("phases", [])):
+            cur.execute("INSERT INTO event_phase (event_id, seq, day, title, body, arrows, areas) VALUES (%s,%s,%s,%s,%s,%s,%s)",
+                        (e["id"], i, ph["date"], ph["title"], ph.get("text"), Jsonb(ph.get("arrows", [])), Jsonb(ph.get("areas", []))))
+        for p in e.get("participants", []):
+            cur.execute("INSERT INTO event_participant (event_id, unit_id, side, role) VALUES (%s,%s,%s,%s) ON CONFLICT DO NOTHING",
+                        (e["id"], p["unit"], p.get("side", "axis"), p.get("role")))
+        for s in e.get("sources", []):
+            cur.execute("INSERT INTO event_source (event_id, source_id) VALUES (%s,%s) ON CONFLICT DO NOTHING", (e["id"], s))
+    counts["events"] = len(data.get("events", []))
+
+    for f in data.get("frontlines", []):
+        cur.execute("""INSERT INTO frontline (day, segments, precision, note, source_id) VALUES (%s,%s,%s,%s,%s)
+                       ON CONFLICT (day) DO UPDATE SET segments=EXCLUDED.segments, precision=EXCLUDED.precision,
+                       note=EXCLUDED.note, source_id=EXCLUDED.source_id""",
+                    (f["date"], Jsonb(f["segments"]), f.get("precision", "schematic"), f.get("note"), f.get("source")))
+    counts["frontlines"] = len(data.get("frontlines", []))
+
+    if data.get("cities"):
+        cur.execute("DELETE FROM city")
+        for c in data["cities"]:
+            cur.execute("INSERT INTO city (name, alt, lon, lat, rank) VALUES (%s,%s,%s,%s,%s)",
+                        (c["name"], c.get("alt"), c["lon"], c["lat"], c.get("rank", 3)))
+    counts["cities"] = len(data.get("cities", []))
+
+    if data.get("meta"):
+        cur.execute("INSERT INTO dataset_meta (key, value) VALUES ('meta', %s) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value",
+                    (Jsonb(data["meta"]),))
+    return counts
+
+
+def upsert_position(cur, p: dict) -> None:
+    cur.execute("""INSERT INTO position (unit_id, day, lon, lat, status, precision, hold_days, source_id, note)
+                   VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                   ON CONFLICT (unit_id, day) DO UPDATE SET lon=EXCLUDED.lon, lat=EXCLUDED.lat, status=EXCLUDED.status,
+                   precision=EXCLUDED.precision, hold_days=EXCLUDED.hold_days, source_id=EXCLUDED.source_id, note=EXCLUDED.note""",
+                (p["unit"], p["date"], float(p["lon"]), float(p["lat"]), p.get("status") or "defend",
+                 p.get("precision") or "schematic", p.get("hold_days"), p.get("source") or None, p.get("note")))
+
+
+def import_positions_csv(cur, path: Path) -> int:
+    """CSV med kolonnene: unit,date,lon,lat[,status,precision,hold_days,source,note]"""
+    n = 0
+    with open(path, newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            row["hold_days"] = int(row["hold_days"]) if row.get("hold_days") else None
+            upsert_position(cur, row)
+            n += 1
+    return n
+
+
+def export(cur) -> dict:
+    def iso(d):
+        return d.isoformat() if d else None
+
+    def rng(r):
+        return iso(r.lower), iso(r.upper)
+
+    meta = cur.execute("SELECT value FROM dataset_meta WHERE key='meta'").fetchone()
+    sources = cur.execute("SELECT id, kind, role, title, archive, signature, url, note FROM source ORDER BY id").fetchall()
+    units = {}
+    for r in cur.execute("SELECT * FROM unit ORDER BY id").fetchall():
+        units[r["id"]] = dict(id=r["id"], nation=r["nation"], branch=r["branch"], echelon=r["echelon"], type=r["unit_type"],
+                              archive_ref=r["archive_ref"], description=r["description"], fate=r["fate"],
+                              confidence=r["confidence"], template=r["is_template"], sidc=r["sidc"],
+                              names=[], commanders=[], sources=[])
+    for r in cur.execute("SELECT unit_id, valid, name, short_name FROM unit_name ORDER BY unit_id, lower(valid)"):
+        a, b = rng(r["valid"])
+        units[r["unit_id"]]["names"].append(dict(valid_from=a, valid_to=b, name=r["name"], short=r["short_name"]))
+    for r in cur.execute("SELECT unit_id, valid, name FROM unit_commander ORDER BY unit_id, lower(valid)"):
+        a, b = rng(r["valid"])
+        units[r["unit_id"]]["commanders"].append(dict(valid_from=a, valid_to=b, name=r["name"]))
+    for r in cur.execute("SELECT unit_id, source_id FROM unit_source ORDER BY unit_id, source_id"):
+        units[r["unit_id"]]["sources"].append(r["source_id"])
+    subs = []
+    for r in cur.execute("SELECT * FROM subordination ORDER BY unit_id, lower(valid)"):
+        a, b = rng(r["valid"])
+        subs.append(dict(unit=r["unit_id"], parent=r["parent_id"], valid_from=a, valid_to=b, kind=r["kind"],
+                         confidence=r["confidence"], source=r["source_id"], note=r["note"]))
+    positions = [dict(unit=r["unit_id"], date=iso(r["day"]), lon=r["lon"], lat=r["lat"], status=r["status"],
+                      precision=r["precision"], hold_days=r["hold_days"], source=r["source_id"], note=r["note"])
+                 for r in cur.execute("SELECT * FROM position ORDER BY unit_id, day")]
+    events = []
+    for e in cur.execute("SELECT * FROM event ORDER BY start_day, id").fetchall():
+        ph = cur.execute("SELECT * FROM event_phase WHERE event_id=%s ORDER BY seq", (e["id"],)).fetchall()
+        pa = cur.execute("SELECT unit_id, side, role FROM event_participant WHERE event_id=%s ORDER BY unit_id", (e["id"],)).fetchall()
+        so = cur.execute("SELECT source_id FROM event_source WHERE event_id=%s ORDER BY source_id", (e["id"],)).fetchall()
+        events.append(dict(id=e["id"], kind=e["kind"], importance=e["importance"], theatre=e["theatre"], name_no=e["name_no"],
+                           name_de=e["name_de"], name_ru=e["name_ru"], start=iso(e["start_day"]), end=iso(e["end_day"]),
+                           lon=e["lon"], lat=e["lat"], summary=e["summary"], description=e["description"], outcome=e["outcome"],
+                           losses=e["losses"], opponent=e["opponent"],
+                           participants=[dict(unit=p["unit_id"], side=p["side"], role=p["role"]) for p in pa],
+                           phases=[dict(date=iso(p["day"]), title=p["title"], text=p["body"], arrows=p["arrows"], areas=p["areas"]) for p in ph],
+                           sources=[s["source_id"] for s in so]))
+    frontlines = [dict(date=iso(r["day"]), segments=r["segments"], precision=r["precision"], note=r["note"], source=r["source_id"])
+                  for r in cur.execute("SELECT * FROM frontline ORDER BY day")]
+    cities = [dict(name=r["name"], alt=r["alt"], lon=r["lon"], lat=r["lat"], rank=r["rank"])
+              for r in cur.execute("SELECT * FROM city ORDER BY rank, name")]
+    return dict(meta=meta["value"] if meta else {}, sources=sources, units=list(units.values()), subordinations=subs,
+                positions=positions, events=events, frontlines=frontlines, cities=cities)
+
+
+def load_file(cur, path: Path, mode: str = "merge") -> dict:
+    return load(cur, json.loads(Path(path).read_text(encoding="utf-8")), mode=mode)

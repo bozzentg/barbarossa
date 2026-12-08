@@ -1,0 +1,29 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgis/postgis:16-3.4
+        env: { POSTGRES_USER: barbarossa, POSTGRES_PASSWORD: barbarossa, POSTGRES_DB: barbarossa }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U barbarossa" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://barbarossa:barbarossa@localhost:5432/barbarossa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r api/requirements.txt pytest httpx
+      - run: python3 data/build/build_seed.py
+      - run: cd api && python -m app.cli migrate && python -m app.cli load ../data/seed/barbarossa_seed.json --replace
+      - run: cd api && pytest -q
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: cd web && npm ci && npm test && npm run build && npm run build:static
