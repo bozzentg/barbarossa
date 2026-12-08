@@ -104,8 +104,37 @@ def test_export_roundtrip(client):
 
 
 @needs_db
-def test_import_requires_token(client):
+def test_import_requires_token(client, monkeypatch):
+    monkeypatch.delenv("IMPORT_ENABLED", raising=False)
+    assert client.post("/api/import", json={}).status_code == 404  # av som standard
+    monkeypatch.setenv("IMPORT_ENABLED", "1")
+    monkeypatch.setenv("ADMIN_TOKEN", "for-kort")
+    assert client.post("/api/import", json={}, headers={"X-Admin-Token": "for-kort"}).status_code == 401  # for kort token
+    monkeypatch.setenv("ADMIN_TOKEN", "x" * 32)
     assert client.post("/api/import", json={}).status_code == 401
+    assert client.post("/api/import", json={}, headers={"X-Admin-Token": "y" * 32}).status_code == 401
+    assert client.post("/api/import", json={}, headers={"X-Admin-Token": "x" * 32}).status_code == 200
+
+
+@needs_db
+def test_hostile_input(client):
+    assert client.get("/api/search", params={"q": "ab\x00cd"}).status_code == 400
+    assert client.get("/api/events/a%00b").status_code == 400
+    assert client.get("/api/search", params={"q": "a" * 101}).status_code == 422
+    assert client.get("/api/units/" + "a" * 101).status_code == 422
+    assert client.get("/api/search", params={"q": "' OR 1=1--"}).json() == {"units": [], "events": []}
+    assert client.get("/api/state", params={"date": "1941-06-22; DROP TABLE unit"}).status_code in (400, 422)
+    assert "access-control-allow-origin" not in client.get("/api/meta", headers={"Origin": "https://evil.example"}).headers
+
+
+def test_loader_rejects_script_urls():
+    from app import loader
+
+    class Cur:
+        def execute(self, *a, **k):
+            raise AssertionError("skal ikke nå databasen")
+    with pytest.raises(ValueError):
+        loader.load(Cur(), {"sources": [{"id": "x", "url": "javascript:alert(1)"}]})
 
 
 @needs_db

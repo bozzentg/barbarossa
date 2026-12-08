@@ -1,7 +1,7 @@
 {
   "name": "barbarossa-web",
   "private": true,
-  "version": "0.5.1",
+  "version": "0.5.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,6 +12,8 @@
     "test": "node scripts/test-temporal.mjs"
   },
   "dependencies": {
+    "@fontsource/barlow": "5.3.1",
+    "@fontsource/barlow-semi-condensed": "5.3.1",
     "d3-geo": "3.1.1",
     "d3-selection": "3.0.0",
     "d3-zoom": "3.0.0",
@@ -19,6 +21,6 @@
     "topojson-client": "3.1.0"
   },
   "devDependencies": {
-    "vite": "5.4.11"
+    "vite": "6.4.6"
   }
 }

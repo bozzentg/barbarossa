@@ -6,8 +6,10 @@ import { h, longDate, period, validPeriod, fmtN } from './format.js';
 import { t, tm, L, evName } from './i18n.js';
 import { evIconSVG } from './evicons.js';
 
-export const srcHTML = (s) => { const title = L(s, 'title'), note = L(s, 'note');
-  return `<p class="src"><span class="role">${h(tm('role', s.role))}</span>${s.url ? `<a href="${h(s.url)}" target="_blank" rel="noopener">${h(title)}</a>` : h(title)}` +
+/** Bare http(s)-lenker fra dataene blir klikkbare (aldri javascript: o.l.). */
+const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
+export const srcHTML = (s) => { const title = L(s, 'title'), note = L(s, 'note'), url = safeUrl(s.url);
+  return `<p class="src"><span class="role">${h(tm('role', s.role))}</span>${url ? `<a href="${h(url)}" target="_blank" rel="noopener">${h(title)}</a>` : h(title)}` +
   `${s.signature ? ` · <b>${h(s.signature)}</b>` : ''}${s.archive ? ` · ${h(s.archive)}` : ''}${note ? `<br><span style="color:var(--muted)">${h(note)}</span>` : ''}</p>`; };
 const lnkUnit = (id, txt) => `<button class="lnk" data-unit="${h(id)}">${h(txt || id)}</button>`;
 const lnkEvent = (id, txt) => `<button class="lnk" data-event="${h(id)}">${h(txt)}</button>`;
@@ -115,7 +117,7 @@ function sideHTML(e, side, srcBy) {
   const cm = (e.commanders || []).filter((c) => c.side === side);
   const fig = (kind) => (e.figures || []).filter((f) => f.side === side && f.kind === kind).map((f) => {
     const s = srcBy.get(f.source);
-    const ref = s ? (s.url ? `<a class="srcref" href="${h(s.url)}" target="_blank" rel="noopener" title="${h(L(s, 'title'))}">${h(L(s, 'title'))}</a>`
+    const ref = s ? (safeUrl(s.url) ? `<a class="srcref" href="${h(safeUrl(s.url))}" target="_blank" rel="noopener" title="${h(L(s, 'title'))}">${h(L(s, 'title'))}</a>`
       : `<span class="srcref">${h(L(s, 'title'))}</span>`) : '';
     return `<li>${h(L(f, 'text'))}${ref}</li>`;
   }).join('');

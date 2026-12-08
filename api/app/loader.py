@@ -30,6 +30,8 @@ def load(cur: psycopg.Cursor, data: dict, mode: str = "merge") -> dict:
         cur.execute("TRUNCATE " + ", ".join(TABLES) + " RESTART IDENTITY CASCADE")
 
     for s in data.get("sources", []):
+        if s.get("url") and not str(s["url"]).lower().startswith(("https://", "http://")):
+            raise ValueError(f"Kilde {s.get('id')}: url må begynne med http:// eller https://")
         cur.execute("""INSERT INTO source (id, kind, role, title, archive, signature, url, note, title_en, note_en)
                        VALUES (%(id)s, %(kind)s, %(role)s, %(title)s, %(archive)s, %(signature)s, %(url)s, %(note)s, %(title_en)s, %(note_en)s)
                        ON CONFLICT (id) DO UPDATE SET kind=EXCLUDED.kind, role=EXCLUDED.role, title=EXCLUDED.title,

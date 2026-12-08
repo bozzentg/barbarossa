@@ -82,7 +82,7 @@ def main(argv=None) -> int:
             print("Lastet:", counts)
         elif a.cmd == "export":
             a.file.write_text(json.dumps(loader.export(cur), ensure_ascii=False, indent=1, default=str))
-            print("Eksportert til", a.file)
+            print("Eksportert til", a.file, file=sys.stderr)  # stdout kan være selve eksporten (/dev/stdout)
         elif a.cmd == "frontline-geojson":
             gj = json.loads(a.file.read_text(encoding="utf-8"))
             feats = gj["features"] if gj.get("type") == "FeatureCollection" else [gj]

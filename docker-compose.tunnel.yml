@@ -1,0 +1,15 @@
+# Valg B (anbefalt hjemme): Cloudflare Tunnel. Ingen åpne porter i ruteren, og hjemme-IP-en vises ikke.
+#   docker compose -f docker-compose.yml -f docker-compose.tunnel.yml up -d --build
+# Lag tunnelen i Cloudflare Zero Trust, pek «Public hostname» til http://web:80 og legg tokenet i .env (TUNNEL_TOKEN=...).
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    depends_on: [web]
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Sett TUNNEL_TOKEN i .env}
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }

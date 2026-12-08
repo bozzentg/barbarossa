@@ -1,8 +1,13 @@
 # Barbarossa – full stack
 #   ./scripts/init-env.sh && docker compose up -d --build   (lager .env med tilfeldige hemmeligheter)
 #   Web: http://localhost:8080   API-dokumentasjon: http://localhost:8080/api/docs  (via nginx: /api/...)
-#   PostGIS for QGIS: localhost:5432 (se .env)
+#   PostGIS for QGIS: localhost:5432 – bare fra maskinen selv som standard (DB_BIND i .env, se docs/SIKKERHET.md)
 name: barbarossa
+
+# loggrotasjon, så loggene ikke fyller disken over tid
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
 
 services:
   db:
@@ -16,7 +21,10 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
-      - "${DB_PORT:-5432}:5432"
+      # aldri åpne databasen mot internett; DB_BIND=0.0.0.0 bare for QGIS i eget hjemmenett
+      - "${DB_BIND:-127.0.0.1}:${DB_PORT:-5432}:5432"
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
@@ -34,11 +42,17 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-barbarossa}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-barbarossa}
       ADMIN_TOKEN: ${ADMIN_TOKEN:?Sett ADMIN_TOKEN i .env}
+      IMPORT_ENABLED: ${IMPORT_ENABLED:-0}   # POST /api/import av; last data med «app.cli load» på maskinen
       AUTO_MIGRATE: "1"
-      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}        # tom = bare samme opphav; «*» lar andre nettsteder lese API-et
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
     expose:
       - "8000"
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging
 
   web:
     build:
@@ -48,7 +62,10 @@ services:
     depends_on:
       - api
     ports:
-      - "${WEB_PORT:-8080}:80"
+      # WEB_BIND=127.0.0.1 når en omvendt proxy (Caddy, cloudflared) på samme maskin tar imot trafikken
+      - "${WEB_BIND:-0.0.0.0}:${WEB_PORT:-8080}:80"
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging
 
 volumes:
   pgdata:

@@ -2,7 +2,7 @@
  "meta": {
   "name": "Barbarossa – østfronten dag for dag",
   "name_en": "Barbarossa – the Eastern Front day by day",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "period": {
    "start": "1941-06-22",
    "end": "1945-05-08"

@@ -1,0 +1,9 @@
+# HTTPS med automatiske Let's Encrypt-sertifikater. Domenet settes i .env (DOMAIN=kart.example.no).
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:80
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}

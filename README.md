@@ -26,7 +26,9 @@ docker compose up -d --build
 |---|---|
 | Webapp | http://localhost:8080 |
 | API-dokumentasjon (OpenAPI) | http://localhost:8080/api/docs |
-| PostGIS (QGIS, psql) | localhost:5432 (bruker/passord fra `.env`) |
+| PostGIS (QGIS, psql) | localhost:5432 på selve maskinen (bruker/passord fra `.env`; se `DB_BIND`) |
+
+**Publisering på internett:** følg sjekklisten i [docs/SIKKERHET.md](docs/SIKKERHET.md). Den beskriver HTTPS med Caddy eller Cloudflare Tunnel og hva som er sikret i koden.
 
 Ved første oppstart kjører API-et databasemigreringene og laster `data/seed/barbarossa_seed.json` hvis databasen er tom.
 
@@ -60,7 +62,7 @@ data/build/     Kildemoduler: slagorden, armeer, hendelser, trefninger og slagde
 data/seed/      Kanonisk datasett (bygges med data/build/build_seed.py)
 web/            Vite-app: kart (d3-geo), symboler (milsymbol), tidslinje, slagorden, paneler, språk (src/i18n.js)
 infra/nginx/    Reverse proxy for web + /api
-docs/           Arkitektur, datamodell, kilder, import, veikart
+docs/           Arkitektur, datamodell, kilder, import, sikkerhet, veikart
 ```
 
 ## Datastatus (v0.5.0)

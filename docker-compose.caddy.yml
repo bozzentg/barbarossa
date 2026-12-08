@@ -1,0 +1,26 @@
+# Valg A: HTTPS rett på Pi-en med Caddy (krever at ruteren videresender port 80 og 443 til Pi-en, og et domene som peker hit).
+#   docker compose -f docker-compose.yml -f docker-compose.caddy.yml up -d --build
+# Sett DOMAIN og WEB_BIND=127.0.0.1 i .env. Se docs/SIKKERHET.md.
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [web]
+    environment:
+      DOMAIN: ${DOMAIN:?Sett DOMAIN i .env, f.eks. kart.example.no}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -22,7 +22,9 @@ def pool() -> ConnectionPool:
     global _pool
     if _pool is None:
         _pool = ConnectionPool(DATABASE_URL, min_size=1, max_size=int(os.environ.get("DB_POOL_MAX", "10")),
-                               kwargs={"row_factory": dict_row}, open=True)
+                               # grense per spørring, så en treg forespørsel ikke binder opp API-et
+                               kwargs={"row_factory": dict_row, "options": f"-c statement_timeout={os.environ.get('STATEMENT_TIMEOUT_MS', '15000')}"},
+                               open=True)
     return _pool
 
 

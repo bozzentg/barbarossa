@@ -63,6 +63,8 @@ Kommandoen henter tyske militære enheter med «del av», opprettet og oppløst 
 
 ## 6. API
 
+Importen over HTTP er av som standard, fordi serveren kan ligge åpent på internett. Slå den på midlertidig med `IMPORT_ENABLED=1` i `.env` (og `ADMIN_TOKEN` på minst 24 tegn), og av igjen etterpå. Ellers: bruk CLI-en på maskinen, `docker compose exec -T api python -m app.cli load /dev/stdin < endringer.json`.
+
 ```bash
 curl -X POST "http://localhost:8080/api/import?mode=merge" \
      -H "X-Admin-Token: $ADMIN_TOKEN" -H "Content-Type: application/json" --data @endringer.json

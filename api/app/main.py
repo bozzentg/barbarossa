@@ -1,10 +1,12 @@
 """Barbarossa API – FastAPI.
 
 Start lokalt:  uvicorn app.main:app --reload   (fra mappen api/)
-Miljø:         DATABASE_URL, ADMIN_TOKEN (for import), AUTO_MIGRATE=1, SEED_ON_EMPTY=/sti/til/seed.json
+Miljø:         DATABASE_URL, AUTO_MIGRATE=1, SEED_ON_EMPTY=/sti/til/seed.json,
+               IMPORT_ENABLED=1 + ADMIN_TOKEN (minst 24 tegn) for POST /api/import, CORS_ORIGINS (tom = bare samme opphav)
 """
 from __future__ import annotations
 
+import hmac
 import logging
 import os
 from datetime import date
@@ -12,8 +14,10 @@ from pathlib import Path
 
 from contextlib import asynccontextmanager
 
-from fastapi import Body, FastAPI, Header, HTTPException, Query
+import psycopg
+from fastapi import Body, FastAPI, Header, HTTPException, Path as PathParam, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.middleware.gzip import GZipMiddleware
 
 from . import db, loader
@@ -33,11 +37,20 @@ async def lifespan(_app):
     db.close()
 
 
-app = FastAPI(title="Barbarossa API", version="0.5.1", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
+app = FastAPI(title="Barbarossa API", version="0.5.2", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
               description="Østfronten 1941–45 dag for dag: tidsavhengig slagorden, posisjoner, hendelser og kilder.")
 app.add_middleware(GZipMiddleware, minimum_size=1000)
-app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("CORS_ORIGINS", "*").split(","), allow_methods=["GET", "POST"],
-                   allow_headers=["*"])
+_cors = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
+if _cors:  # API-et er offentlig og bare-les; andre nettsteder får lese, men aldri skrive
+    app.add_middleware(CORSMiddleware, allow_origins=_cors, allow_methods=["GET"], allow_headers=[])
+
+TEXT_Q = dict(max_length=100)
+
+
+@app.exception_handler(psycopg.DataError)
+def _bad_value(_req: Request, _exc: psycopg.DataError):
+    # f.eks. NUL-tegn i en parameter: ugyldig forespørsel, ikke serverfeil
+    return JSONResponse({"detail": "Ugyldig verdi i forespørselen"}, status_code=400)
 
 
 def startup() -> None:
@@ -104,7 +117,7 @@ LEFT JOIN cmd ON cmd.unit_id = a.id
 
 
 @app.get("/api/state")
-def state(date_: str = Query(..., alias="date")):
+def state(date_: str = Query(..., alias="date", max_length=10)):
     """Alle aktive enheter på dagen med overordnet, sjef og (interpolert) egen posisjon."""
     day = parse_day(date_)
     with db.conn() as c:
@@ -127,7 +140,7 @@ def state(date_: str = Query(..., alias="date")):
 
 
 @app.get("/api/frontline")
-def frontline(date_: str = Query(..., alias="date")):
+def frontline(date_: str = Query(..., alias="date", max_length=10)):
     day = parse_day(date_)
     with db.conn() as c:
         lines = c.execute("SELECT day, segments, precision, note, note_en, areas FROM frontline ORDER BY day").fetchall()
@@ -142,7 +155,7 @@ def frontline(date_: str = Query(..., alias="date")):
 
 # ------------------------------------------------------------------ enheter
 @app.get("/api/units/{uid}")
-def unit_detail(uid: str):
+def unit_detail(uid: str = PathParam(..., max_length=100)):
     with db.conn() as c:
         u = c.execute("SELECT * FROM unit WHERE id=%s", (uid,)).fetchone()
         if not u:
@@ -171,7 +184,8 @@ def unit_detail(uid: str):
 
 # ------------------------------------------------------------------ hendelser
 @app.get("/api/events")
-def events(from_: str | None = Query(None, alias="from"), to: str | None = None, q: str | None = None):
+def events(from_: str | None = Query(None, alias="from", max_length=10), to: str | None = Query(None, max_length=10),
+           q: str | None = Query(None, **TEXT_Q)):
     sql = ("SELECT id, kind, importance, theatre, theatre_en, name_no, name_en, name_de, start_day, end_day, lon, lat, summary, summary_en, "
            "parent_id FROM event WHERE true")
     args: list = []
@@ -189,7 +203,7 @@ def events(from_: str | None = Query(None, alias="from"), to: str | None = None,
 
 
 @app.get("/api/events/{eid}")
-def event_detail(eid: str):
+def event_detail(eid: str = PathParam(..., max_length=100)):
     with db.conn() as c:
         e = c.execute("SELECT * FROM event WHERE id=%s", (eid,)).fetchone()
         if not e:
@@ -233,7 +247,7 @@ def cities():
 
 
 @app.get("/api/search")
-def search(q: str = Query(..., min_length=2)):
+def search(q: str = Query(..., min_length=2, **TEXT_Q)):
     like = f"%{q}%"
     with db.conn() as c:
         units = c.execute("""SELECT DISTINCT ON (u.id) u.id, n.name, n.short_name, u.echelon, lower(n.valid) AS valid_from, upper(n.valid) AS valid_to
@@ -254,8 +268,11 @@ def export():
 
 @app.post("/api/import")
 def import_data(payload: dict = Body(...), mode: str = "merge", x_admin_token: str | None = Header(None)):
-    token = os.environ.get("ADMIN_TOKEN")
-    if not token or x_admin_token != token:
+    # Av som standard på en offentlig server; last heller inn med CLI-en (app.cli load) på maskinen.
+    if os.environ.get("IMPORT_ENABLED", "0") != "1":
+        raise HTTPException(404, "Not Found")
+    token = os.environ.get("ADMIN_TOKEN", "")
+    if len(token) < 24 or not x_admin_token or not hmac.compare_digest(x_admin_token.encode(), token.encode()):
         raise HTTPException(401, "Krever gyldig X-Admin-Token")
     if mode not in ("merge", "replace"):
         raise HTTPException(400, "mode må være merge eller replace")
@@ -287,7 +304,7 @@ def equipment_types():
 
 
 @app.get("/api/equipment")
-def equipment(date_: str = Query(..., alias="date")):
+def equipment(date_: str = Query(..., alias="date", max_length=10)):
     """Gjeldende materiell for alle avdelinger med data på dagen: faktisk (siste rapport ≤ 30 dager gammel) og autorisert oppsett."""
     day = parse_day(date_)
     out: dict = {}

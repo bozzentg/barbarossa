@@ -1,3 +1,16 @@
+// Skrifter ligger hos oss selv (ingen forespørsler til Google Fonts)
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-ext-400.css';
+import '@fontsource/barlow/latin-500.css';
+import '@fontsource/barlow/latin-ext-500.css';
+import '@fontsource/barlow/latin-600.css';
+import '@fontsource/barlow/latin-ext-600.css';
+import '@fontsource/barlow-semi-condensed/latin-500.css';
+import '@fontsource/barlow-semi-condensed/latin-ext-500.css';
+import '@fontsource/barlow-semi-condensed/latin-600.css';
+import '@fontsource/barlow-semi-condensed/latin-ext-600.css';
+import '@fontsource/barlow-semi-condensed/latin-700.css';
+import '@fontsource/barlow-semi-condensed/latin-ext-700.css';
 import './style.css';
 import { createProvider } from './data/provider.js';
 import { START, END, addDays, diffDays, clampDay, TOTAL_DAYS, derivePositions, morphFront, echRank } from './data/temporal.js';
