@@ -8,14 +8,14 @@ from __future__ import annotations
 
 import csv
 import json
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import psycopg
 from psycopg.types.json import Jsonb
 from psycopg.types.range import Range
 
-TABLES = ["strength_item", "strength_report", "unit_establishment", "establishment_item", "establishment", "equipment_type",
+TABLES = ["front_losses", "front_strength", "strength_item", "strength_report", "unit_establishment", "establishment_item", "establishment", "equipment_type",
           "event_chronology", "event_figure", "event_commander", "event_source", "event_phase", "event_participant", "event", "position", "unit_source", "subordination",
           "unit_commander", "unit_name", "unit", "frontline", "city", "source", "dataset_meta"]
 
@@ -137,6 +137,7 @@ def load(cur: psycopg.Cursor, data: dict, mode: str = "merge") -> dict:
     counts["cities"] = len(data.get("cities", []))
 
     counts.update(load_equipment(cur, data, mode))
+    counts.update(load_stats(cur, data, mode))
 
     if data.get("meta"):
         cur.execute("INSERT INTO dataset_meta (key, value) VALUES ('meta', %s) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value",
@@ -185,6 +186,37 @@ def load_equipment(cur, data: dict, mode: str) -> dict:
                         (rid, it["equipment"], it["quantity"], it.get("operational"), it.get("note"), it.get("note_en")))
     return {"equipment_types": len(data.get("equipment_types", [])), "establishments": len(data.get("establishments", [])),
             "unit_establishments": len(ues), "strength_reports": len(data.get("strength_reports", []))}
+
+
+def load_stats(cur, data: dict, mode: str) -> dict:
+    """Samlet styrke og tap. Ved merge erstattes radene for kildene som finnes i filen."""
+    fs, fl = data.get("front_strength", []), data.get("front_losses", [])
+    if mode == "merge":
+        srcs = list({r["source"] for r in fs})
+        if srcs:
+            cur.execute("DELETE FROM front_strength WHERE source_id = ANY(%s)", (srcs,))
+        srcs = list({r["source"] for r in fl})
+        if srcs:
+            cur.execute("DELETE FROM front_losses WHERE source_id = ANY(%s)", (srcs,))
+    for r in fs:
+        cur.execute("""INSERT INTO front_strength (day, side, category, value, approx, source_id, note, note_en)
+                       VALUES (%s,%s,%s,%s,%s,%s,%s,%s)""",
+                    (r["date"], r["side"], r["category"], r["value"], bool(r.get("approx")), r["source"], r.get("note"), r.get("note_en")))
+    for r in fl:
+        cur.execute("""INSERT INTO front_losses (period, side, kind, value, approx, source_id, note, note_en)
+                       VALUES (daterange(%s::date, %s::date + 1),%s,%s,%s,%s,%s,%s,%s)""",
+                    (r["from"], r["to"], r["side"], r["kind"], r["value"], bool(r.get("approx")), r["source"], r.get("note"), r.get("note_en")))
+    return {"front_strength": len(fs), "front_losses": len(fl)}
+
+
+def export_stats(cur) -> dict:
+    fs = [dict(date=r["day"].isoformat(), side=r["side"], category=r["category"], value=r["value"], approx=r["approx"],
+               source=r["source_id"], note=r["note"], note_en=r["note_en"])
+          for r in cur.execute("SELECT * FROM front_strength ORDER BY category, side, day").fetchall()]
+    fl = [{"from": r["period"].lower.isoformat(), "to": (r["period"].upper - timedelta(days=1)).isoformat(), "side": r["side"], "kind": r["kind"],
+           "value": r["value"], "approx": r["approx"], "source": r["source_id"], "note": r["note"], "note_en": r["note_en"]}
+          for r in cur.execute("SELECT * FROM front_losses ORDER BY side, kind, lower(period)").fetchall()]
+    return dict(front_strength=fs, front_losses=fl)
 
 
 def export_equipment(cur) -> dict:
@@ -294,7 +326,7 @@ def export(cur) -> dict:
     cities = [dict(name=r["name"], name_en=r["name_en"], alt=r["alt"], lon=r["lon"], lat=r["lat"], rank=r["rank"])
               for r in cur.execute("SELECT * FROM city ORDER BY rank, name")]
     return dict(meta=meta["value"] if meta else {}, sources=sources, units=list(units.values()), subordinations=subs,
-                positions=positions, events=events, frontlines=frontlines, cities=cities, **export_equipment(cur))
+                positions=positions, events=events, frontlines=frontlines, cities=cities, **export_equipment(cur), **export_stats(cur))
 
 
 def load_file(cur, path: Path, mode: str = "merge") -> dict:

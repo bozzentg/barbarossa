@@ -189,7 +189,7 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
   }
   function hideTip() { tipEl.hidden = true; }
 
-  const ro = new ResizeObserver(() => { fit(); schedule(); });
+  const ro = new ResizeObserver(() => { if (!svgEl.clientWidth) return; fit(); schedule(); }); // skjult i statistikkvisningen
   ro.observe(svgEl);
   fit();
 

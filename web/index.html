@@ -23,6 +23,9 @@
   <div class="coverage" id="coverage" data-i18n-attr="aria-label:coverageAria" aria-label="Data coverage for the selected date"></div>
   <nav class="actions">
     <button id="btnTree" class="btn ghost narrow-only" aria-controls="left" data-i18n="btnTree">Order of battle</button>
+    <div class="langsw viewsw" role="group" data-i18n-attr="aria-label:viewLabel" aria-label="View">
+      <button class="btn ghost small" data-view="map" aria-pressed="true" data-i18n="viewMap">Map</button><button class="btn ghost small" data-view="stats" aria-pressed="false" data-i18n="viewStats">Statistics</button>
+    </div>
     <button id="btnAbout" class="btn ghost" data-i18n="btnAbout">About the data</button>
     <div class="langsw" role="group" data-i18n-attr="aria-label:langLabel" aria-label="Language">
       <button class="btn ghost small" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button><button class="btn ghost small" data-lang="nb" aria-pressed="false" lang="nb" title="Norsk">NO</button>
@@ -30,7 +33,7 @@
   </nav>
 </header>
 
-<main class="stage">
+<main class="stage" id="stage">
   <aside class="panel left" id="left" data-i18n-attr="aria-label:treeTitle" aria-label="Order of battle">
     <div class="panel-head">
       <h2><span class="tabs" role="tablist">
@@ -75,6 +78,7 @@
     <div id="detail" class="detail"></div>
   </aside>
 </main>
+<section class="statsview" id="stats" hidden aria-labelledby="statsTitle"></section>
 
 <footer class="timeline" id="timeline">
   <div class="tl-controls">

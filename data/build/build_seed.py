@@ -20,11 +20,12 @@ import geo  # noqa: E402
 import i18n_en as EN  # noqa: E402
 import engagements as EG  # noqa: E402
 import battle_details as BD  # noqa: E402
+import front_stats as FS  # noqa: E402
 import oob_1941 as OOB  # noqa: E402
 import regiments as RG  # noqa: E402
 from sources import SOURCES as BASE_SOURCES  # noqa: E402
 
-SOURCES = BASE_SOURCES + EQ.SOURCES + EG.SOURCES
+SOURCES = BASE_SOURCES + EQ.SOURCES + EG.SOURCES + FS.SOURCES
 
 D0 = "1941-06-22"
 END = "1945-05-09"
@@ -380,6 +381,24 @@ for e in events:
     e["chronology"].sort(key=lambda k: k["date"])
 
 _src = {s["id"] for s in SOURCES}
+
+# ---------------------------------------------------------------- samlet styrke og tap (statistikk)
+front_strength, front_losses = FS.build()
+_seen = set()
+for r in front_strength:
+    assert r["source"] in _src and r["side"] in ("de", "axis_allies", "axis", "su"), r
+    assert r["category"] in ("personnel", "tanks", "guns", "aircraft") and r["value"] > 0, r
+    assert d("1941-06-22") <= d(r["date"]) <= d("1945-05-09"), r
+    assert bool(r["note"]) == bool(r["note_en"]), r
+    k = (r["date"], r["side"], r["category"], r["source"])
+    assert k not in _seen, k
+    _seen.add(k)
+for r in front_losses:
+    assert r["source"] in _src and r["side"] in ("de", "su") and r["kind"] in ("irrecoverable", "wounded_sick", "dead"), r
+    assert d(r["from"]) <= d(r["to"]) and r["value"] > 0 and bool(r["note"]) == bool(r["note_en"]), r
+for side, kind in {(r["side"], r["kind"]) for r in front_losses}:  # periodene i hver serie skal ikke overlappe
+    ps = sorted((r["from"], r["to"]) for r in front_losses if (r["side"], r["kind"]) == (side, kind))
+    assert all(d(a[1]) < d(b[0]) for a, b in zip(ps, ps[1:])), (side, kind)
 for e in events:
     for s in e["sources"]:
         assert s in _src, (e["id"], s)
@@ -444,7 +463,7 @@ for s_ in SOURCES:
     assert not s_.get("note") or s_["note_en"], ("source note", s_["id"])
 
 seed = dict(
-    meta=dict(name="Barbarossa – østfronten dag for dag", name_en="Barbarossa – the Eastern Front day by day", version="0.4.0", period=dict(start=D0, end="1945-05-08"),
+    meta=dict(name="Barbarossa – østfronten dag for dag", name_en="Barbarossa – the Eastern Front day by day", version="0.5.0", period=dict(start=D0, end="1945-05-08"),
               perspective="Tysk side (inkl. aksemaktenes armeer på armé-nivå)",
               coverage=[
                   dict(level="army_group", from_="1941-06-22", to="1945-05-08", note="Navnehistorikk og sjefer"),
@@ -455,6 +474,7 @@ seed = dict(
                   dict(level="company", from_="1941-06-22", to="1941-07-31", note="Demonstrasjon: IR 135 ned til lag (KStN-mal)"),
                   dict(level="equipment", from_="1941-06-22", to="1941-12-31", note="Faktiske stridsvogntall for 17 panserdivisjoner (22.06.1941); autorisert KStN-oppsett for infanteri- og panserdivisjoner"),
                   dict(level="battle", from_="1941-06-22", to="1945-05-08", note="Slag med trefninger under; sjefer, styrker, tap og forløp dag for dag for de store slagene"),
+                  dict(level="stats", from_="1941-06-22", to="1945-05-08", note="Samlet personell på 26 datoer, materiell på 7 datoer og tap per kvartal/år for hele østfronten"),
               ]),
     sources=SOURCES,
     units=list(units.values()),
@@ -466,7 +486,7 @@ seed = dict(
     equipment_types=equipment_types,
     establishments=establishments,
     unit_establishments=unit_establishments,
-    strength_reports=strength_reports,
+    strength_reports=strength_reports, front_strength=front_strength, front_losses=front_losses,
 )
 for c in seed["meta"]["coverage"]:
     c["note_en"] = EN.COVERAGE[c["note"]]

@@ -150,3 +150,14 @@ def test_event_drilldown(client):
     assert [a["id"] for a in v["ancestors"]] == ["stalingrad", "wintergewitter"]
     s = client.get("/api/state", params={"date": "1943-07-12"}).json()
     assert any(x["id"] == "prokhorovka-1943" and x["parent_id"] == "kursk" for x in s["events"])
+
+
+@needs_db
+def test_stats(client):
+    s = client.get("/api/stats").json()
+    p = [r for r in s["front_strength"] if r["category"] == "personnel" and r["side"] == "de"]
+    assert p[0]["date"] == "1941-06-22" and p[0]["value"] == 3_050_000 and len(p) == 26
+    assert any(r["category"] == "tanks" and r["side"] == "su" and r["date"] == "1944-06-01" and r["value"] == 7_753 for r in s["front_strength"])
+    q = [r for r in s["front_losses"] if r["side"] == "su" and r["kind"] == "irrecoverable"]
+    assert q[0]["from"] == "1941-06-22" and q[0]["to"] == "1941-09-30" and q[0]["value"] == 2_129_677 and len(q) == 16
+    assert {x["id"] for x in s["sources"]} >= {"glantz-house-table-c", "bse-gpw", "wiki-soviet-casualties"}

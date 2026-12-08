@@ -8,9 +8,10 @@ Webapplikasjon og database som viser østfronten fra Operasjon Barbarossa (22.06
 - **Våpen og materiell.** Faktisk beholdning (f.eks. stridsvogner per type) holdes adskilt fra autorisert oppsett (KStN). Alt summeres oppover i kommandokjeden.
 - **Kildesporing.** Alle data har sikkerhetsgrad, presisjon og kildehenvisning, med et register over arkivbestander i Tyskland, Østerrike, Romania, USA og Russland.
 - **Slag i flere nivåer.** Under fanen «Slag» går man fra operasjon via slag til enkelttrefninger (for eksempel Kursk → Prokhorovka). Hvert stort slag har sjefer og styrker på begge sider, tap med kilde for hvert tall og et klikkbart forløp dag for dag. Trefninger har eget kartmerke (kryssede sverd).
+- **Statistikk.** Knappen «Statistikk» øverst viser samlet personell for tyske styrker, Tysklands allierte og Den røde armé, stridsvogner, kanoner og fly på begge sider og tap per dag. Tall for valgt dag står øverst; hver graf kan vises som tabell. Mellom rapporterte datoer interpoleres det lineært, og det står alltid om et tall er rapportert, interpolert eller et anslag.
 - **Engelsk og norsk.** Engelsk er standardspråk; norsk velges med EN/NO-knappen øverst til høyre (huskes i nettleseren, eller `?lang=nb` i adressen). Tyske avdelingsnavn er originalnavn og vises likt på begge språk.
 
-> **English:** A web app and database showing the Eastern Front day by day from Operation Barbarossa (22 June 1941) to Germany's surrender (8 May 1945), from the German side. Timeline map with NATO symbols, battles with phase sketches, a drill-down order of battle from army group to squad, and each division's weapons and tanks (actual holdings kept separate from authorized KStN establishments). The interface and all data texts are in English by default, with Norwegian as an option. The documentation in this repository is in Norwegian.
+> **English:** A web app and database showing the Eastern Front day by day from Operation Barbarossa (22 June 1941) to Germany's surrender (8 May 1945), from the German side. Timeline map with NATO symbols, battles with phase sketches, a drill-down order of battle from army group to squad, each division's weapons and tanks (actual holdings kept separate from authorized KStN establishments), and a statistics view of personnel, equipment and losses for the whole front over time. The interface and all data texts are in English by default, with Norwegian as an option. The documentation in this repository is in Norwegian.
 
 ## Hurtigstart (Docker)
 
@@ -62,7 +63,7 @@ infra/nginx/    Reverse proxy for web + /api
 docs/           Arkitektur, datamodell, kilder, import, veikart
 ```
 
-## Datastatus (v0.4.0)
+## Datastatus (v0.5.0)
 
 | Nivå | Dekning |
 |---|---|
@@ -74,6 +75,7 @@ docs/           Arkitektur, datamodell, kilder, import, veikart
 | Hendelser | 59 slag og operasjoner 1941–45 med beskrivelse, utfall og deltakere; 42 faseskisser fordelt på 28 av dem. 35 trefninger lagt under sine slag. 19 store slag har sjefer, styrker og tap per side (med kilde per tall) og forløp dag for dag |
 | Frontlinjer | 32 nøkkeldatoer, skjematiske og interpolert dag for dag |
 | Våpen og materiell | **Faktisk:** stridsvogner etter type, panserbiler og selvdrevet skyts for 17 panserdivisjoner 22.06.1941. **Autorisert (KStN):** personell, artilleri, infanteriskyts, panservern, bombekastere, MG, kjøretøy og hestespann for infanteri- og panserdivisjoner, med avvik per divisjon. Summeres automatisk for korps, armeer og armégrupper |
+| Samlet statistikk | Personell per side på 26 datoer 1941–45 (Glantz & House, tabell C). Stridsvogner/stormkanoner, kanoner/bombekastere og kampfly for aksemaktene og Sovjetunionen på 7 datoer (Meltjukhov; Store sovjetiske encyclopedi). Sovjetiske tap per kvartal (Krivosjejev) og tyske døde per år (Overmans) |
 | Språk | Alle tekster i grensesnittet og datainnholdet (slag, faser, skjebner, materiell, kilder, bynavn) finnes på engelsk og norsk |
 
 Neste trinn er beskrevet i [docs/VEIKART.md](docs/VEIKART.md). Arbeidsflyten for å fylle databasen fra arkivene står i [docs/IMPORT.md](docs/IMPORT.md) og [docs/KILDER.md](docs/KILDER.md).

@@ -7,6 +7,7 @@ import { createTree } from './tree.js';
 import { createEventTree } from './eventtree.js';
 import { introHTML, unitHTML, eventHTML, aboutHTML, legendHTML, equipmentHTML, aggregateHTML } from './panels.js';
 import { aggregate, tankTotal } from './data/equipment.js';
+import { createStats } from './stats.js';
 import { longDate, weekday, h } from './format.js';
 import { t, L, setLang, onLang, applyStatic } from './i18n.js';
 
@@ -18,7 +19,7 @@ const st = { day: START, unit: null, event: null, phase: null, units: [], byId: 
 let T = {};
 const eqCache = new Map();
 const getEquip = (day) => { if (!eqCache.has(day)) { eqCache.set(day, P.equipment(day)); if (eqCache.size > 60) eqCache.delete(eqCache.keys().next().value); } return eqCache.get(day); };
-let P, init, map, tl, tree, evTree, tab = 'oob';
+let P, init, map, tl, tree, evTree, stats, tab = 'oob', view = 'map';
 const evCache = new Map();
 const unitCache = new Map();
 const getEvent = (id) => { if (!evCache.has(id)) evCache.set(id, P.event(id)); return evCache.get(id); };
@@ -38,10 +39,12 @@ async function boot() {
     tree = createTree($('tree'), { onSelect: (id) => { selectUnit(id); ui.left.classList.remove('open'); }, templates: init.templates });
     evTree = createEventTree($('evtree'), { onSelect: (id) => { selectEvent(id); ui.left.classList.remove('open'); } });
     evTree.setEvents(init.events);
+    stats = createStats($('stats'), { onDate: (d) => setDay(d) });
     $('legend').innerHTML = legendHTML();
     bindUI();
-    const fromHash = /^#\d{4}-\d{2}-\d{2}$/.test(location.hash) ? clampDay(location.hash.slice(1)) : START;
-    await setDay(fromHash, true);
+    const hm = HASH.exec(location.hash);
+    if (hm?.[2]) setView('stats');
+    await setDay(hm ? clampDay(hm[1]) : START, true);
     ui.loading.hidden = true;
   } catch (err) {
     ui.loading.textContent = t('loadErr') + err.message;
@@ -59,7 +62,8 @@ async function setDay(day, force = false) {
   ui.dayno.textContent = t('dayOf', weekday(day), diffDays(day, START) + 1, TOTAL_DAYS);
   ui.pick.value = day;
   tl.set(day, st.event);
-  try { history.replaceState(null, '', '#' + day); } catch { /* sandbox */ }
+  writeHash();
+  if (view === 'stats') stats.setDay(day);
   const [state, pair] = await Promise.all([P.state(day), P.frontline(day)]);
   if (id !== st.reqId) return; // utdatert svar
   // navn på valgt språk; originalnavnet beholdes for søk
@@ -84,6 +88,7 @@ async function slowUpdates() {
   evTree.setDay(day);
   renderCoverage();
   renderDetail();
+  if (view === 'stats') updateWeapons();
 }
 
 async function eventGraphics(day) {
@@ -180,6 +185,31 @@ async function selectEvent(id) {
 
 function stepDays(n) { setDay(addDays(st.day, n)); }
 
+// ------------------------------------------------------------------ visning: kart eller statistikk
+const HASH = /^#(\d{4}-\d{2}-\d{2})(\/stats)?$/;
+function writeHash() { try { history.replaceState(null, '', '#' + st.day + (view === 'stats' ? '/stats' : '')); } catch { /* sandbox */ } }
+function setView(v) {
+  view = v;
+  const s = v === 'stats';
+  $('stage').hidden = s; $('stats').hidden = !s;
+  document.body.classList.toggle('view-stats', s);
+  for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === v));
+  writeHash();
+  if (!s) return;
+  if (!stats.hasData()) {
+    stats.refresh();
+    P.stats().then((d) => { stats.setData(d); stats.setDay(st.day); updateWeapons(); }).catch((err) => { stats.setError(err.message); console.error(err); });
+  } else { stats.setDay(st.day); updateWeapons(); }
+}
+/** Våpentyper i databasen: sum over alle divisjoner med materielldata på dagen. */
+function updateWeapons() {
+  if (!stats.hasData()) return;
+  const k = new Map(st.kids);
+  k.set('__front', st.units.filter((u) => !u.parent || !st.byId.has(u.parent)));
+  const sum = aggregate('__front', k, st.equip);
+  stats.setWeapons(sum, T, t('aggNote', sum.divisions, longDate(st.day), sum.withActual, sum.withAuthorized, sum.typical, sum.without));
+}
+
 let raf = 0, last = 0, acc = 0;
 function togglePlay(force) {
   st.playing = force ?? !st.playing;
@@ -231,6 +261,7 @@ function bindUI() {
   $('btnAbout').onclick = () => { renderAbout(); about.showModal(); };
   // språkvalg: engelsk standard, norsk valgfritt
   for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => setLang(b.dataset.lang);
+  for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => setView(b.dataset.view);
   onLang(() => {
     applyStatic();
     ui.play.setAttribute('aria-label', t(st.playing ? 'pause' : 'play'));
@@ -238,6 +269,7 @@ function bindUI() {
     tl.refresh();
     evTree.refresh();
     if (about.open) renderAbout();
+    if (stats.hasData()) stats.refresh();
     setDay(st.day, true).then(() => { if (st.playing) slowUpdates(); });
   });
   ui.detail.addEventListener('click', (ev) => {
@@ -255,12 +287,17 @@ function bindUI() {
   $('map').addEventListener('click', () => { if (st.unit || st.event) { st.unit = null; st.event = null; st.phase = null; map.update({ selected: null, selEvent: null, evDetail: null }); tree.select(null, false); evTree.select(null); tl.set(st.day, null); setDay(st.day, true); } });
   document.addEventListener('keydown', (ev) => {
     if (ev.target.matches('input, select, textarea') || ev.target.id === 'tl') return;
+    if (ev.key === ' ' && ev.target.closest('button, summary, a')) return; // mellomrom aktiverer knappen
     if (ev.key === ' ') { togglePlay(); ev.preventDefault(); }
     else if (ev.key === 'ArrowRight') { stepDays(ev.shiftKey ? 7 : 1); ev.preventDefault(); }
     else if (ev.key === 'ArrowLeft') { stepDays(ev.shiftKey ? -7 : -1); ev.preventDefault(); }
     else if (ev.key === 'Escape') { ui.left.classList.remove('open'); }
   });
-  window.addEventListener('hashchange', () => { if (/^#\d{4}-\d{2}-\d{2}$/.test(location.hash) && location.hash.slice(1) !== st.day) setDay(location.hash.slice(1)); });
+  window.addEventListener('hashchange', () => {
+    const hm = HASH.exec(location.hash); if (!hm) return;
+    if ((hm[2] ? 'stats' : 'map') !== view) setView(hm[2] ? 'stats' : 'map');
+    if (hm[1] !== st.day) setDay(hm[1]);
+  });
 }
 
 boot();

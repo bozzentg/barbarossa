@@ -15,6 +15,8 @@ docker compose exec api python -m app.cli load /srv/data/seed/barbarossa_seed.js
 
 **Slag, trefninger og detaljer.** `data/build/engagements.py` inneholder trefningene (med overordnet slag) og koblingene `PARENTS` for eksisterende hendelser. `data/build/battle_details.py` har sjefer, styrker og tap og forløp dag for dag. Alle tekster er par av (norsk, engelsk). Hvert tall må ha en kilde fra kilderegisteret. `build_seed.py` stopper ved manglende oversettelse, ukjent kilde, sykler i hierarkiet eller koordinater utenfor kartet. Den advarer når en trefning eller et forløpspunkt ligger langt utenfor slagets periode.
 
+**Samlet statistikk.** `data/build/front_stats.py` har personell per side (Glantz & House, tabell C), materiell (Meltjukhov for 22.06.1941, deretter Store sovjetiske encyclopedi) og tap (Krivosjejev per kvartal, Overmans per år). Hver rad har dato, side, kategori, verdi, kilde og om tallet er et anslag. `build_seed.py` stopper ved ukjent kilde, side eller kategori, datoer utenfor 1941–45, dubletter og overlappende tapsperioder. Ved `merge` erstattes alle radene fra kildene som finnes i filen.
+
 ## 2. Posisjoner fra regneark (CSV)
 
 ```csv

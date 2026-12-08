@@ -5,6 +5,7 @@
 - [x] v0.2 – våpen og materiell per divisjon (faktiske stridsvogntall og KStN-oppsett), summert oppover.
 - [x] v0.3 – engelsk som standardspråk med norsk som valg, i grensesnitt, API og datainnhold.
 - [x] v0.4 – slag i flere nivåer: 35 trefninger, sjefer, styrker og tap med kilde per tall, og forløp dag for dag for 19 store slag.
+- [x] v0.5 – statistikkvisning: personell (26 datoer), stridsvogner, kanoner og fly (7 datoer) og tap per dag for hele fronten, med verdier for valgt dag og våpentypene i databasen.
 
 ## Neste – tysk side, bredere dekning
 - [ ] **Tessin-parser**: månedlig underlagt-forhold for alle korps og divisjoner 1941–45 fra Tessin og Archivportal-beskrivelsene (RH 20/21).
@@ -16,13 +17,14 @@
 - [ ] KStN-oppsett for motoriserte divisjoner, bergjeger-, lette, sikrings-, kavaleri- og SS-divisjoner samt divisjoner av senere bølger.
 - [ ] Stridsvognstatus per måned 1941–45 (Generalinspekteur der Panzertruppen), inkludert Sturmgeschütz-avdelinger og Tiger-bataljoner.
 - [ ] Tap og påfyll per divisjon (materiell).
+- [ ] Statistikk: månedlige tyske tap (OKH-meldinger), tysk materiell på østfronten per måned (Generalinspekteur der Panzertruppen, Luftwaffe-styrkemeldinger) og kontroll av tabell C mot boken.
 - [ ] Flere trefninger og detaljer for de resterende slagene (Uman, Demjansk, Rzjev, Blau, Kaukasus, Krim, Kurland m.fl.), og sidehenvisninger til DRZW/Glantz i stedet for Wikipedia der det er mulig.
 
-## v0.5 – sovjetisk side
+## v0.6 – sovjetisk side
 - [ ] Fronter og armeer (Glantz' slagordener; Boevoj sostav Sovetskoj armii) med samme tidsmodell, vist som fiendtlige symboler (rød ramme).
 - [ ] Pamjat naroda / TsAMO-kart som kilde.
 
-## v0.6 – verktøy
+## v0.7 – verktøy
 - [ ] Redigeringsgrensesnitt med innlogging og godkjenningsflyt (forslag → kontroll → publisert).
 - [ ] Versjonering og «hvem endret hva» per rad.
 - [ ] Engelsk og tysk grensesnitt.

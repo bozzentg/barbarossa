@@ -25,6 +25,10 @@ Alle gyldighetsperioder er halvåpne: `[fra, til)`. `til` er første dag det **i
 | `establishment`, `establishment_item` | `basis` ∈ authorized, typical | Krigsorganisasjon (KStN) per divisjonstype med antall per type |
 | `unit_establishment` | `unit_id`, `establishment_id`, `valid`, `confidence`, `overrides` (jsonb) | Hvilket oppsett en avdeling fulgte, med avvik, f.eks. `{"lmg": 441}` |
 | `strength_report`, `strength_item` | `unit_id`, `day`, `source_id`; `quantity`, `operational` | **Faktisk** beholdning på en dato (f.eks. fra Zustandsberichte). Vises som gjeldende i 30 dager |
+| `front_strength` | `day`, `side` ∈ de, axis_allies, axis, su; `category` ∈ personnel, tanks, guns, aircraft; `value`, `approx`, `source_id`, `note`/`note_en` | Samlet styrke for hele østfronten på rapporterte datoer (migrering 006). Unik per dato, side, kategori og kilde |
+| `front_losses` | `period` (daterange), `side` ∈ de, su; `kind` ∈ irrecoverable, wounded_sick, dead; `value`, `approx`, `source_id` | Tap per periode (kvartal eller år). Periodene for samme side og type kan ikke overlappe |
+
+**Samlet statistikk.** `front_strength` og `front_losses` er tall for hele fronten, ikke summer av avdelingene i databasen. Sidene er `de` (tyske styrker i øst), `axis_allies` (Tysklands allierte), `axis` (Tyskland og allierte samlet, brukt for materiell der kildene ikke skiller) og `su` (Den røde armé ved fronten). Appen interpolerer lineært mellom rapporterte datoer og merker alltid om et tall er rapportert, interpolert eller et anslag i kilden (`approx`). Tap vises som gjennomsnitt per dag i perioden. Kildene bruker ulike definisjoner; merknaden per rad forklarer avvik (for eksempel at sovjetiske tall for juni 1941 bare gjelder de vestlige militærdistriktene).
 
 **Faktisk og autorisert holdes adskilt.** Appen viser begge med hvert sitt merke. Summene for korps, armeer og armégrupper bruker «beste anslag»: faktiske tall der de finnes, ellers autorisert oppsett. Antall divisjoner i hver gruppe oppgis.
 
@@ -60,7 +64,11 @@ PostGIS-migreringen legger til `geom`-kolonner (Point 4326) og visningene `gis_f
   "unit_establishments": [{"unit": "id-1", "establishment": "kstn-id-1w-1941", "valid_from": "1941-06-22", "valid_to": "1941-07-10",
                            "overrides": {"lmg": 441}, "confidence": "medium"}],
   "strength_reports": [{"unit": "pd-7", "date": "1941-06-22", "basis": "actual", "source": "panzerworld-1941",
-                        "items": [{"equipment": "pz38t", "quantity": 167}, {"equipment": "pz4", "quantity": 30}]}]
+                        "items": [{"equipment": "pz38t", "quantity": 167}, {"equipment": "pz4", "quantity": 30}]}],
+  "front_strength": [{"date": "1943-07-09", "side": "de", "category": "personnel", "value": 3403000, "approx": false,
+                      "source": "glantz-house-table-c", "note": "...", "note_en": "..."}],
+  "front_losses": [{"from": "1941-06-22", "to": "1941-09-30", "side": "su", "kind": "irrecoverable", "value": 2129677,
+                    "approx": false, "source": "wiki-soviet-casualties", "note": "...", "note_en": "..."}]
 }
 ```
 

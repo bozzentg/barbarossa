@@ -546,5 +546,7 @@ COVERAGE = {
         "Actual tank figures for 17 panzer divisions (22 June 1941); authorized KStN establishments for infantry and panzer divisions",
     "Slag med trefninger under; sjefer, styrker, tap og forløp dag for dag for de store slagene":
         "Battles with their engagements; commanders, strengths, losses and day-by-day course for the major battles",
+    "Samlet personell på 26 datoer, materiell på 7 datoer og tap per kvartal/år for hele østfronten":
+        "Total personnel on 26 dates, equipment on 7 dates and losses per quarter/year for the whole Eastern Front",
 }
 FRONTLINE_NOTE = "Schematic – to be verified against the OKH situation maps"

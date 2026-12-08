@@ -2,7 +2,7 @@
  "meta": {
   "name": "Barbarossa – østfronten dag for dag",
   "name_en": "Barbarossa – the Eastern Front day by day",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "period": {
    "start": "1941-06-22",
    "end": "1945-05-08"
@@ -64,6 +64,13 @@
     "to": "1945-05-08",
     "note": "Slag med trefninger under; sjefer, styrker, tap og forløp dag for dag for de store slagene",
     "note_en": "Battles with their engagements; commanders, strengths, losses and day-by-day course for the major battles"
+   },
+   {
+    "level": "stats",
+    "from_": "1941-06-22",
+    "to": "1945-05-08",
+    "note": "Samlet personell på 26 datoer, materiell på 7 datoer og tap per kvartal/år for hele østfronten",
+    "note_en": "Total personnel on 26 dates, equipment on 7 dates and losses per quarter/year for the whole Eastern Front"
    }
   ],
   "languages": [
@@ -947,6 +954,66 @@
    "url": null,
    "note": "Offisielle sovjetiske tapstall. Sitert her via artiklene som oppgir dem.",
    "note_en": "Official Soviet casualty figures. Cited here via the articles that give them."
+  },
+  {
+   "id": "glantz-house-table-c",
+   "kind": "web",
+   "role": "used",
+   "title": "Glantz & House: When Titans Clashed (utvidet utg.), tabell C «Comparative Strengths of Combat Forces, Eastern Front, 1941–1945», gjengitt på Matrix Games-forumet",
+   "title_en": "Glantz & House: When Titans Clashed (rev. ed.), Table C 'Comparative Strengths of Combat Forces, Eastern Front, 1941–1945', reproduced on the Matrix Games forum",
+   "archive": null,
+   "signature": null,
+   "url": "https://forums.matrixgames.com/viewtopic.php?p=2849534",
+   "note": "Forumsinnlegget gjengir tabellen. Grunnlaget som oppgis er blant annet Ziemke (1968), Fremde Heere Ost og Krivosheev (1993). Bør kontrolleres mot boken.",
+   "note_en": "The forum post reproduces the table. The basis it lists includes Ziemke (1968), Fremde Heere Ost and Krivosheev (1993). Should be checked against the book."
+  },
+  {
+   "id": "bse-gpw",
+   "kind": "reference",
+   "role": "used",
+   "title": "Store sovjetiske encyclopedi (3. utg.): «Великая Отечественная война Советского Союза 1941–45»",
+   "title_en": "Great Soviet Encyclopedia (3rd ed.): 'Великая Отечественная война Советского Союза 1941–45'",
+   "archive": null,
+   "signature": null,
+   "url": "https://www.booksite.ru/fulltext/1/001/008/003/823.htm",
+   "note": "Sovjetiske offisielle tall. De regner Tysklands allierte med og oppgir høyere tall for aksemaktene enn tyske kilder.",
+   "note_en": "Official Soviet figures. They include Germany's allies and give higher figures for the Axis than German sources."
+  },
+  {
+   "id": "meltyukhov-2000",
+   "kind": "book",
+   "role": "used",
+   "title": "M. Meltjukhov: Upusjtsjennyj sjans Stalina (2000), tabell 47 – gjengitt i russisk Wikipedia (eldre versjon)",
+   "title_en": "M. Meltyukhov: Upushchenny shans Stalina (2000), table 47 – reproduced in Russian Wikipedia (older version)",
+   "archive": null,
+   "signature": null,
+   "url": "https://dic.academic.ru/dic.nsf/ruwiki/828645",
+   "note": "Gjelder 22.06.1941 og de vestlige militærdistriktene. Nyere versjoner av artikkelen gir 4364 tyske stridsvogner og 4 329 500 mann.",
+   "note_en": "Applies to 22 June 1941 and the western military districts. Newer versions of the article give 4,364 German tanks and 4,329,500 men."
+  },
+  {
+   "id": "wiki-soviet-casualties",
+   "kind": "web",
+   "role": "used",
+   "title": "Wikipedia: World War II casualties of the Soviet Union",
+   "archive": null,
+   "signature": null,
+   "url": "https://en.wikipedia.org/wiki/World_War_II_casualties_of_the_Soviet_Union",
+   "note": "Tabellen «Casualties 1941–1945 According to Field Reports» etter Krivosheev (1997).",
+   "note_en": "The table 'Casualties 1941–1945 According to Field Reports' after Krivosheev (1997).",
+   "title_en": null
+  },
+  {
+   "id": "wiki-german-casualties",
+   "kind": "web",
+   "role": "used",
+   "title": "Wikipedia: German casualties in World War II",
+   "archive": null,
+   "signature": null,
+   "url": "https://en.wikipedia.org/wiki/German_casualties_in_World_War_II",
+   "note": "Rüdiger Overmans' tall for tyske militære døde på østfronten per år.",
+   "note_en": "Rüdiger Overmans' figures for German military dead on the Eastern Front by year.",
+   "title_en": null
   }
  ],
  "units": [
@@ -45527,6 +45594,1567 @@
     }
    ],
    "note_en": "Tanks in the Panzer Regiment according to panzerworld, which lists Jentz (1996) among its sources. ww2weapons additionally gives about 10–11 Pz I per division, probably outside the regiment. Armoured cars and 15 cm sIG 33 (Sfl.) are taken from ww2weapons. For the 7th and 20th Panzer Divisions the armoured-car figure is unclear in the source and has been left out."
+  }
+ ],
+ "front_strength": [
+  {
+   "date": "1941-06-22",
+   "side": "su",
+   "category": "personnel",
+   "value": 2680000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": "Bare de vestlige militærdistriktene. Hele Den røde armé: ca. 5,5 millioner.",
+   "note_en": "Western military districts only. The whole Red Army: about 5.5 million."
+  },
+  {
+   "date": "1941-06-22",
+   "side": "de",
+   "category": "personnel",
+   "value": 3050000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": "Tyske styrker på østfronten, uten Nord-Norge (67 000–90 000).",
+   "note_en": "German forces on the Eastern Front, excluding northern Norway (67,000–90,000)."
+  },
+  {
+   "date": "1941-06-22",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 650000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": "500 000 finner og 150 000 rumenere.",
+   "note_en": "500,000 Finns and 150,000 Romanians."
+  },
+  {
+   "date": "1941-09-11",
+   "side": "su",
+   "category": "personnel",
+   "value": 3463000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-09-11",
+   "side": "de",
+   "category": "personnel",
+   "value": 3315000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-09-11",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 650000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-11-01",
+   "side": "su",
+   "category": "personnel",
+   "value": 2200000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-11-01",
+   "side": "de",
+   "category": "personnel",
+   "value": 2800000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-11-01",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 650000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-12-01",
+   "side": "su",
+   "category": "personnel",
+   "value": 4197000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-12-01",
+   "side": "de",
+   "category": "personnel",
+   "value": 2700000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-12-01",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 640000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-03-07",
+   "side": "su",
+   "category": "personnel",
+   "value": 4663697,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-03-07",
+   "side": "de",
+   "category": "personnel",
+   "value": 2500000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-03-07",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 890000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-05-05",
+   "side": "su",
+   "category": "personnel",
+   "value": 5449898,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-05-05",
+   "side": "de",
+   "category": "personnel",
+   "value": 2550000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-05-05",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 950000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-06-07",
+   "side": "su",
+   "category": "personnel",
+   "value": 5313000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-06-07",
+   "side": "de",
+   "category": "personnel",
+   "value": 2600000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-06-07",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 1030000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": "430 000 finner og 600 000 rumenere, ungarere og italienere.",
+   "note_en": "430,000 Finns and 600,000 Romanians, Hungarians and Italians."
+  },
+  {
+   "date": "1942-07-05",
+   "side": "su",
+   "category": "personnel",
+   "value": 5647000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-07-05",
+   "side": "de",
+   "category": "personnel",
+   "value": 2600000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-07-05",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 1050000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-08-06",
+   "side": "su",
+   "category": "personnel",
+   "value": 5772000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-08-06",
+   "side": "de",
+   "category": "personnel",
+   "value": 2500000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-08-06",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 1050000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-10-07",
+   "side": "su",
+   "category": "personnel",
+   "value": 5912000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-10-07",
+   "side": "de",
+   "category": "personnel",
+   "value": 2490000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-10-07",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 1048000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-11-01",
+   "side": "su",
+   "category": "personnel",
+   "value": 6124000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-11-01",
+   "side": "de",
+   "category": "personnel",
+   "value": 2400000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1942-11-01",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 1000000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-02-02",
+   "side": "su",
+   "category": "personnel",
+   "value": 6101000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-02-02",
+   "side": "de",
+   "category": "personnel",
+   "value": 2200000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-02-02",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 700000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-04-03",
+   "side": "su",
+   "category": "personnel",
+   "value": 5792000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-04-03",
+   "side": "de",
+   "category": "personnel",
+   "value": 2732000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-04-03",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 600000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-07-09",
+   "side": "su",
+   "category": "personnel",
+   "value": 6724000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-07-09",
+   "side": "de",
+   "category": "personnel",
+   "value": 3403000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": "Tyske tall per 20.07.1943, trolig styrken før Kursk.",
+   "note_en": "German figures as of 20 July 1943, probably the pre-Kursk strength."
+  },
+  {
+   "date": "1943-07-09",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 550000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-07-27",
+   "side": "su",
+   "category": "personnel",
+   "value": 6903000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-07-27",
+   "side": "de",
+   "category": "personnel",
+   "value": 3064000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-07-27",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 550000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-10-14",
+   "side": "su",
+   "category": "personnel",
+   "value": 6600000,
+   "approx": true,
+   "source": "glantz-house-table-c",
+   "note": "Anslag i tabellen.",
+   "note_en": "Estimate in the table."
+  },
+  {
+   "date": "1943-10-14",
+   "side": "de",
+   "category": "personnel",
+   "value": 2498000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1943-10-14",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 500000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-03-12",
+   "side": "su",
+   "category": "personnel",
+   "value": 6394000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-03-12",
+   "side": "de",
+   "category": "personnel",
+   "value": 2336000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": "Tyske tall per 01.04.1944.",
+   "note_en": "German figures as of 1 April 1944."
+  },
+  {
+   "date": "1944-03-12",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 498000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-05-01",
+   "side": "su",
+   "category": "personnel",
+   "value": 6425000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-05-01",
+   "side": "de",
+   "category": "personnel",
+   "value": 2460000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-05-01",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 850000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-07-01",
+   "side": "su",
+   "category": "personnel",
+   "value": 6800000,
+   "approx": true,
+   "source": "glantz-house-table-c",
+   "note": "Anslag i tabellen.",
+   "note_en": "Estimate in the table."
+  },
+  {
+   "date": "1944-07-01",
+   "side": "de",
+   "category": "personnel",
+   "value": 1996000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-07-01",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 974000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-09-01",
+   "side": "su",
+   "category": "personnel",
+   "value": 6600000,
+   "approx": true,
+   "source": "glantz-house-table-c",
+   "note": "Anslag i tabellen.",
+   "note_en": "Estimate in the table."
+  },
+  {
+   "date": "1944-09-01",
+   "side": "de",
+   "category": "personnel",
+   "value": 2042000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-09-01",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 451000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-10-01",
+   "side": "su",
+   "category": "personnel",
+   "value": 6600000,
+   "approx": true,
+   "source": "glantz-house-table-c",
+   "note": "Anslag i tabellen.",
+   "note_en": "Estimate in the table."
+  },
+  {
+   "date": "1944-10-01",
+   "side": "de",
+   "category": "personnel",
+   "value": 1790138,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-10-01",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 320000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-11-01",
+   "side": "su",
+   "category": "personnel",
+   "value": 6500000,
+   "approx": true,
+   "source": "glantz-house-table-c",
+   "note": "Anslag i tabellen.",
+   "note_en": "Estimate in the table."
+  },
+  {
+   "date": "1944-11-01",
+   "side": "de",
+   "category": "personnel",
+   "value": 2030000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-11-01",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 190000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-01",
+   "side": "su",
+   "category": "personnel",
+   "value": 6532000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-01",
+   "side": "de",
+   "category": "personnel",
+   "value": 2230000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-01",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 100000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-03-01",
+   "side": "su",
+   "category": "personnel",
+   "value": 6332000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-03-01",
+   "side": "de",
+   "category": "personnel",
+   "value": 2000000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-03-01",
+   "side": "axis_allies",
+   "category": "personnel",
+   "value": 100000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-04-01",
+   "side": "su",
+   "category": "personnel",
+   "value": 6410000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-04-01",
+   "side": "de",
+   "category": "personnel",
+   "value": 1960000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-05-08",
+   "side": "su",
+   "category": "personnel",
+   "value": 5700000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-05-08",
+   "side": "de",
+   "category": "personnel",
+   "value": 1510000,
+   "approx": false,
+   "source": "glantz-house-table-c",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1941-06-22",
+   "side": "axis",
+   "category": "tanks",
+   "value": 4171,
+   "approx": false,
+   "source": "meltyukhov-2000",
+   "note": "Tyskland og allierte mot de vestlige militærdistriktene.",
+   "note_en": "Germany and allies facing the western military districts."
+  },
+  {
+   "date": "1941-06-22",
+   "side": "axis",
+   "category": "guns",
+   "value": 42601,
+   "approx": false,
+   "source": "meltyukhov-2000",
+   "note": "Tyskland og allierte mot de vestlige militærdistriktene.",
+   "note_en": "Germany and allies facing the western military districts."
+  },
+  {
+   "date": "1941-06-22",
+   "side": "axis",
+   "category": "aircraft",
+   "value": 4846,
+   "approx": false,
+   "source": "meltyukhov-2000",
+   "note": "Tyskland og allierte mot de vestlige militærdistriktene.",
+   "note_en": "Germany and allies facing the western military districts."
+  },
+  {
+   "date": "1941-06-22",
+   "side": "su",
+   "category": "tanks",
+   "value": 15687,
+   "approx": false,
+   "source": "meltyukhov-2000",
+   "note": "De vestlige militærdistriktene. Mange stridsvogner og fly var utdaterte eller ikke operative.",
+   "note_en": "The western military districts. Many tanks and aircraft were obsolete or not operational."
+  },
+  {
+   "date": "1941-06-22",
+   "side": "su",
+   "category": "guns",
+   "value": 59787,
+   "approx": false,
+   "source": "meltyukhov-2000",
+   "note": "De vestlige militærdistriktene. Mange stridsvogner og fly var utdaterte eller ikke operative.",
+   "note_en": "The western military districts. Many tanks and aircraft were obsolete or not operational."
+  },
+  {
+   "date": "1941-06-22",
+   "side": "su",
+   "category": "aircraft",
+   "value": 10743,
+   "approx": false,
+   "source": "meltyukhov-2000",
+   "note": "De vestlige militærdistriktene. Mange stridsvogner og fly var utdaterte eller ikke operative.",
+   "note_en": "The western military districts. Many tanks and aircraft were obsolete or not operational."
+  },
+  {
+   "date": "1942-05-01",
+   "side": "axis",
+   "category": "tanks",
+   "value": 3230,
+   "approx": true,
+   "source": "bse-gpw",
+   "note": "Mai 1942; tallene er oppgitt som «omkring».",
+   "note_en": "May 1942; the figures are given as 'about'."
+  },
+  {
+   "date": "1942-05-01",
+   "side": "axis",
+   "category": "guns",
+   "value": 43000,
+   "approx": true,
+   "source": "bse-gpw",
+   "note": "Mai 1942; tallene er oppgitt som «omkring».",
+   "note_en": "May 1942; the figures are given as 'about'."
+  },
+  {
+   "date": "1942-05-01",
+   "side": "axis",
+   "category": "aircraft",
+   "value": 3400,
+   "approx": true,
+   "source": "bse-gpw",
+   "note": "Mai 1942; tallene er oppgitt som «omkring».",
+   "note_en": "May 1942; the figures are given as 'about'."
+  },
+  {
+   "date": "1942-05-01",
+   "side": "su",
+   "category": "tanks",
+   "value": 4065,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": "Mai 1942, fronter og flåter.",
+   "note_en": "May 1942, fronts and fleets."
+  },
+  {
+   "date": "1942-05-01",
+   "side": "su",
+   "category": "guns",
+   "value": 43642,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": "Mai 1942, fronter og flåter.",
+   "note_en": "May 1942, fronts and fleets."
+  },
+  {
+   "date": "1942-05-01",
+   "side": "su",
+   "category": "aircraft",
+   "value": 3164,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": "Mai 1942, fronter og flåter.",
+   "note_en": "May 1942, fronts and fleets."
+  },
+  {
+   "date": "1942-11-01",
+   "side": "axis",
+   "category": "tanks",
+   "value": 6600,
+   "approx": true,
+   "source": "bse-gpw",
+   "note": "November 1942, det høyeste i krigen ifølge kilden.",
+   "note_en": "November 1942, the highest of the war according to the source."
+  },
+  {
+   "date": "1942-11-01",
+   "side": "axis",
+   "category": "guns",
+   "value": 71000,
+   "approx": true,
+   "source": "bse-gpw",
+   "note": "November 1942, det høyeste i krigen ifølge kilden.",
+   "note_en": "November 1942, the highest of the war according to the source."
+  },
+  {
+   "date": "1942-11-01",
+   "side": "axis",
+   "category": "aircraft",
+   "value": 3500,
+   "approx": true,
+   "source": "bse-gpw",
+   "note": "November 1942, det høyeste i krigen ifølge kilden.",
+   "note_en": "November 1942, the highest of the war according to the source."
+  },
+  {
+   "date": "1942-11-01",
+   "side": "su",
+   "category": "tanks",
+   "value": 6014,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": "Begynnelsen av november 1942.",
+   "note_en": "Early November 1942."
+  },
+  {
+   "date": "1942-11-01",
+   "side": "su",
+   "category": "guns",
+   "value": 72500,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": "Begynnelsen av november 1942.",
+   "note_en": "Early November 1942."
+  },
+  {
+   "date": "1942-11-01",
+   "side": "su",
+   "category": "aircraft",
+   "value": 3088,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": "Begynnelsen av november 1942.",
+   "note_en": "Early November 1942."
+  },
+  {
+   "date": "1943-07-01",
+   "side": "axis",
+   "category": "tanks",
+   "value": 5850,
+   "approx": true,
+   "source": "bse-gpw",
+   "note": "Starten på sommerfelttoget 1943.",
+   "note_en": "Start of the 1943 summer campaign."
+  },
+  {
+   "date": "1943-07-01",
+   "side": "axis",
+   "category": "guns",
+   "value": 54330,
+   "approx": true,
+   "source": "bse-gpw",
+   "note": "Starten på sommerfelttoget 1943.",
+   "note_en": "Start of the 1943 summer campaign."
+  },
+  {
+   "date": "1943-07-01",
+   "side": "axis",
+   "category": "aircraft",
+   "value": 3000,
+   "approx": true,
+   "source": "bse-gpw",
+   "note": "Starten på sommerfelttoget 1943.",
+   "note_en": "Start of the 1943 summer campaign."
+  },
+  {
+   "date": "1943-07-01",
+   "side": "su",
+   "category": "tanks",
+   "value": 9580,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": "Sommeren 1943.",
+   "note_en": "Summer 1943."
+  },
+  {
+   "date": "1943-07-01",
+   "side": "su",
+   "category": "guns",
+   "value": 98790,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": "Sommeren 1943.",
+   "note_en": "Summer 1943."
+  },
+  {
+   "date": "1943-07-01",
+   "side": "su",
+   "category": "aircraft",
+   "value": 8293,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": "Sommeren 1943.",
+   "note_en": "Summer 1943."
+  },
+  {
+   "date": "1944-01-01",
+   "side": "axis",
+   "category": "tanks",
+   "value": 5400,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": "Begynnelsen av 1944.",
+   "note_en": "Start of 1944."
+  },
+  {
+   "date": "1944-01-01",
+   "side": "axis",
+   "category": "guns",
+   "value": 54570,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": "Begynnelsen av 1944.",
+   "note_en": "Start of 1944."
+  },
+  {
+   "date": "1944-01-01",
+   "side": "axis",
+   "category": "aircraft",
+   "value": 3073,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": "Begynnelsen av 1944.",
+   "note_en": "Start of 1944."
+  },
+  {
+   "date": "1944-06-01",
+   "side": "axis",
+   "category": "tanks",
+   "value": 5250,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-06-01",
+   "side": "axis",
+   "category": "guns",
+   "value": 48635,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-06-01",
+   "side": "axis",
+   "category": "aircraft",
+   "value": 2796,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-06-01",
+   "side": "su",
+   "category": "tanks",
+   "value": 7753,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-06-01",
+   "side": "su",
+   "category": "guns",
+   "value": 83200,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1944-06-01",
+   "side": "su",
+   "category": "aircraft",
+   "value": 11800,
+   "approx": false,
+   "source": "bse-gpw",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "date": "1945-01-01",
+   "side": "axis",
+   "category": "tanks",
+   "value": 4000,
+   "approx": true,
+   "source": "bse-gpw",
+   "note": "Begynnelsen av 1945; stridsvogner og fly oppgitt som «omkring».",
+   "note_en": "Start of 1945; tanks and aircraft given as 'about'."
+  },
+  {
+   "date": "1945-01-01",
+   "side": "axis",
+   "category": "guns",
+   "value": 28500,
+   "approx": true,
+   "source": "bse-gpw",
+   "note": "Begynnelsen av 1945; stridsvogner og fly oppgitt som «omkring».",
+   "note_en": "Start of 1945; tanks and aircraft given as 'about'."
+  },
+  {
+   "date": "1945-01-01",
+   "side": "axis",
+   "category": "aircraft",
+   "value": 2000,
+   "approx": true,
+   "source": "bse-gpw",
+   "note": "Begynnelsen av 1945; stridsvogner og fly oppgitt som «omkring».",
+   "note_en": "Start of 1945; tanks and aircraft given as 'about'."
+  },
+  {
+   "date": "1945-01-01",
+   "side": "su",
+   "category": "tanks",
+   "value": 11000,
+   "approx": true,
+   "source": "bse-gpw",
+   "note": "Begynnelsen av 1945, uten Leningradfronten og 37. armé.",
+   "note_en": "Start of 1945, excluding the Leningrad Front and the 37th Army."
+  },
+  {
+   "date": "1945-01-01",
+   "side": "su",
+   "category": "guns",
+   "value": 91400,
+   "approx": true,
+   "source": "bse-gpw",
+   "note": "Begynnelsen av 1945, uten Leningradfronten og 37. armé.",
+   "note_en": "Start of 1945, excluding the Leningrad Front and the 37th Army."
+  },
+  {
+   "date": "1945-01-01",
+   "side": "su",
+   "category": "aircraft",
+   "value": 14500,
+   "approx": true,
+   "source": "bse-gpw",
+   "note": "Begynnelsen av 1945, uten Leningradfronten og 37. armé.",
+   "note_en": "Start of 1945, excluding the Leningrad Front and the 37th Army."
+  }
+ ],
+ "front_losses": [
+  {
+   "from": "1941-06-22",
+   "to": "1941-09-30",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 2129677,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1941-06-22",
+   "to": "1941-09-30",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 687626,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1941-10-01",
+   "to": "1941-12-31",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 1007996,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1941-10-01",
+   "to": "1941-12-31",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 648521,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1942-01-01",
+   "to": "1942-03-31",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 675315,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1942-01-01",
+   "to": "1942-03-31",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 1179457,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1942-04-01",
+   "to": "1942-06-30",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 842898,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1942-04-01",
+   "to": "1942-06-30",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 706647,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1942-07-01",
+   "to": "1942-09-30",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 1224495,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1942-07-01",
+   "to": "1942-09-30",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 1283062,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1942-10-01",
+   "to": "1942-12-31",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 515508,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1942-10-01",
+   "to": "1942-12-31",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 941896,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1943-01-01",
+   "to": "1943-03-31",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 726714,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1943-01-01",
+   "to": "1943-03-31",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 1425692,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1943-04-01",
+   "to": "1943-06-30",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 191904,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1943-04-01",
+   "to": "1943-06-30",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 490637,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1943-07-01",
+   "to": "1943-09-30",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 803856,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1943-07-01",
+   "to": "1943-09-30",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 2060805,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1943-10-01",
+   "to": "1943-12-31",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 589955,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1943-10-01",
+   "to": "1943-12-31",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 1567940,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1944-01-01",
+   "to": "1944-03-31",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 570761,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1944-01-01",
+   "to": "1944-03-31",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 1572742,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1944-04-01",
+   "to": "1944-06-30",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 344258,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1944-04-01",
+   "to": "1944-06-30",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 965208,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1944-07-01",
+   "to": "1944-09-30",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 510790,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1944-07-01",
+   "to": "1944-09-30",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 1545442,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1944-10-01",
+   "to": "1944-12-31",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 338082,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1944-10-01",
+   "to": "1944-12-31",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 1031358,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1945-01-01",
+   "to": "1945-03-31",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 557521,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1945-01-01",
+   "to": "1945-03-31",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 1594635,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1945-04-01",
+   "to": "1945-05-09",
+   "side": "su",
+   "kind": "irrecoverable",
+   "value": 243296,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": "Falne, døde av sår og sykdom, savnede og fanget (Krivosheev 1997).",
+   "note_en": "Killed, died of wounds and disease, missing and captured (Krivosheev 1997)."
+  },
+  {
+   "from": "1945-04-01",
+   "to": "1945-05-09",
+   "side": "su",
+   "kind": "wounded_sick",
+   "value": 618055,
+   "approx": false,
+   "source": "wiki-soviet-casualties",
+   "note": null,
+   "note_en": null
+  },
+  {
+   "from": "1941-06-22",
+   "to": "1941-12-31",
+   "side": "de",
+   "kind": "dead",
+   "value": 302000,
+   "approx": false,
+   "source": "wiki-german-casualties",
+   "note": "Militære døde på østfronten (Overmans).",
+   "note_en": "Military dead on the Eastern Front (Overmans)."
+  },
+  {
+   "from": "1942-01-01",
+   "to": "1942-12-31",
+   "side": "de",
+   "kind": "dead",
+   "value": 507000,
+   "approx": false,
+   "source": "wiki-german-casualties",
+   "note": "Militære døde på østfronten (Overmans).",
+   "note_en": "Military dead on the Eastern Front (Overmans)."
+  },
+  {
+   "from": "1943-01-01",
+   "to": "1943-12-31",
+   "side": "de",
+   "kind": "dead",
+   "value": 701000,
+   "approx": false,
+   "source": "wiki-german-casualties",
+   "note": "Militære døde på østfronten (Overmans).",
+   "note_en": "Military dead on the Eastern Front (Overmans)."
+  },
+  {
+   "from": "1944-01-01",
+   "to": "1944-12-31",
+   "side": "de",
+   "kind": "dead",
+   "value": 1233000,
+   "approx": false,
+   "source": "wiki-german-casualties",
+   "note": "Militære døde på østfronten (Overmans).",
+   "note_en": "Military dead on the Eastern Front (Overmans)."
+  },
+  {
+   "from": "1945-01-01",
+   "to": "1945-05-08",
+   "side": "de",
+   "kind": "dead",
+   "value": 820000,
+   "approx": true,
+   "source": "wiki-german-casualties",
+   "note": "Anslag: Overmans gir 1 230 045 døde i sluttkampene i Tyskland på begge fronter og regner omtrent to tredjedeler til østfronten.",
+   "note_en": "Estimate: Overmans gives 1,230,045 dead in the final battles in Germany on both fronts and attributes about two thirds to the Eastern Front."
   }
  ]
 }

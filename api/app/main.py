@@ -33,7 +33,7 @@ async def lifespan(_app):
     db.close()
 
 
-app = FastAPI(title="Barbarossa API", version="0.4.0", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
+app = FastAPI(title="Barbarossa API", version="0.5.0", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
               description="Østfronten 1941–45 dag for dag: tidsavhengig slagorden, posisjoner, hendelser og kilder.")
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("CORS_ORIGINS", "*").split(","), allow_methods=["GET", "POST"],
@@ -356,6 +356,17 @@ TEMPLATES = {
                       "children": [{"suffix": f"{b}. Batterie", "echelon": "company"} for b in range(i * 3 + 1, i * 3 + 4)]}
                      for i, r in enumerate(("I", "II", "III", "IV"))]},
 }
+
+
+@app.get("/api/stats")
+def stats():
+    """Samlet styrke (personell og materiell) og tap for hele østfronten, med kilde per tall."""
+    from .loader import export_stats
+    with db.conn() as c:
+        out = export_stats(c)
+        ids = sorted({r["source"] for r in out["front_strength"]} | {r["source"] for r in out["front_losses"]})
+        out["sources"] = c.execute("SELECT * FROM source WHERE id = ANY(%s) ORDER BY id", (ids,)).fetchall()
+    return out
 
 
 @app.get("/api/templates")

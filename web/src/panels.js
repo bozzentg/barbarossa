@@ -6,7 +6,7 @@ import { h, longDate, period, validPeriod, fmtN } from './format.js';
 import { t, tm, L, evName } from './i18n.js';
 import { evIconSVG } from './evicons.js';
 
-const srcHTML = (s) => { const title = L(s, 'title'), note = L(s, 'note');
+export const srcHTML = (s) => { const title = L(s, 'title'), note = L(s, 'note');
   return `<p class="src"><span class="role">${h(tm('role', s.role))}</span>${s.url ? `<a href="${h(s.url)}" target="_blank" rel="noopener">${h(title)}</a>` : h(title)}` +
   `${s.signature ? ` · <b>${h(s.signature)}</b>` : ''}${s.archive ? ` · ${h(s.archive)}` : ''}${note ? `<br><span style="color:var(--muted)">${h(note)}</span>` : ''}</p>`; };
 const lnkUnit = (id, txt) => `<button class="lnk" data-unit="${h(id)}">${h(txt || id)}</button>`;
@@ -26,7 +26,7 @@ export function introHTML(day, events, coverage) {
 const CAT_ORDER = ['personell', 'stridsvogn', 'selvdrevet skyts', 'panserbil', 'pansret personellkjøretøy', 'artilleri', 'infanteriskyts',
   'panservern', 'bombekaster', 'maskingevær', 'kjøretøy', 'hester'];
 
-function barsHTML(items, T) {
+export function barsHTML(items, T) {
   const rows = [...TANK_IDS, 'sig33sf'].filter((k) => items[k]).map((k) => [k, items[k]]);
   if (!rows.length) return '';
   const max = Math.max(...rows.map((r) => r[1]));
@@ -36,7 +36,7 @@ function barsHTML(items, T) {
     <div class="bar-sum">${h(t('tanksTotal'))}<b>${fmtN(total)}</b></div></div>`;
 }
 
-function tableHTML(rows, T, opts = {}) {
+export function tableHTML(rows, T, opts = {}) {
   const byCat = new Map();
   for (const r of rows) { const ty = T[r.equipment]; if (!ty || (opts.skipTanks && (ty.category === 'stridsvogn' || ty.category === 'selvdrevet skyts'))) continue;
     if (!byCat.has(ty.category)) byCat.set(ty.category, []); byCat.get(ty.category).push({ ...r, t: ty }); }

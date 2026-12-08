@@ -11,6 +11,9 @@ const fm = () => {
       short: new Intl.DateTimeFormat(loc, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }),
       wd: new Intl.DateTimeFormat(loc, { weekday: 'long', timeZone: 'UTC' }),
       num: new Intl.NumberFormat(loc),
+      compact: new Intl.NumberFormat(loc, { notation: 'compact', maximumFractionDigits: 2 }),
+      month: new Intl.DateTimeFormat(loc, { month: 'short', year: 'numeric', timeZone: 'UTC' }),
+      med: new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }),
     };
   }
   return F[l];
@@ -20,6 +23,9 @@ export const longDate = (s) => (s ? fm().long.format(D(s)) : '');
 export const shortDate = (s) => (s ? fm().short.format(D(s)) : '');
 export const weekday = (s) => { const w = fm().wd.format(D(s)); return w.charAt(0).toUpperCase() + w.slice(1); };
 export const fmtN = (n) => fm().num.format(Number(n));
+export const fmtC = (n) => fm().compact.format(Number(n));
+export const monthYear = (s) => (s ? fm().month.format(D(s)) : '');
+export const medDate = (s) => (s ? fm().med.format(D(s)) : '');
 export const period = (a, b) => {
   if (!a) return '';
   if (!b || b >= '1945-05-09') return `${shortDate(a)} –`;

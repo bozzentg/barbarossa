@@ -31,6 +31,7 @@
 | `GET /api/templates` | KStN-maler for nivåer uten egne data |
 | `GET /api/equipment?date=…` | Gjeldende materiell per avdeling: faktisk (siste rapport, høyst 30 dager gammel) og autorisert oppsett med avvik |
 | `GET /api/equipment/types` | Materielltyper med kategori, kaliber og beskrivelse |
+| `GET /api/stats` | Samlet styrke (personell, stridsvogner, kanoner, fly) og tap for hele østfronten, med kildene som brukes |
 
 ## Tidslogikk (identisk i `api/app/temporal.py` og `web/src/data/temporal.js`)
 

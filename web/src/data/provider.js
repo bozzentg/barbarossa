@@ -65,6 +65,7 @@ function apiProvider(meta) {
         phases: e.phases.map((p) => ({ date: p.day, title: p.title, text: p.body, title_en: p.title_en, text_en: p.body_en, arrows: p.arrows, areas: p.areas })),
         participants: e.participants.map((p) => ({ unit: p.unit_id, name: p.name, name_en: p.name_en, echelon: p.echelon, type: p.unit_type, nation: p.nation })) };
     },
+    async stats() { return get('stats'); },
   };
 }
 
@@ -154,6 +155,10 @@ async function staticProvider() {
         sources: e.sources.map((s) => srcBy.get(s)).filter(Boolean),
         participants: e.participants.map((p) => { const u = units.get(p.unit); const n = u && (nameAt(u, e.start) || firstName(u));
           return { unit: p.unit, name: n ? n.name : p.unit, name_en: n?.name_en || null, echelon: u?.echelon, type: u?.type, nation: u?.nation }; }) };
+    },
+    async stats() {
+      const used = new Set([...(data.front_strength || []), ...(data.front_losses || [])].map((r) => r.source));
+      return { front_strength: data.front_strength || [], front_losses: data.front_losses || [], sources: [...used].map((id) => srcBy.get(id)).filter(Boolean) };
     },
     period: { start: START, end: END },
     _norm: norm,
