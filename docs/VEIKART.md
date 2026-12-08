@@ -6,7 +6,10 @@
 - [ ] **Lagekarten-digitalisering**: ukentlige frontlinjer (ca. 200 kart) erstatter de skjematiske. Presisjon `approx`.
 - [ ] Regimenter for alle divisjoner 1941 (Niehorster/Tessin) og fullt oppsett for panserdivisjonene.
 - [ ] Sidehenvisninger til DRZW og arkivsignaturer per hendelse.
-- [ ] Styrkemeldinger (Zustandsberichte): personell og stridsvogner per divisjon og måned.
+- [ ] Styrkemeldinger (Zustandsberichte): faktisk personell, artilleri, kjøretøy og stridsvogner per divisjon og måned (strength_report).
+- [ ] KStN-oppsett for motoriserte divisjoner, bergjeger-, lette, sikrings-, kavaleri- og SS-divisjoner samt divisjoner av senere bølger.
+- [ ] Stridsvognstatus per måned 1941–45 (Generalinspekteur der Panzertruppen), inkludert Sturmgeschütz-avdelinger og Tiger-bataljoner.
+- [ ] Tap og påfyll per divisjon (materiell).
 
 ## v0.3 – sovjetisk side
 - [ ] Fronter og armeer (Glantz' slagordener; Boevoj sostav Sovetskoj armii) med samme tidsmodell, vist som fiendtlige symboler (rød ramme).

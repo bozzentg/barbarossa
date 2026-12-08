@@ -16,4 +16,12 @@ const units = [{ id: 'a', echelon: 'army', parent: null, pos: { lon: 30, lat: 50
   { id: 'k', echelon: 'corps', parent: 'a', pos: null }, { id: 'd', echelon: 'division', parent: 'k', pos: null }];
 derivePositions(units);
 assert.equal(units[1].p.mode, 'derived'); assert.equal(units[2].p.mode, 'derived');
-console.log('temporal.js: alle tester OK');
+// materiell: summering uten dobbelttelling av panserbiler
+const { aggregate } = await import('../src/data/equipment.js');
+const kids = new Map([['k', [{ id: 'd1', echelon: 'division' }, { id: 'd2', echelon: 'division' }, { id: 'd3', echelon: 'division' }]]]);
+const eq = { d1: { actual: { items: { pz4: 20, panzerspaeh: 50 } }, authorized: { basis: 'authorized', items: { lefh18: 24, sdkfz263: 12 } } },
+  d2: { authorized: { basis: 'typical', items: { lefh18: 36 } } } };
+const sum = aggregate('k', kids, eq);
+assert.equal(sum.best.lefh18, 60); assert.equal(sum.best.sdkfz263, undefined); assert.equal(sum.actual.pz4, 20);
+assert.equal(sum.divisions, 3); assert.equal(sum.without, 1); assert.equal(sum.typical, 1);
+console.log('temporal.js og equipment.js: alle tester OK');

@@ -21,7 +21,7 @@ const esc = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;
 export const h = (v) => (v == null ? '' : String(v).replace(/[&<>"']/g, (c) => esc[c]));
 
 export const ECH_NO = { command: 'Overkommando', army_group: 'Armégruppe', army: 'Armé', corps: 'Korps', division: 'Divisjon', brigade: 'Brigade',
-  regiment: 'Regiment', battalion: 'Bataljon / avdeling', company: 'Kompani / batteri', platoon: 'Tropp (Zug)', squad: 'Lag (Gruppe)' };
+  regiment: 'Regiment', battalion: 'Bataljon / avdeling', company: 'Kompani / batteri', platoon: 'Tropp (Zug)', squad: 'Lag (Gruppe)', equipment: 'Våpen og materiell' };
 export const TYPE_NO = { infantry: 'Infanteri', motorized: 'Motorisert', armour: 'Panser', mountain: 'Bergjegere', light: 'Lett infanteri',
   security: 'Sikring', cavalry: 'Kavaleri', artillery: 'Artilleri', recon: 'Oppklaring', antitank: 'Panservern', engineer: 'Ingeniør',
   signal: 'Samband', hq: 'Stab' };

@@ -156,8 +156,13 @@ def unit_detail(uid: str):
         pos = c.execute("SELECT day, lon, lat, status, precision FROM position WHERE unit_id=%s ORDER BY day", (uid,)).fetchall()
         evs = c.execute("""SELECT e.id, e.name_no, e.start_day, e.end_day, e.importance FROM event e
                            JOIN event_participant p ON p.event_id=e.id WHERE p.unit_id=%s ORDER BY e.start_day""", (uid,)).fetchall()
-        srcs = c.execute("""SELECT s.* FROM source s JOIN unit_source us ON us.source_id=s.id WHERE us.unit_id=%s""", (uid,)).fetchall()
-    return dict(unit=u, names=names, commanders=cmds, superiors=sup, subordinates=sub, positions=pos, events=evs, sources=srcs)
+        srcs = c.execute("""SELECT s.* FROM source s WHERE s.id IN (
+                                SELECT source_id FROM unit_source WHERE unit_id=%(u)s
+                                UNION SELECT source_id FROM strength_report WHERE unit_id=%(u)s
+                                UNION SELECT e.source_id FROM unit_establishment ue JOIN establishment e ON e.id=ue.establishment_id WHERE ue.unit_id=%(u)s)""",
+                         {"u": uid}).fetchall()
+        equip = unit_equipment(c, uid)
+    return dict(unit=u, names=names, commanders=cmds, superiors=sup, subordinates=sub, positions=pos, events=evs, sources=srcs, equipment=equip)
 
 
 # ------------------------------------------------------------------ hendelser
@@ -240,6 +245,75 @@ def import_data(payload: dict = Body(...), mode: str = "merge", x_admin_token: s
         cur.execute("INSERT INTO ingest_run (kind, origin, finished_at, rows, status) VALUES ('api-import', %s, now(), %s, 'ok')",
                     (mode, sum(counts.values())))
     return {"ok": True, "counts": counts}
+
+
+# ------------------------------------------------------------------ våpen og materiell
+ACTUAL_VALID_DAYS = 30  # en faktisk beholdningsrapport vises som «gjeldende» i 30 dager (samme i web/src/data/equipment.js)
+
+
+def _est_items(c, est_ids):
+    rows = c.execute("SELECT establishment_id, equipment_id, quantity, note FROM establishment_item WHERE establishment_id = ANY(%s)",
+                     (list(est_ids),)).fetchall()
+    out: dict = {}
+    for r in rows:
+        out.setdefault(r["establishment_id"], []).append(r)
+    return out
+
+
+@app.get("/api/equipment/types")
+def equipment_types():
+    with db.conn() as c:
+        return c.execute("SELECT id, category, name, name_de, caliber_mm::float AS caliber_mm, description, sort FROM equipment_type ORDER BY sort").fetchall()
+
+
+@app.get("/api/equipment")
+def equipment(date_: str = Query(..., alias="date")):
+    """Gjeldende materiell for alle avdelinger med data på dagen: faktisk (siste rapport ≤ 30 dager gammel) og autorisert oppsett."""
+    day = parse_day(date_)
+    out: dict = {}
+    with db.conn() as c:
+        reps = c.execute("""SELECT DISTINCT ON (unit_id) id, unit_id, day, source_id, confidence FROM strength_report
+                            WHERE day <= %s AND day >= %s::date - %s ORDER BY unit_id, day DESC""", (day, day, ACTUAL_VALID_DAYS)).fetchall()
+        items = c.execute("SELECT report_id, equipment_id, quantity FROM strength_item WHERE report_id = ANY(%s)",
+                          ([r["id"] for r in reps],)).fetchall()
+        by_rep: dict = {}
+        for it in items:
+            by_rep.setdefault(it["report_id"], {})[it["equipment_id"]] = it["quantity"]
+        for r in reps:
+            out.setdefault(r["unit_id"], {})["actual"] = dict(date=r["day"].isoformat(), source=r["source_id"], confidence=r["confidence"],
+                                                              items=by_rep.get(r["id"], {}))
+        ues = c.execute("""SELECT ue.unit_id, ue.establishment_id, ue.confidence, ue.overrides, e.name, e.basis, e.source_id
+                           FROM unit_establishment ue JOIN establishment e ON e.id = ue.establishment_id
+                           WHERE ue.valid @> %s::date""", (day,)).fetchall()
+        est_items = _est_items(c, {u["establishment_id"] for u in ues})
+        for u in ues:
+            its = {i["equipment_id"]: i["quantity"] for i in est_items.get(u["establishment_id"], [])}
+            its.update(u["overrides"] or {})
+            out.setdefault(u["unit_id"], {})["authorized"] = dict(establishment=u["establishment_id"], name=u["name"], basis=u["basis"],
+                                                                  source=u["source_id"], confidence=u["confidence"], items=its)
+    return {"date": day.isoformat(), "valid_days": ACTUAL_VALID_DAYS, "units": out}
+
+
+def unit_equipment(c, uid: str) -> dict:
+    reps = c.execute("SELECT id, day, source_id, confidence, note FROM strength_report WHERE unit_id=%s ORDER BY day", (uid,)).fetchall()
+    for r in reps:
+        r["items"] = c.execute("SELECT equipment_id AS equipment, quantity, operational, note FROM strength_item WHERE report_id=%s",
+                               (r.pop("id"),)).fetchall()
+        r["date"] = r.pop("day")
+        r["source"] = r.pop("source_id")
+    ues = c.execute("""SELECT lower(ue.valid) f, upper(ue.valid) t, ue.establishment_id, ue.confidence, ue.overrides, ue.note AS unit_note,
+                              e.name, e.basis, e.source_id, e.note
+                       FROM unit_establishment ue JOIN establishment e ON e.id = ue.establishment_id
+                       WHERE ue.unit_id=%s ORDER BY lower(ue.valid)""", (uid,)).fetchall()
+    est_items = _est_items(c, {u["establishment_id"] for u in ues})
+    ests = []
+    for u in ues:
+        ov = u["overrides"] or {}
+        its = [dict(equipment=i["equipment_id"], quantity=ov.get(i["equipment_id"], i["quantity"]), base_quantity=i["quantity"], note=i["note"])
+               for i in est_items.get(u["establishment_id"], [])]
+        ests.append(dict(from_=u["f"], to=u["t"], establishment=u["establishment_id"], name=u["name"], basis=u["basis"],
+                         source=u["source_id"], confidence=u["confidence"], note=u["note"], unit_note=u["unit_note"], items=its))
+    return {"reports": reps, "establishments": ests}
 
 
 # KStN-maler (typisk struktur) – brukes av klienten for nivåer uten egne data

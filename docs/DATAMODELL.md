@@ -18,6 +18,13 @@ Alle gyldighetsperioder er halvåpne: `[fra, til)`. `til` er første dag det **i
 | `source`, `unit_source`, `event_source` | | Kilderegister. `role` ∈ used (brukt), pointer (arkivbestand til verifisering), reference (litteratur) |
 | `city`, `dataset_meta`, `ingest_run` | | Byer, metadata (inkl. dekning) og importlogg |
 
+| `equipment_type` | `id`, `category`, `name`, `name_de`, `caliber_mm`, `description` | Materielltyper (Pz 38(t), 10,5 cm leFH 18, lastebiler, hestespann …) |
+| `establishment`, `establishment_item` | `basis` ∈ authorized, typical | Krigsorganisasjon (KStN) per divisjonstype med antall per type |
+| `unit_establishment` | `unit_id`, `establishment_id`, `valid`, `confidence`, `overrides` (jsonb) | Hvilket oppsett en avdeling fulgte, med avvik, f.eks. `{"lmg": 441}` |
+| `strength_report`, `strength_item` | `unit_id`, `day`, `source_id`; `quantity`, `operational` | **Faktisk** beholdning på en dato (f.eks. fra Zustandsberichte). Vises som gjeldende i 30 dager |
+
+**Faktisk og autorisert holdes adskilt.** Appen viser begge med hvert sitt merke. Summene for korps, armeer og armégrupper bruker «beste anslag»: faktiske tall der de finnes, ellers autorisert oppsett. Antall divisjoner i hver gruppe oppgis.
+
 PostGIS-migreringen legger til `geom`-kolonner (Point 4326) og visningene `gis_frontline`, `gis_event_arrow`, `gis_event_area` og `gis_unit_position`. Disse kan åpnes direkte i QGIS.
 
 ## Kanonisk JSON-format (seed, eksport, import)
@@ -36,7 +43,14 @@ PostGIS-migreringen legger til `geom`-kolonner (Point 4326) og visningene `gis_f
               "name_no": "...", "summary": "...", "description": "...", "participants": [{"unit": "aok9", "side": "axis"}],
               "phases": [{"date": "1943-07-05", "title": "...", "text": "...", "arrows": [...], "areas": [...]}], "sources": ["drzw"]}],
   "frontlines": [{"date": "1941-06-22", "segments": [[[lon, lat], ...], ...], "precision": "schematic"}],
-  "cities": [{"name": "Kyiv", "alt": "Kiev", "lon": 30.52, "lat": 50.45, "rank": 1}]
+  "cities": [{"name": "Kyiv", "alt": "Kiev", "lon": 30.52, "lat": 50.45, "rank": 1}],
+  "equipment_types": [{"id": "pz38t", "category": "stridsvogn", "name": "Panzer 38(t)", "caliber_mm": 37}],
+  "establishments": [{"id": "kstn-id-1w-1941", "basis": "authorized", "valid_from": "1941-06-01", "valid_to": "1942-01-01",
+                      "items": [{"equipment": "lefh18", "quantity": 36}]}],
+  "unit_establishments": [{"unit": "id-1", "establishment": "kstn-id-1w-1941", "valid_from": "1941-06-22", "valid_to": "1941-07-10",
+                           "overrides": {"lmg": 441}, "confidence": "medium"}],
+  "strength_reports": [{"unit": "pd-7", "date": "1941-06-22", "basis": "actual", "source": "panzerworld-1941",
+                        "items": [{"equipment": "pz38t", "quantity": 167}, {"equipment": "pz4", "quantity": 30}]}]
 }
 ```
 

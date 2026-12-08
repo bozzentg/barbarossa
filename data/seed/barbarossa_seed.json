@@ -1,7 +1,7 @@
 {
  "meta": {
   "name": "Barbarossa – østfronten dag for dag",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "period": {
    "start": "1941-06-22",
    "end": "1945-05-08"
@@ -43,6 +43,12 @@
     "from_": "1941-06-22",
     "to": "1941-07-31",
     "note": "Demonstrasjon: IR 135 ned til lag (KStN-mal)"
+   },
+   {
+    "level": "equipment",
+    "from_": "1941-06-22",
+    "to": "1941-12-31",
+    "note": "Faktiske stridsvogntall for 17 panserdivisjoner (22.06.1941); autorisert KStN-oppsett for infanteri- og panserdivisjoner"
    }
   ]
  },
@@ -316,6 +322,46 @@
    "signature": null,
    "url": "https://opus4.kobv.de/opus4-zmsbw/files/541/08179609.pdf",
    "note": null
+  },
+  {
+   "id": "panzerworld-1941",
+   "kind": "web",
+   "role": "used",
+   "title": "Panzerworld: Barbarossa, 1941 – Armored Order of Battle (bygger på Jentz 1996)",
+   "archive": null,
+   "signature": null,
+   "url": "https://panzerworld.com/barbarossa-1941",
+   "note": "Stridsvogner per Panzer-Regiment 22.06.1941. Hovedkilde for stridsvogntall."
+  },
+  {
+   "id": "askey-toe",
+   "kind": "web",
+   "role": "used",
+   "title": "N. Askey, operationbarbarossa.net: TOE for 1st Wave Infantry Divisions og Panzer Divisions (juni 1941)",
+   "archive": null,
+   "signature": null,
+   "url": "https://operationbarbarossa.net/wp-content/uploads/2014/07/1st-Wave-Inf-Div-Variations.pdf",
+   "note": "Autoriserte divisjonstotaler og avvik for enkeltdivisjoner. Panserdivisjonens tabell: TOE-Pz-Divs-Gen-Structure-2.pdf."
+  },
+  {
+   "id": "wiki-divisions",
+   "kind": "web",
+   "role": "used",
+   "title": "Wikipedia: List of German divisions in World War II",
+   "archive": null,
+   "signature": null,
+   "url": "https://en.wikipedia.org/wiki/List_of_German_divisions_in_World_War_II",
+   "note": "Personellstyrke 17 734 for infanteridivisjon juni 1941."
+  },
+  {
+   "id": "barch-zustandsberichte",
+   "kind": "archive",
+   "role": "pointer",
+   "title": "Zustandsberichte / Stärkemeldungen (divisjonenes tilstandsrapporter) i RH 26/27/28 og armeenes Ia/IIa-akter",
+   "archive": "Bundesarchiv-Militärarchiv",
+   "signature": "RH 26-<nr>, RH 27-<nr>, RH 20-<nr>",
+   "url": null,
+   "note": "Primærkilde for FAKTISK beholdning av artilleri, kjøretøy og personell per divisjon og måned. Neste importtrinn."
   }
  ],
  "units": [
@@ -36112,6 +36158,2243 @@
    "lon": 19.46,
    "lat": 51.76,
    "rank": 2
+  }
+ ],
+ "equipment_types": [
+  {
+   "id": "personnel",
+   "category": "personell",
+   "name": "Personell",
+   "name_de": "Kopfstärke",
+   "caliber_mm": null,
+   "description": "Autorisert styrke (offiserer, underoffiserer, mannskaper og tjenestemenn).",
+   "sort": 1
+  },
+  {
+   "id": "pz1",
+   "category": "stridsvogn",
+   "name": "Panzer I",
+   "name_de": "Pz.Kpfw. I",
+   "caliber_mm": 7.92,
+   "description": "Lett stridsvogn, to MG 13. Opprinnelig skolevogn; foreldet i 1941.",
+   "sort": 10
+  },
+  {
+   "id": "pz2",
+   "category": "stridsvogn",
+   "name": "Panzer II",
+   "name_de": "Pz.Kpfw. II",
+   "caliber_mm": 20,
+   "description": "Lett stridsvogn med 2 cm KwK 30/38. Brukt til oppklaring.",
+   "sort": 11
+  },
+  {
+   "id": "pz3_37",
+   "category": "stridsvogn",
+   "name": "Panzer III (3,7 cm)",
+   "name_de": "Pz.Kpfw. III (3,7 cm KwK)",
+   "caliber_mm": 37,
+   "description": "Middels stridsvogn med 3,7 cm KwK 36 L/45.",
+   "sort": 12
+  },
+  {
+   "id": "pz3_50",
+   "category": "stridsvogn",
+   "name": "Panzer III (5 cm)",
+   "name_de": "Pz.Kpfw. III (5 cm KwK)",
+   "caliber_mm": 50,
+   "description": "Middels stridsvogn med 5 cm KwK 38 L/42. Hovedstridsvogn i 1941.",
+   "sort": 13
+  },
+  {
+   "id": "pz4",
+   "category": "stridsvogn",
+   "name": "Panzer IV",
+   "name_de": "Pz.Kpfw. IV (7,5 cm KwK L/24)",
+   "caliber_mm": 75,
+   "description": "Støttestridsvogn med kort 7,5 cm kanon, først og fremst for sprenggranat.",
+   "sort": 14
+  },
+  {
+   "id": "pz35t",
+   "category": "stridsvogn",
+   "name": "Panzer 35(t)",
+   "name_de": "Pz.Kpfw. 35(t)",
+   "caliber_mm": 37,
+   "description": "Tsjekkoslovakisk LT vz. 35 med 3,7 cm kanon. Bare i 6. Panzer-Division.",
+   "sort": 15
+  },
+  {
+   "id": "pz38t",
+   "category": "stridsvogn",
+   "name": "Panzer 38(t)",
+   "name_de": "Pz.Kpfw. 38(t)",
+   "caliber_mm": 37,
+   "description": "Tsjekkoslovakisk LT vz. 38 med 3,7 cm kanon. Pålitelig, men lett pansret.",
+   "sort": 16
+  },
+  {
+   "id": "pzbef",
+   "category": "stridsvogn",
+   "name": "Befalsstridsvogner",
+   "name_de": "Pz.Bef.Wg. (I, III, 35(t), 38(t))",
+   "caliber_mm": null,
+   "description": "Kommandovogner med ekstra radio. De fleste uten hovedkanon.",
+   "sort": 17
+  },
+  {
+   "id": "sig33sf",
+   "category": "selvdrevet skyts",
+   "name": "15 cm sIG 33 på Panzer I-understell",
+   "name_de": "15 cm sIG 33 (Sfl.) auf Pz.Kpfw. I",
+   "caliber_mm": 150,
+   "description": "Tungt infanteriskyts på beltevogn (s.I.G.-Kp. 701–706).",
+   "sort": 20
+  },
+  {
+   "id": "panzerspaeh",
+   "category": "panserbil",
+   "name": "Panserbiler (alle typer)",
+   "name_de": "Panzerspähwagen",
+   "caliber_mm": null,
+   "description": "Oppklarings- og sambandsvogner (Sd.Kfz. 221/222/223/231/232/247/260/261/263).",
+   "sort": 30
+  },
+  {
+   "id": "sdkfz221_223",
+   "category": "panserbil",
+   "name": "Lette panserbiler Sd.Kfz. 221/222/223",
+   "name_de": "le. Panzerspähwagen",
+   "caliber_mm": null,
+   "description": "Firehjuls oppklaringsvogner med MG eller 2 cm kanon.",
+   "sort": 31
+  },
+  {
+   "id": "sdkfz231_232",
+   "category": "panserbil",
+   "name": "Tunge panserbiler Sd.Kfz. 231/232",
+   "name_de": "s. Panzerspähwagen (8-Rad)",
+   "caliber_mm": 20,
+   "description": "Åttehjuls oppklaringsvogner med 2 cm KwK.",
+   "sort": 32
+  },
+  {
+   "id": "sdkfz247",
+   "category": "panserbil",
+   "name": "Sd.Kfz. 247",
+   "name_de": "s. gep. Personenkraftwagen",
+   "caliber_mm": null,
+   "description": "Pansret stabsvogn.",
+   "sort": 33
+  },
+  {
+   "id": "sdkfz260_261",
+   "category": "panserbil",
+   "name": "Radiopanserbiler Sd.Kfz. 260/261",
+   "name_de": "Panzerfunkwagen",
+   "caliber_mm": null,
+   "description": "Sambandsvogner.",
+   "sort": 34
+  },
+  {
+   "id": "sdkfz263",
+   "category": "panserbil",
+   "name": "Sd.Kfz. 263",
+   "name_de": "Panzerfunkwagen (8-Rad)",
+   "caliber_mm": null,
+   "description": "Tung sambandsvogn.",
+   "sort": 35
+  },
+  {
+   "id": "sdkfz250",
+   "category": "pansret personellkjøretøy",
+   "name": "Sd.Kfz. 250",
+   "name_de": "le. Schützenpanzerwagen",
+   "caliber_mm": null,
+   "description": "Lett halvbelte-personellkjøretøy. Autorisert; i 1941 bare delvis utlevert.",
+   "sort": 40
+  },
+  {
+   "id": "sdkfz251",
+   "category": "pansret personellkjøretøy",
+   "name": "Sd.Kfz. 251",
+   "name_de": "m. Schützenpanzerwagen",
+   "caliber_mm": null,
+   "description": "Middels halvbelte-personellkjøretøy for en infanterigruppe. Autorisert; i 1941 som regel bare én bataljon per divisjon.",
+   "sort": 41
+  },
+  {
+   "id": "lefh18",
+   "category": "artilleri",
+   "name": "10,5 cm lett felthaubits 18",
+   "name_de": "10,5 cm leFH 18",
+   "caliber_mm": 105,
+   "description": "Standard felthaubits i divisjonsartilleriet. Rekkevidde ca. 10,7 km.",
+   "sort": 50
+  },
+  {
+   "id": "sfh18",
+   "category": "artilleri",
+   "name": "15 cm tung felthaubits 18",
+   "name_de": "15 cm sFH 18",
+   "caliber_mm": 150,
+   "description": "Tung felthaubits. Rekkevidde ca. 13,3 km.",
+   "sort": 51
+  },
+  {
+   "id": "sfh18_k18",
+   "category": "artilleri",
+   "name": "15 cm sFH 18 / 10 cm K 18 (tung avdeling)",
+   "name_de": "s.Abt.: sFH 18 und 10 cm K 18",
+   "caliber_mm": null,
+   "description": "Den tunge artilleriavdelingen i panserdivisjonen. Kilden skiller ikke typene.",
+   "sort": 52
+  },
+  {
+   "id": "leig18",
+   "category": "infanteriskyts",
+   "name": "7,5 cm lett infanteriskyts 18",
+   "name_de": "7,5 cm leIG 18",
+   "caliber_mm": 75,
+   "description": "Lett støtteskyts i regimentenes 13. kompani.",
+   "sort": 55
+  },
+  {
+   "id": "sig33",
+   "category": "infanteriskyts",
+   "name": "15 cm tungt infanteriskyts 33",
+   "name_de": "15 cm sIG 33",
+   "caliber_mm": 150,
+   "description": "Tungt støtteskyts i regimentenes 13. kompani.",
+   "sort": 56
+  },
+  {
+   "id": "pak36",
+   "category": "panservern",
+   "name": "3,7 cm panservernkanon 36",
+   "name_de": "3,7 cm PaK 36",
+   "caliber_mm": 37,
+   "description": "Standard panservernkanon. Virkningsløs mot T-34 og KV.",
+   "sort": 60
+  },
+  {
+   "id": "pak38",
+   "category": "panservern",
+   "name": "5 cm panservernkanon 38",
+   "name_de": "5 cm PaK 38",
+   "caliber_mm": 50,
+   "description": "Ny og kraftigere panservernkanon, i små antall i 1941.",
+   "sort": 61
+  },
+  {
+   "id": "pzb39",
+   "category": "panservern",
+   "name": "Panserrifle (Pz.B. 38/39)",
+   "name_de": "Panzerbüchse 38/39",
+   "caliber_mm": 7.92,
+   "description": "Lett panservernvåpen for infanteriet.",
+   "sort": 62
+  },
+  {
+   "id": "grw36",
+   "category": "bombekaster",
+   "name": "5 cm lett bombekaster 36",
+   "name_de": "5 cm leGrW 36",
+   "caliber_mm": 50,
+   "description": "Tropps-bombekaster.",
+   "sort": 70
+  },
+  {
+   "id": "grw34",
+   "category": "bombekaster",
+   "name": "8 cm bombekaster 34",
+   "name_de": "8 cm sGrW 34",
+   "caliber_mm": 81,
+   "description": "Bataljonens tunge bombekaster.",
+   "sort": 71
+  },
+  {
+   "id": "lmg",
+   "category": "maskingevær",
+   "name": "Lette maskingevær (MG 34)",
+   "name_de": "le.MG 34",
+   "caliber_mm": 7.92,
+   "description": "MG 34 på tofot.",
+   "sort": 75
+  },
+  {
+   "id": "hmg",
+   "category": "maskingevær",
+   "name": "Tunge maskingevær (MG 34 på lavett)",
+   "name_de": "s.MG 34",
+   "caliber_mm": 7.92,
+   "description": "MG 34 på lavett 34.",
+   "sort": 76
+  },
+  {
+   "id": "lkw",
+   "category": "kjøretøy",
+   "name": "Lastebiler",
+   "name_de": "Lastkraftwagen",
+   "caliber_mm": null,
+   "description": "Alle størrelser.",
+   "sort": 80
+  },
+  {
+   "id": "pkw",
+   "category": "kjøretøy",
+   "name": "Lette kjøretøy / personbiler",
+   "name_de": "Personenkraftwagen",
+   "caliber_mm": null,
+   "description": "",
+   "sort": 81
+  },
+  {
+   "id": "zgkw_le",
+   "category": "kjøretøy",
+   "name": "Lette halvbelte-traktorer (Sd.Kfz. 10/11)",
+   "name_de": "le. Zugkraftwagen",
+   "caliber_mm": null,
+   "description": "Trekkvogn for panservern og lett artilleri.",
+   "sort": 82
+  },
+  {
+   "id": "zgkw_m",
+   "category": "kjøretøy",
+   "name": "Middels halvbelte-traktorer (Sd.Kfz. 7)",
+   "name_de": "m. Zugkraftwagen",
+   "caliber_mm": null,
+   "description": "Trekkvogn for tungt artilleri.",
+   "sort": 83
+  },
+  {
+   "id": "zgkw_s",
+   "category": "kjøretøy",
+   "name": "Tunge halvbelte-traktorer (Sd.Kfz. 9)",
+   "name_de": "s. Zugkraftwagen",
+   "caliber_mm": null,
+   "description": "Bergingsvogn.",
+   "sort": 84
+  },
+  {
+   "id": "krad",
+   "category": "kjøretøy",
+   "name": "Motorsykler",
+   "name_de": "Krafträder",
+   "caliber_mm": null,
+   "description": "",
+   "sort": 85
+  },
+  {
+   "id": "gespanne",
+   "category": "hester",
+   "name": "Hestespann",
+   "name_de": "Gespanne",
+   "caliber_mm": null,
+   "description": "Antall spann (ikke antall hester). Infanteridivisjonen var i hovedsak hestetrukket.",
+   "sort": 90
+  }
+ ],
+ "establishments": [
+  {
+   "id": "kstn-id-1w-1941",
+   "name": "Infanteridivisjon, 1. Welle (juni 1941)",
+   "unit_kind": "division:infantry",
+   "valid_from": "1941-06-01",
+   "valid_to": "1942-01-01",
+   "basis": "authorized",
+   "source": "askey-toe",
+   "note": "Standardoppsett for 1. Welle. Divisjonene 5, 6, 15, 23, 24, 26 og 31 fulgte det i hovedsak (avvik per divisjon er lagt inn). Personell fra wiki-divisions.",
+   "items": [
+    {
+     "equipment": "personnel",
+     "quantity": 17734,
+     "note": "Kilde: wiki-divisions"
+    },
+    {
+     "equipment": "lmg",
+     "quantity": 435,
+     "note": null
+    },
+    {
+     "equipment": "hmg",
+     "quantity": 112,
+     "note": null
+    },
+    {
+     "equipment": "pzb39",
+     "quantity": 90,
+     "note": null
+    },
+    {
+     "equipment": "grw36",
+     "quantity": 84,
+     "note": null
+    },
+    {
+     "equipment": "grw34",
+     "quantity": 54,
+     "note": null
+    },
+    {
+     "equipment": "pak36",
+     "quantity": 66,
+     "note": null
+    },
+    {
+     "equipment": "pak38",
+     "quantity": 6,
+     "note": null
+    },
+    {
+     "equipment": "leig18",
+     "quantity": 20,
+     "note": null
+    },
+    {
+     "equipment": "sig33",
+     "quantity": 6,
+     "note": null
+    },
+    {
+     "equipment": "lefh18",
+     "quantity": 36,
+     "note": null
+    },
+    {
+     "equipment": "sfh18",
+     "quantity": 12,
+     "note": null
+    },
+    {
+     "equipment": "zgkw_le",
+     "quantity": 12,
+     "note": null
+    },
+    {
+     "equipment": "zgkw_m",
+     "quantity": 2,
+     "note": null
+    },
+    {
+     "equipment": "gespanne",
+     "quantity": 1189,
+     "note": null
+    },
+    {
+     "equipment": "lkw",
+     "quantity": 516,
+     "note": null
+    },
+    {
+     "equipment": "pkw",
+     "quantity": 237,
+     "note": null
+    }
+   ]
+  },
+  {
+   "id": "typ-id-other-1941",
+   "name": "Infanteridivisjon, senere bølger (typisk oppsett, juni 1941)",
+   "unit_kind": "division:infantry",
+   "valid_from": "1941-06-01",
+   "valid_to": "1942-01-01",
+   "basis": "typical",
+   "source": "askey-toe",
+   "note": "TYPISK – samme tall som 1. Welle-oppsettet, brukt som tilnærming. Divisjoner fra senere bølger avvek ofte, med erobret materiell, færre motorkjøretøy og andre panservernkanoner. Må verifiseres mot Zustandsberichte.",
+   "items": [
+    {
+     "equipment": "personnel",
+     "quantity": 17734,
+     "note": "Kilde: wiki-divisions"
+    },
+    {
+     "equipment": "lmg",
+     "quantity": 435,
+     "note": null
+    },
+    {
+     "equipment": "hmg",
+     "quantity": 112,
+     "note": null
+    },
+    {
+     "equipment": "pzb39",
+     "quantity": 90,
+     "note": null
+    },
+    {
+     "equipment": "grw36",
+     "quantity": 84,
+     "note": null
+    },
+    {
+     "equipment": "grw34",
+     "quantity": 54,
+     "note": null
+    },
+    {
+     "equipment": "pak36",
+     "quantity": 66,
+     "note": null
+    },
+    {
+     "equipment": "pak38",
+     "quantity": 6,
+     "note": null
+    },
+    {
+     "equipment": "leig18",
+     "quantity": 20,
+     "note": null
+    },
+    {
+     "equipment": "sig33",
+     "quantity": 6,
+     "note": null
+    },
+    {
+     "equipment": "lefh18",
+     "quantity": 36,
+     "note": null
+    },
+    {
+     "equipment": "sfh18",
+     "quantity": 12,
+     "note": null
+    },
+    {
+     "equipment": "zgkw_le",
+     "quantity": 12,
+     "note": null
+    },
+    {
+     "equipment": "zgkw_m",
+     "quantity": 2,
+     "note": null
+    },
+    {
+     "equipment": "gespanne",
+     "quantity": 1189,
+     "note": null
+    },
+    {
+     "equipment": "lkw",
+     "quantity": 516,
+     "note": null
+    },
+    {
+     "equipment": "pkw",
+     "quantity": 237,
+     "note": null
+    }
+   ]
+  },
+  {
+   "id": "kstn-pd-1941",
+   "name": "Panserdivisjon (juni 1941, uten stridsvogner)",
+   "unit_kind": "division:armour",
+   "valid_from": "1941-06-01",
+   "valid_to": "1942-01-01",
+   "basis": "authorized",
+   "source": "askey-toe",
+   "note": "Autorisert oppsett for resten av divisjonen. Stridsvognene står som faktisk beholdning per divisjon. I 1941 hadde de fleste divisjoner langt færre SPW (Sd.Kfz. 250/251) enn autorisert. Kilden oppgir «over 1350 motorsykler».",
+   "items": [
+    {
+     "equipment": "lmg",
+     "quantity": 250,
+     "note": null
+    },
+    {
+     "equipment": "hmg",
+     "quantity": 74,
+     "note": null
+    },
+    {
+     "equipment": "grw36",
+     "quantity": 48,
+     "note": null
+    },
+    {
+     "equipment": "grw34",
+     "quantity": 30,
+     "note": null
+    },
+    {
+     "equipment": "pak36",
+     "quantity": 42,
+     "note": null
+    },
+    {
+     "equipment": "pak38",
+     "quantity": 9,
+     "note": null
+    },
+    {
+     "equipment": "leig18",
+     "quantity": 20,
+     "note": null
+    },
+    {
+     "equipment": "lefh18",
+     "quantity": 24,
+     "note": null
+    },
+    {
+     "equipment": "sfh18_k18",
+     "quantity": 12,
+     "note": "Kilden oppgir 12 «150mm How»; omfatter trolig også 10 cm K 18"
+    },
+    {
+     "equipment": "sdkfz221_223",
+     "quantity": 20,
+     "note": "221: 8, 222: 8, 223: 4"
+    },
+    {
+     "equipment": "sdkfz231_232",
+     "quantity": 6,
+     "note": null
+    },
+    {
+     "equipment": "sdkfz247",
+     "quantity": 3,
+     "note": null
+    },
+    {
+     "equipment": "sdkfz260_261",
+     "quantity": 29,
+     "note": null
+    },
+    {
+     "equipment": "sdkfz263",
+     "quantity": 12,
+     "note": null
+    },
+    {
+     "equipment": "sdkfz250",
+     "quantity": 52,
+     "note": null
+    },
+    {
+     "equipment": "sdkfz251",
+     "quantity": 150,
+     "note": null
+    },
+    {
+     "equipment": "zgkw_le",
+     "quantity": 59,
+     "note": null
+    },
+    {
+     "equipment": "zgkw_m",
+     "quantity": 37,
+     "note": null
+    },
+    {
+     "equipment": "zgkw_s",
+     "quantity": 2,
+     "note": null
+    },
+    {
+     "equipment": "lkw",
+     "quantity": 1522,
+     "note": null
+    },
+    {
+     "equipment": "pkw",
+     "quantity": 782,
+     "note": null
+    }
+   ]
+  }
+ ],
+ "unit_establishments": [
+  {
+   "unit": "id-61",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-217",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-291",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-58",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-254",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-1",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {
+    "lmg": 441
+   },
+   "note": null
+  },
+  {
+   "unit": "id-11",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {
+    "lmg": 441
+   },
+   "note": null
+  },
+  {
+   "unit": "id-21",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-1",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-09-25",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-6",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-09-25",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-269",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-8",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-08-15",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-290",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-30",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {
+    "pak36": 75,
+    "pak38": 0
+   },
+   "note": "12 PaK 36 per regimentets panservernkompani i stedet for 9 PaK 36 + 2 PaK 38."
+  },
+  {
+   "unit": "id-126",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-122",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-123",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-12",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {
+    "lmg": 434,
+    "grw36": 51
+   },
+   "note": "To bataljoner i IR 48."
+  },
+  {
+   "unit": "id-32",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {
+    "pak36": 75,
+    "pak38": 0
+   },
+   "note": "Bare PaK 36; 12 per regimentets panservernkompani."
+  },
+  {
+   "unit": "id-121",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-253",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-206",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-251",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-7",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-08-25",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-20",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-08-25",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-12",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-08-25",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-19",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-08-25",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-5",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-35",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-6",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-26",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-8",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-28",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-161",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-162",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-256",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-87",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-102",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-129",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-7",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-23",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {
+    "lmg": 485,
+    "hmg": 114,
+    "pzb39": 96
+   },
+   "note": "Inkl. forsyningstropper."
+  },
+  {
+   "unit": "id-258",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-268",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-137",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-263",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-292",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-17",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {
+    "lmg": 453,
+    "pzb39": 95
+   },
+   "note": null
+  },
+  {
+   "unit": "id-78",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-131",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-134",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-252",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-293",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-17",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-09-30",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-18",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-09-30",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-167",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-31",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {
+    "lmg": 442,
+    "pzb39": 96
+   },
+   "note": null
+  },
+  {
+   "unit": "id-34",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-45",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-31",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-3",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-12-26",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-4",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-12-26",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-255",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-267",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-10",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-09-25",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-56",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-62",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-9",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {
+    "lmg": 439
+   },
+   "note": null
+  },
+  {
+   "unit": "id-297",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-57",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-75",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-168",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-298",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-44",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-111",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-299",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-13",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-11-30",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-14",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-11-30",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-11",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-09-25",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-16",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-09-25",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "pd-9",
+   "establishment": "kstn-pd-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-08-31",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-24",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-71",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-262",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-295",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-296",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-68",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-257",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-125",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-76",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-239",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-198",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-50",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {
+    "pak36": 75,
+    "pak38": 0
+   },
+   "note": "12 PaK 36 per regimentets panservernkompani; enkelte kompanier hadde PaK 38 i stedet for PaK 36."
+  },
+  {
+   "unit": "id-170",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-22",
+   "establishment": "kstn-id-1w-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "medium",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-132",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-79",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-95",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-113",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1941-07-10",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  },
+  {
+   "unit": "id-169",
+   "establishment": "typ-id-other-1941",
+   "valid_from": "1941-06-22",
+   "valid_to": "1942-11-01",
+   "confidence": "low",
+   "overrides": {},
+   "note": null
+  }
+ ],
+ "strength_reports": [
+  {
+   "unit": "pd-1",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz2",
+     "quantity": 43,
+     "note": null
+    },
+    {
+     "equipment": "pz3_50",
+     "quantity": 71,
+     "note": null
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 20,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 11,
+     "note": null
+    },
+    {
+     "equipment": "panzerspaeh",
+     "quantity": 58,
+     "note": "Kilde: ww2weapons"
+    },
+    {
+     "equipment": "sig33sf",
+     "quantity": 6,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-3",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz2",
+     "quantity": 58,
+     "note": "Brukt panzerworld (58); ww2weapons oppgir 59"
+    },
+    {
+     "equipment": "pz3_37",
+     "quantity": 29,
+     "note": null
+    },
+    {
+     "equipment": "pz3_50",
+     "quantity": 81,
+     "note": null
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 32,
+     "note": "Brukt ww2weapons (32); panzerworld oppgir 20"
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 15,
+     "note": "Brukt ww2weapons (15); panzerworld oppgir 8"
+    },
+    {
+     "equipment": "panzerspaeh",
+     "quantity": 75,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-4",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz2",
+     "quantity": 44,
+     "note": "Brukt panzerworld (44); ww2weapons oppgir 51"
+    },
+    {
+     "equipment": "pz3_37",
+     "quantity": 31,
+     "note": "Brukt ww2weapons (31); panzerworld oppgir 37"
+    },
+    {
+     "equipment": "pz3_50",
+     "quantity": 74,
+     "note": null
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 20,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 8,
+     "note": null
+    },
+    {
+     "equipment": "panzerspaeh",
+     "quantity": 70,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-6",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz2",
+     "quantity": 47,
+     "note": null
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 30,
+     "note": "Brukt ww2weapons (30); panzerworld oppgir 20"
+    },
+    {
+     "equipment": "pz35t",
+     "quantity": 155,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 13,
+     "note": null
+    },
+    {
+     "equipment": "panzerspaeh",
+     "quantity": 60,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-7",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz2",
+     "quantity": 53,
+     "note": "Brukt panzerworld (53); ww2weapons oppgir 55"
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 30,
+     "note": null
+    },
+    {
+     "equipment": "pz38t",
+     "quantity": 167,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 15,
+     "note": null
+    },
+    {
+     "equipment": "sig33sf",
+     "quantity": 6,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-8",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz2",
+     "quantity": 49,
+     "note": null
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 30,
+     "note": null
+    },
+    {
+     "equipment": "pz38t",
+     "quantity": 118,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 15,
+     "note": null
+    },
+    {
+     "equipment": "panzerspaeh",
+     "quantity": 59,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-9",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz1",
+     "quantity": 8,
+     "note": null
+    },
+    {
+     "equipment": "pz2",
+     "quantity": 32,
+     "note": null
+    },
+    {
+     "equipment": "pz3_37",
+     "quantity": 11,
+     "note": null
+    },
+    {
+     "equipment": "pz3_50",
+     "quantity": 60,
+     "note": null
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 20,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 12,
+     "note": null
+    },
+    {
+     "equipment": "panzerspaeh",
+     "quantity": 47,
+     "note": "Kilde: ww2weapons"
+    },
+    {
+     "equipment": "sig33sf",
+     "quantity": 6,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-10",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz2",
+     "quantity": 45,
+     "note": "Brukt panzerworld (45); ww2weapons oppgir 47"
+    },
+    {
+     "equipment": "pz3_50",
+     "quantity": 105,
+     "note": null
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 20,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 12,
+     "note": null
+    },
+    {
+     "equipment": "panzerspaeh",
+     "quantity": 80,
+     "note": "Kilde: ww2weapons"
+    },
+    {
+     "equipment": "sig33sf",
+     "quantity": 6,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-11",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz2",
+     "quantity": 44,
+     "note": null
+    },
+    {
+     "equipment": "pz3_37",
+     "quantity": 24,
+     "note": null
+    },
+    {
+     "equipment": "pz3_50",
+     "quantity": 47,
+     "note": null
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 20,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 8,
+     "note": null
+    },
+    {
+     "equipment": "panzerspaeh",
+     "quantity": 45,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-12",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz1",
+     "quantity": 40,
+     "note": null
+    },
+    {
+     "equipment": "pz2",
+     "quantity": 33,
+     "note": "Brukt panzerworld (33); ww2weapons oppgir 34"
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 30,
+     "note": null
+    },
+    {
+     "equipment": "pz38t",
+     "quantity": 109,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 8,
+     "note": null
+    },
+    {
+     "equipment": "panzerspaeh",
+     "quantity": 67,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-13",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz2",
+     "quantity": 45,
+     "note": null
+    },
+    {
+     "equipment": "pz3_37",
+     "quantity": 27,
+     "note": null
+    },
+    {
+     "equipment": "pz3_50",
+     "quantity": 44,
+     "note": null
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 20,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 13,
+     "note": null
+    },
+    {
+     "equipment": "panzerspaeh",
+     "quantity": 43,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-14",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz2",
+     "quantity": 45,
+     "note": null
+    },
+    {
+     "equipment": "pz3_37",
+     "quantity": 15,
+     "note": null
+    },
+    {
+     "equipment": "pz3_50",
+     "quantity": 56,
+     "note": null
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 20,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 11,
+     "note": null
+    },
+    {
+     "equipment": "panzerspaeh",
+     "quantity": 49,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-16",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz2",
+     "quantity": 45,
+     "note": null
+    },
+    {
+     "equipment": "pz3_37",
+     "quantity": 23,
+     "note": null
+    },
+    {
+     "equipment": "pz3_50",
+     "quantity": 48,
+     "note": null
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 20,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 10,
+     "note": null
+    },
+    {
+     "equipment": "panzerspaeh",
+     "quantity": 53,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-17",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz1",
+     "quantity": 12,
+     "note": null
+    },
+    {
+     "equipment": "pz2",
+     "quantity": 44,
+     "note": "Brukt panzerworld (44); ww2weapons oppgir 45"
+    },
+    {
+     "equipment": "pz3_50",
+     "quantity": 106,
+     "note": null
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 30,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 10,
+     "note": null
+    },
+    {
+     "equipment": "panzerspaeh",
+     "quantity": 61,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-18",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz1",
+     "quantity": 6,
+     "note": null
+    },
+    {
+     "equipment": "pz2",
+     "quantity": 50,
+     "note": null
+    },
+    {
+     "equipment": "pz3_37",
+     "quantity": 99,
+     "note": null
+    },
+    {
+     "equipment": "pz3_50",
+     "quantity": 15,
+     "note": null
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 36,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 12,
+     "note": null
+    },
+    {
+     "equipment": "panzerspaeh",
+     "quantity": 61,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-19",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz1",
+     "quantity": 42,
+     "note": null
+    },
+    {
+     "equipment": "pz2",
+     "quantity": 35,
+     "note": null
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 30,
+     "note": null
+    },
+    {
+     "equipment": "pz38t",
+     "quantity": 110,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 11,
+     "note": null
+    },
+    {
+     "equipment": "panzerspaeh",
+     "quantity": 69,
+     "note": "Kilde: ww2weapons"
+    }
+   ]
+  },
+  {
+   "unit": "pd-20",
+   "date": "1941-06-22",
+   "basis": "actual",
+   "source": "panzerworld-1941",
+   "confidence": "medium",
+   "note": "Stridsvogner i Panzer-Regimentet ifølge panzerworld, som oppgir Jentz (1996) blant kildene. ww2weapons oppgir i tillegg om lag 10–11 Pz I per divisjon, trolig utenfor regimentet. Panserbiler og 15 cm sIG 33 (Sfl.) er hentet fra ww2weapons. For 7. og 20. PD er panserbiltallet uklart i kilden og derfor utelatt.",
+   "items": [
+    {
+     "equipment": "pz1",
+     "quantity": 44,
+     "note": null
+    },
+    {
+     "equipment": "pz2",
+     "quantity": 31,
+     "note": null
+    },
+    {
+     "equipment": "pz4",
+     "quantity": 31,
+     "note": null
+    },
+    {
+     "equipment": "pz38t",
+     "quantity": 121,
+     "note": null
+    },
+    {
+     "equipment": "pzbef",
+     "quantity": 2,
+     "note": null
+    }
+   ]
   }
  ]
 }

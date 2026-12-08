@@ -1,5 +1,6 @@
 // Datakilde: API (Docker-oppsettet) eller statisk øyeblikksbilde (data/snapshot.json) med samme grensesnitt.
 import { interpolate, frontlinePair, START, END } from './temporal.js';
+import { equipmentAt, unitEquipment } from './equipment.js';
 
 const inRange = (day, from, to) => from <= day && (to == null || day < to);
 const norm = (s) => (s ?? '').toString();
@@ -22,8 +23,9 @@ function apiProvider(meta) {
   return {
     mode: 'api',
     async init() {
-      const [events, sources, cities, templates] = await Promise.all([get('events'), get('sources'), get('cities'), get('templates')]);
-      return { meta: meta.meta, counts: meta.counts, postgis: meta.postgis, sources, cities, templates,
+      const [events, sources, cities, templates, eqTypes] = await Promise.all([get('events'), get('sources'), get('cities'), get('templates'),
+        get('equipment/types')]);
+      return { meta: meta.meta, counts: meta.counts, postgis: meta.postgis, sources, cities, templates, eqTypes,
         events: events.map((e) => ({ ...e, start: e.start_day, end: e.end_day })) };
     },
     async state(day) {
@@ -34,6 +36,7 @@ function apiProvider(meta) {
       if (!frontCache.has(day)) frontCache.set(day, get('frontline?date=' + day));
       return frontCache.get(day);
     },
+    async equipment(day) { return (await get('equipment?date=' + day)).units; },
     async unit(id) {
       const d = await get('units/' + encodeURIComponent(id));
       return {
@@ -45,6 +48,7 @@ function apiProvider(meta) {
         positions: d.positions.map((p) => ({ date: p.day, lon: p.lon, lat: p.lat, status: p.status, precision: p.precision })),
         events: d.events.map((e) => ({ id: e.id, name: e.name_no, start: e.start_day, end: e.end_day })),
         sources: d.sources,
+        equipment: d.equipment,
       };
     },
     async event(id) {
@@ -79,7 +83,7 @@ async function staticProvider() {
     async init() {
       return { meta: data.meta, counts: { units: data.units.length, events: data.events.length, positions: data.positions.length,
           subordinations: data.subordinations.length, frontlines: frontlines.length, sources: data.sources.length },
-        postgis: false, sources: data.sources, cities: data.cities, templates: STATIC_TEMPLATES,
+        postgis: false, sources: data.sources, cities: data.cities, templates: STATIC_TEMPLATES, eqTypes: data.equipment_types || [],
         events: data.events.map(({ id, kind, importance, theatre, name_no, name_de, start, end, lon, lat, summary }) =>
           ({ id, kind, importance, theatre, name_no, name_de, start, end, lon, lat, summary })) };
     },
@@ -105,6 +109,7 @@ async function staticProvider() {
       return { date: day, units: out, events };
     },
     async frontline(day) { return frontlinePair(day, frontlines); },
+    async equipment(day) { return data.equipment_types ? equipmentAt(data, day) : {}; },
     async unit(id) {
       const u = units.get(id);
       if (!u) throw new Error('Ukjent enhet');
@@ -117,7 +122,10 @@ async function staticProvider() {
         subordinates: (subsByParent.get(id) || []).map((s) => ({ from: s.valid_from, to: s.valid_to, unit: s.unit, unitName: nm(s.unit, s.valid_from) })),
         positions: posBy.get(id) || [],
         events: (evByUnit.get(id) || []).map((e) => ({ id: e.id, name: e.name_no, start: e.start, end: e.end })),
-        sources: u.sources.map((s) => srcBy.get(s)).filter(Boolean),
+        sources: [...new Set([...u.sources, ...(data.strength_reports || []).filter((r) => r.unit === id).map((r) => r.source),
+          ...(data.unit_establishments || []).filter((x) => x.unit === id).map((x) => data.establishments.find((e) => e.id === x.establishment)?.source)])]
+          .map((s) => srcBy.get(s)).filter(Boolean),
+        equipment: data.equipment_types ? unitEquipment(data, id) : { reports: [], establishments: [] },
       };
     },
     async event(id) {

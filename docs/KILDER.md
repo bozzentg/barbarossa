@@ -36,6 +36,12 @@ Records of German Field Commands er mikrofilmede tyske originaler: **T-311** (ar
 
 - Deutsch-Russisches Projekt zur Digitalisierung deutscher Dokumente (germandocsinrussia.org), TsAMO Fond 500. Her finnes blant annet KTB og kart fra armégrupper og armeer.
 
+## Våpen og materiell
+
+- **Faktisk beholdning** finnes primært i divisjonenes tilstandsrapporter (*Zustandsberichte*, månedlig fra 1942, også *Stärkemeldungen*) i RH 26/27/28 og i armeenes Ia/IIa-akter, og på mikrofilm i NARA T-315/T-312. Generalinspekteur der Panzertruppen har samlet stridsvognstatus.
+- v0.2 bruker for stridsvogner 22.06.1941 panzerworld.com (som oppgir Jentz, *Panzertruppen*, 1996, blant kildene) og ww2-weapons.com. Summen per panserkorps stemmer med tallene i Wikipedia-artikkelen om Białystok–Minsk (f.eks. 1936 stridsvogner i Heeresgruppe Mitte).
+- **Autorisert oppsett (KStN)** for infanteri- og panserdivisjoner er hentet fra N. Askey, operationbarbarossa.net (TOE-tabeller juni 1941, med avvik for enkeltdivisjoner).
+
 ## Sekundærkilder brukt i v0.1
 
 - Eldre Wikipedia-versjon av «Order of Battle for Operation Barbarossa» (basert på Niehorster). Korps- og divisjonstilknytning og sjefer 22.06.1941.

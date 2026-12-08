@@ -29,6 +29,8 @@
 | `GET /api/export` | Hele datasettet i kanonisk JSON (sikkerhetskopi, statisk bygg) |
 | `POST /api/import?mode=merge\|replace` | Import av kanonisk JSON. Krever headeren `X-Admin-Token` |
 | `GET /api/templates` | KStN-maler for nivåer uten egne data |
+| `GET /api/equipment?date=…` | Gjeldende materiell per avdeling: faktisk (siste rapport, høyst 30 dager gammel) og autorisert oppsett med avvik |
+| `GET /api/equipment/types` | Materielltyper med kategori, kaliber og beskrivelse |
 
 ## Tidslogikk (identisk i `api/app/temporal.py` og `web/src/data/temporal.js`)
 

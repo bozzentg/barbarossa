@@ -14,11 +14,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import armies as AR  # noqa: E402
+import equipment as EQ  # noqa: E402
 import events as EV  # noqa: E402
 import geo  # noqa: E402
 import oob_1941 as OOB  # noqa: E402
 import regiments as RG  # noqa: E402
-from sources import SOURCES  # noqa: E402
+from sources import SOURCES as BASE_SOURCES  # noqa: E402
+
+SOURCES = BASE_SOURCES + EQ.SOURCES
 
 D0 = "1941-06-22"
 END = "1945-05-09"
@@ -235,6 +238,56 @@ for e in EV.EVENTS:
         ph.setdefault("areas", [])
     events.append(ev)
 
+# ---------------------------------------------------------------- våpen og materiell
+equipment_types = [dict(id=i, category=c, name=n, name_de=de, caliber_mm=cal, description=desc, sort=so)
+                   for i, c, n, de, cal, desc, so in EQ.TYPES]
+eq_ids = {e["id"] for e in equipment_types}
+est_by = {}
+establishments = []
+for e in EQ.ESTABLISHMENTS:
+    items = ([dict(equipment=i, quantity=q, note=n) for i, q, n in e["items"]] if e["items"] is not None
+             else [dict(x) for x in est_by["kstn-id-1w-1941"]["items"]])
+    est = dict(id=e["id"], name=e["name"], unit_kind=e["unit_kind"], valid_from=e["valid_from"], valid_to=e["valid_to"],
+               basis=e["basis"], source=e["source"], note=e["note"], items=items)
+    for it in est["items"]:
+        assert it["equipment"] in eq_ids, it
+    est_by[e["id"]] = est
+    establishments.append(est)
+
+unit_establishments = []
+for u in units.values():
+    if u["echelon"] != "division" or u["nation"] != "DE":
+        continue
+    f = u["names"][0]["valid_from"]
+    t = u["names"][-1]["valid_to"]
+    if u["type"] == "infantry" and u["id"].startswith("id-"):
+        n = int(u["id"].split("-")[1])
+        first = n in EQ.FIRST_WAVE
+        unit_establishments.append(dict(unit=u["id"], establishment="kstn-id-1w-1941" if first else "typ-id-other-1941",
+                                        valid_from=f, valid_to=t, confidence="medium" if first else "low",
+                                        overrides=EQ.ID_OVERRIDES.get(u["id"], {}), note=EQ.ID_OVERRIDE_NOTES.get(u["id"])))
+    elif u["type"] == "armour":
+        unit_establishments.append(dict(unit=u["id"], establishment="kstn-pd-1941", valid_from=f, valid_to=t,
+                                        confidence="medium", overrides={}, note=None))
+for ue in unit_establishments:
+    for k in ue["overrides"]:
+        assert k in eq_ids, ue
+
+strength_reports = []
+for uid, row in EQ.TANKS_1941.items():
+    assert uid in units, uid
+    items = []
+    notes = EQ.TANK_NOTES.get(uid, {})
+    for col, q in zip(EQ.TANK_COLS, row[:8]):
+        if q:
+            items.append(dict(equipment=col, quantity=q, note=notes.get(col)))
+    if row[8]:
+        items.append(dict(equipment="panzerspaeh", quantity=row[8], note="Kilde: ww2weapons"))
+    if row[9]:
+        items.append(dict(equipment="sig33sf", quantity=row[9], note="Kilde: ww2weapons"))
+    strength_reports.append(dict(unit=uid, date="1941-06-22", basis="actual", source="panzerworld-1941", confidence="medium",
+                                 note=EQ.TANK_GENERAL_NOTE, items=items))
+
 # ---------------------------------------------------------------- validering
 src_ids = {s["id"] for s in SOURCES}
 for u in units.values():
@@ -282,7 +335,7 @@ frontlines = [dict(date=dt, segments=[[list(p) for p in seg] for seg in segs], p
 cities = [dict(name=n, alt=a, lon=lo, lat=la, rank=r) for n, a, lo, la, r in geo.CITIES]
 
 seed = dict(
-    meta=dict(name="Barbarossa – østfronten dag for dag", version="0.1.0", period=dict(start=D0, end="1945-05-08"),
+    meta=dict(name="Barbarossa – østfronten dag for dag", version="0.2.0", period=dict(start=D0, end="1945-05-08"),
               perspective="Tysk side (inkl. aksemaktenes armeer på armé-nivå)",
               coverage=[
                   dict(level="army_group", from_="1941-06-22", to="1945-05-08", note="Navnehistorikk og sjefer"),
@@ -291,6 +344,7 @@ seed = dict(
                   dict(level="division", from_="1941-06-22", to="1941-07-31", note="Full slagorden 22.06.1941; utvalgte panserdivisjoner til høsten 1941"),
                   dict(level="regiment", from_="1941-06-22", to="1941-07-31", note="Regimentsnumre for 36 divisjoner + 7. PD"),
                   dict(level="company", from_="1941-06-22", to="1941-07-31", note="Demonstrasjon: IR 135 ned til lag (KStN-mal)"),
+                  dict(level="equipment", from_="1941-06-22", to="1941-12-31", note="Faktiske stridsvogntall for 17 panserdivisjoner (22.06.1941); autorisert KStN-oppsett for infanteri- og panserdivisjoner"),
               ]),
     sources=SOURCES,
     units=list(units.values()),
@@ -299,10 +353,15 @@ seed = dict(
     events=events,
     frontlines=frontlines,
     cities=cities,
+    equipment_types=equipment_types,
+    establishments=establishments,
+    unit_establishments=unit_establishments,
+    strength_reports=strength_reports,
 )
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps(seed, ensure_ascii=False, indent=1))
 print(f"skrev {OUT} – enheter={len(units)} tilknytninger={len(subs)} posisjoner={len(positions)} "
-      f"hendelser={len(events)} frontlinjer={len(frontlines)} byer={len(cities)}")
+      f"hendelser={len(events)} frontlinjer={len(frontlines)} byer={len(cities)} materielltyper={len(equipment_types)} "
+      f"oppsett={len(establishments)} oppsett-koblinger={len(unit_establishments)} beholdningsrapporter={len(strength_reports)}")
 for w in warnings:
     print("ADVARSEL:", w)

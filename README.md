@@ -5,6 +5,7 @@ Webapplikasjon og database som viser østfronten fra Operasjon Barbarossa (22.06
 - **Kart med tidslinje dag for dag.** Frontlinjer, armeer og korps vises som NATO-symboler (APP-6/MIL-STD-2525). Slag har faseskisser med piler og lommer.
 - **Drill-down i slagordenen.** Treet går fra OKH/OKW via armégruppe, armé, korps og divisjon til regiment, bataljon, kompani, tropp og lag.
 - **Tidsavhengig datamodell.** Navn, sjefer, underlagt-forhold og posisjoner har gyldighetsperioder. API-et beregner tilstanden for hver dag og interpolerer mellom kjente punkter.
+- **Våpen og materiell.** Faktisk beholdning (f.eks. stridsvogner per type) holdes adskilt fra autorisert oppsett (KStN). Alt summeres oppover i kommandokjeden.
 - **Kildesporing.** Alle data har sikkerhetsgrad, presisjon og kildehenvisning, med et register over arkivbestander i Tyskland, Østerrike, Romania, USA og Russland.
 
 ## Hurtigstart (Docker)
@@ -66,6 +67,7 @@ docs/           Arkitektur, datamodell, kilder, import, veikart
 | Kompani → lag | Demonstrert for IR 135 (45. ID, Brest) som KStN-mal |
 | Hendelser | 59 slag og operasjoner 1941–45 med beskrivelse, utfall og deltakere; 42 faseskisser fordelt på 28 av dem |
 | Frontlinjer | 32 nøkkeldatoer, skjematiske og interpolert dag for dag |
+| Våpen og materiell | **Faktisk:** stridsvogner etter type, panserbiler og selvdrevet skyts for 17 panserdivisjoner 22.06.1941. **Autorisert (KStN):** personell, artilleri, infanteriskyts, panservern, bombekastere, MG, kjøretøy og hestespann for infanteri- og panserdivisjoner, med avvik per divisjon. Summeres automatisk for korps, armeer og armégrupper |
 
 Neste trinn er beskrevet i [docs/VEIKART.md](docs/VEIKART.md). Arbeidsflyten for å fylle databasen fra arkivene står i [docs/IMPORT.md](docs/IMPORT.md) og [docs/KILDER.md](docs/KILDER.md).
 

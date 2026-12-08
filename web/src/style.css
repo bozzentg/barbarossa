@@ -178,3 +178,18 @@ dialog.about::backdrop{background:rgb(0 0 0 / .45)}
   #map .frontlabel{display:none}
   .panel.left{inset:0 0 0 0}
 }
+
+/* materiell */
+.bars{display:grid;gap:3px;margin:6px 0 8px}
+.bar-row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:13px}
+.bar-row .bl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-row .bt{height:12px;background:var(--chip);border-radius:3px;overflow:hidden}
+.bar-row .bf{display:block;height:100%;background:var(--de);border-radius:3px}
+.bar-row .bv{text-align:right;font-variant-numeric:tabular-nums}
+.bar-sum{font-size:13px;color:var(--muted);text-align:right}
+table.eq{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 8px}
+table.eq td{padding:3px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.eq tr.cat td{font:600 13px "Barlow Semi Condensed",sans-serif;color:var(--muted);padding-top:8px;border-bottom:1px solid var(--muted)}
+table.eq td small{display:block;color:var(--muted);font-size:12px}
+table.eq td small.nt{font-style:italic}
+table.eq td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;width:1%}

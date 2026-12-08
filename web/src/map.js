@@ -146,7 +146,8 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
   }
 
   function showTip(ev, u) {
-    tipEl.innerHTML = `<b>${h(u.name)}</b>${u.commander ? h(u.commander) + '<br>' : ''}${h(STATUS_NO[u.p.status] || '')} · ${h(MODE_NO[u.p.mode] || '')}`;
+    tipEl.innerHTML = `<b>${h(u.name)}</b>${u.commander ? h(u.commander) + '<br>' : ''}${h(STATUS_NO[u.p.status] || '')} · ${h(MODE_NO[u.p.mode] || '')}` +
+      (u.tanks ? `<br>Stridsvogner: ${h(u.tanks)} (per ${h(longDate(u.tanksDate))})` : '');
     tipEl.hidden = false; moveTip(ev);
   }
   function moveTip(ev) {

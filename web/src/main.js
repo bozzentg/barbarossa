@@ -4,14 +4,18 @@ import { START, END, addDays, diffDays, clampDay, TOTAL_DAYS, derivePositions, m
 import { createMap } from './map.js';
 import { createTimeline } from './timeline.js';
 import { createTree } from './tree.js';
-import { introHTML, unitHTML, eventHTML, aboutHTML, legendHTML } from './panels.js';
+import { introHTML, unitHTML, eventHTML, aboutHTML, legendHTML, equipmentHTML, aggregateHTML } from './panels.js';
+import { aggregate, tankTotal } from './data/equipment.js';
 import { longDate, weekday, h } from './format.js';
 
 const $ = (id) => document.getElementById(id);
 const ui = { date: $('dateLabel'), dayno: $('dayLabel'), cov: $('coverage'), detail: $('detail'), pick: $('datePick'), play: $('btnPlay'),
   speed: $('speed'), ech: $('echelon'), loading: $('loading'), left: $('left') };
 
-const st = { day: START, unit: null, event: null, phase: null, units: [], byId: new Map(), events: [], playing: false, reqId: 0 };
+const st = { day: START, unit: null, event: null, phase: null, units: [], byId: new Map(), kids: new Map(), events: [], equip: {}, playing: false, reqId: 0 };
+let T = {};
+const eqCache = new Map();
+const getEquip = (day) => { if (!eqCache.has(day)) { eqCache.set(day, P.equipment(day)); if (eqCache.size > 60) eqCache.delete(eqCache.keys().next().value); } return eqCache.get(day); };
 let P, init, map, tl, tree;
 const evCache = new Map();
 const unitCache = new Map();
@@ -23,6 +27,7 @@ async function boot() {
     P = await createProvider();
     const [ini, basemap] = await Promise.all([P.init(), fetch('data/basemap.json').then((r) => r.json())]);
     init = { ...ini, mode: P.mode };
+    T = Object.fromEntries((init.eqTypes || []).map((t) => [t.id, t]));
     map = createMap($('map'), $('tip'), { basemap, cities: init.cities });
     map.on('unit', selectUnit);
     map.on('event', selectEvent);
@@ -53,8 +58,9 @@ async function setDay(day, force = false) {
   const [state, pair] = await Promise.all([P.state(day), P.frontline(day)]);
   if (id !== st.reqId) return; // utdatert svar
   st.units = state.units.map((u) => ({ ...u }));
-  const { byId } = derivePositions(st.units);
-  st.byId = byId;
+  const { byId, kids } = derivePositions(st.units);
+  st.byId = byId; st.kids = kids;
+  for (const u of st.units) { const a = st.equip[u.id]?.actual; if (a) { u.tanks = tankTotal(a.items); u.tanksDate = a.date; } }
   st.events = state.events;
   const gfx = await eventGraphics(day);
   if (id !== st.reqId) return;
@@ -63,7 +69,10 @@ async function setDay(day, force = false) {
   if (!st.playing || now - lastSlow > 300) { lastSlow = now; slowUpdates(); }
 }
 
-function slowUpdates() {
+async function slowUpdates() {
+  const day = st.day;
+  st.equip = await getEquip(day).catch(() => ({}));
+  if (day !== st.day) return;
   tree.setUnits(st.units);
   if (st.unit) tree.select(st.unit, false);
   renderCoverage();
@@ -121,7 +130,10 @@ async function renderDetail() {
     if (!d) { st.unit = null; return renderDetail(); }
     const cur = st.byId.get(st.unit);
     if (cur && cur.parent) cur.parentName = st.byId.get(cur.parent)?.name;
-    ui.detail.innerHTML = unitHTML(d, cur, st.day);
+    const hasOwn = d.equipment && (d.equipment.reports?.length || d.equipment.establishments?.length);
+    const extra = hasOwn ? equipmentHTML(d.equipment, T, st.day)
+      : cur && echRank(cur.echelon) < echRank('division') ? aggregateHTML(aggregate(st.unit, st.kids, st.equip), T, st.day) : '';
+    ui.detail.innerHTML = unitHTML(d, cur, st.day, extra);
   } else if (st.event) {
     const e = await getEvent(st.event);
     if (tok !== detailToken) return;

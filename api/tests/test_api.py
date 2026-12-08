@@ -106,3 +106,20 @@ def test_export_roundtrip(client):
 @needs_db
 def test_import_requires_token(client):
     assert client.post("/api/import", json={}).status_code == 401
+
+
+@needs_db
+def test_equipment(client):
+    types = client.get("/api/equipment/types").json()
+    assert any(t["id"] == "pz38t" for t in types)
+    e = client.get("/api/equipment", params={"date": "1941-06-22"}).json()["units"]
+    assert e["pd-7"]["actual"]["items"]["pz38t"] == 167
+    assert e["pd-7"]["authorized"]["items"]["lefh18"] == 24
+    assert e["id-1"]["authorized"]["items"]["lmg"] == 441          # avvik fra standard
+    assert e["id-5"]["authorized"]["items"]["lefh18"] == 36
+    assert e["id-253"]["authorized"]["basis"] == "typical"
+    later = client.get("/api/equipment", params={"date": "1941-08-15"}).json()["units"]
+    assert "actual" not in later.get("pd-3", {})                    # rapporten er eldre enn 30 dager
+    d = client.get("/api/units/pd-3").json()["equipment"]
+    assert d["reports"][0]["date"] == "1941-06-22"
+    assert sum(i["quantity"] for i in d["reports"][0]["items"] if i["equipment"].startswith("pz")) == 215
