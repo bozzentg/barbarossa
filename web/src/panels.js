@@ -160,6 +160,7 @@ export function legendHTML() {
     ['lgInfDiv', { echelon: 'division', type: 'infantry', nation: 'DE' }], ['lgRoDiv', { echelon: 'division', type: 'infantry', nation: 'RO' }]];
   return ex.map(([k, u]) => `<div class="row">${iconSVG(u, 15)}<span>${h(t(k))}</span></div>`).join('') +
     `<div class="row"><svg width="26" height="10"><path d="M1 5H25" stroke="var(--su)" stroke-width="3"/></svg><span>${h(t('lgFront'))}</span></div>
+     <div class="row"><svg width="26" height="14"><rect x="1" y="1" width="24" height="12" rx="2" fill="var(--land)"/><defs><pattern id="ctrl-hatch-lg" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--ctrl)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--ctrl-line)" stroke-width="2"/></pattern></defs><rect x="1" y="1" width="24" height="12" rx="2" fill="url(#ctrl-hatch-lg)" stroke="var(--line)"/></svg><span>${h(t('lgCtrl'))}</span></div>
      <div class="row"><svg width="26" height="12"><path d="M2 6H18" stroke="var(--su)" stroke-width="3"/><path d="M17 1L25 6L17 11z" fill="var(--su)"/></svg><span>${h(t('lgSovAtt'))}<span style="color:var(--de)">${h(t('lgBlue'))}</span></span></div>
      <div class="row"><svg width="26" height="14"><rect x="1" y="1" width="24" height="12" fill="url(#hatch-su)" stroke="var(--su)" stroke-dasharray="3 2"/></svg><span>${h(t('lgPocket'))}</span></div>
      <div class="row">${evIconSVG('battle', 16)}<span>${h(t('legendBattle'))}</span></div>

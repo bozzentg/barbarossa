@@ -46,3 +46,49 @@ import { valueAt, periodAt, perDay, buildSeries } from '../src/data/series.js';
   assert.equal(s.losses['de:dead'].length, 1);
 }
 console.log('series.js: alle tester OK');
+
+// ---- kontrollerte områder: byer på kjente datoer (skjematisk, men siden må stemme)
+import { readFileSync } from 'node:fs';
+import { controlFor, axisHeld } from '../src/data/control.js';
+{
+  const seed = JSON.parse(readFileSync(new URL('../../data/seed/barbarossa_seed.json', import.meta.url)));
+  const C = { Warsaw: [21.0, 52.23], Minsk: [27.56, 53.9], Riga: [24.1, 56.95], Tallinn: [24.75, 59.44], Helsinki: [24.94, 60.17],
+    Stockholm: [18.07, 59.33], Istanbul: [28.98, 41.01], Bucharest: [26.1, 44.43], Chisinau: [28.86, 47.0], Lviv: [24.03, 49.84],
+    Konigsberg: [20.5, 54.7], Vilnius: [25.28, 54.69], Leningrad: [30.3, 59.95], Kronstadt: [29.77, 60.0], Bern: [7.45, 46.95], Oslo: [10.75, 59.91],
+    Copenhagen: [12.57, 55.68], London: [-0.1, 51.5], Madrid: [-3.7, 40.4], Ankara: [32.85, 39.93], Murmansk: [33.08, 68.97],
+    Kirkenes: [30.05, 69.73], Tromso: [18.96, 69.65], Kuressaare: [22.48, 58.25], Simferopol: [34.1, 44.95], Odessa: [30.73, 46.48],
+    Vyazma: [34.3, 55.2], Kiev: [30.52, 50.45], Sevastopol: [33.52, 44.6], Kerch: [36.47, 45.36], Moscow: [37.62, 55.75],
+    Krasnodar: [38.98, 45.04], Stalingrad: [44.5, 48.7], Maikop: [40.1, 44.6], Taman: [36.72, 45.21], Budapest: [19.05, 47.5],
+    Liepaja: [21.01, 56.51], Sofia: [23.32, 42.7], Belgrade: [20.46, 44.82], Berlin: [13.4, 52.52], Breslau: [17.03, 51.11],
+    Poznan: [16.93, 52.41], Heiligenbeil: [20.1, 54.35], Danzig: [18.65, 54.35], Stettin: [14.55, 53.43], Vienna: [16.37, 48.21],
+    Hel: [18.8, 54.6], Rostov: [39.7, 47.23] };
+  const cases = {
+    '1941-06-22': { y: ['Warsaw', 'Helsinki', 'Bucharest', 'Konigsberg', 'Oslo', 'Copenhagen', 'Kirkenes'],
+                    n: ['Minsk', 'Riga', 'Tallinn', 'Stockholm', 'Istanbul', 'Chisinau', 'Lviv', 'Vilnius', 'Leningrad', 'Bern', 'London', 'Madrid', 'Ankara', 'Murmansk'] },
+    '1941-07-20': { y: ['Riga', 'Minsk', 'Chisinau'], n: ['Tallinn', 'Kuressaare', 'Leningrad'] },
+    '1941-10-12': { y: ['Kiev'], n: ['Simferopol', 'Odessa', 'Vyazma', 'Moscow'] },
+    '1941-10-20': { y: ['Odessa'] },
+    '1941-12-15': { y: ['Simferopol', 'Kerch', 'Kiev'], n: ['Sevastopol', 'Moscow', 'Leningrad', 'Kronstadt', 'Krasnodar'] },
+    '1942-01-15': { n: ['Kerch', 'Sevastopol'] },
+    '1942-06-01': { y: ['Kerch'], n: ['Sevastopol'] },
+    '1942-07-10': { y: ['Sevastopol'] },
+    '1942-12-15': { y: ['Stalingrad', 'Rostov', 'Krasnodar', 'Maikop'], n: ['Moscow'] },
+    '1943-03-01': { y: ['Taman'], n: ['Krasnodar', 'Stalingrad'] },
+    '1943-11-01': { y: ['Simferopol'], n: ['Taman', 'Kiev'] },
+    '1944-02-01': { y: ['Simferopol', 'Odessa', 'Helsinki'], n: ['Kiev'] },
+    '1944-04-20': { y: ['Sevastopol'], n: ['Simferopol'] },
+    '1944-05-20': { n: ['Sevastopol'] },
+    '1945-01-10': { y: ['Budapest', 'Liepaja', 'Berlin', 'Oslo', 'Tromso'], n: ['Helsinki', 'Riga', 'Bucharest', 'Sofia', 'Belgrade', 'Kirkenes'] },
+    '1945-03-01': { y: ['Breslau', 'Konigsberg', 'Heiligenbeil', 'Danzig', 'Stettin', 'Vienna', 'Liepaja'], n: ['Poznan', 'Budapest'] },
+    '1945-04-20': { y: ['Hel', 'Breslau', 'Berlin', 'Liepaja'], n: ['Danzig', 'Vienna', 'Konigsberg'] },
+    '1945-05-08': { y: ['Liepaja', 'Hel', 'Oslo'], n: ['Berlin', 'Breslau', 'Riga'] },
+  };
+  const bad = [];
+  for (const [day, c] of Object.entries(cases)) {
+    const ctl = controlFor(morphFront(frontlinePair(day, seed.frontlines)), day);
+    for (const n of c.y || []) if (!axisHeld(C[n], ctl)) bad.push(`${day} ${n} skulle vært holdt av aksen`);
+    for (const n of c.n || []) if (axisHeld(C[n], ctl)) bad.push(`${day} ${n} skulle IKKE vært holdt av aksen`);
+  }
+  assert.deepEqual(bad, []);
+}
+console.log('control.js: alle tester OK');

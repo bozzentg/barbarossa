@@ -89,7 +89,8 @@ function resample(line, n) {
 export function morphFront(pair) {
   const { prev, next, t } = pair;
   if (!prev) return null;
-  if (!next || t <= 0) return { segments: prev.segments, extra: prev.segments.slice(2), date: prev.date, nextDate: next?.date ?? null, t: 0 };
+  const areas = prev.areas || [];
+  if (!next || t <= 0) return { segments: prev.segments, extra: prev.segments.slice(2), areas, date: prev.date, nextDate: next?.date ?? null, t: 0 };
   const segs = [];
   for (let i = 0; i < 2; i++) {
     const a = prev.segments[i], b = next.segments[i];
@@ -97,7 +98,7 @@ export function morphFront(pair) {
     const N = 160, ra = resample(a, N), rb = resample(b, N);
     segs.push(ra.map((p, k) => [p[0] + (rb[k][0] - p[0]) * t, p[1] + (rb[k][1] - p[1]) * t]));
   }
-  return { segments: segs, extra: prev.segments.slice(2), date: prev.date, nextDate: next.date, t };
+  return { segments: segs, extra: prev.segments.slice(2), areas, date: prev.date, nextDate: next.date, t };
 }
 
 export function frontlinePair(day, lines) {

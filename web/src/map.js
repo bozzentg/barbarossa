@@ -6,6 +6,7 @@ import { feature, mesh } from 'topojson-client';
 import { symbolDef } from './symbols.js';
 import { burstPath, swordsPath } from './evicons.js';
 import { echRank } from './data/temporal.js';
+import { AXIS_SPHERE, SWEDEN, SWITZERLAND, controlFor } from './data/control.js';
 import { h, longDate, period } from './format.js';
 import { t, tm, L, evName } from './i18n.js';
 
@@ -20,10 +21,15 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
   svg.html(`<defs>
     <pattern id="hatch-su" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="none"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--su)" stroke-width="2" stroke-opacity=".45"/></pattern>
     <pattern id="hatch-de" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--de)" stroke-width="2" stroke-opacity=".4"/></pattern>
+    <pattern id="ctrl-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--ctrl)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--ctrl-line)" stroke-width="2"/></pattern>
+    <mask id="ctrlmask" maskUnits="userSpaceOnUse" x="-100000" y="-100000" width="200000" height="200000">
+      <path class="m-sphere" fill="#fff"/><path class="m-neutral" fill="#000"/><path class="m-su" fill="#000"/><path class="m-ax" fill="#fff"/><path class="m-sua" fill="#000"/>
+    </mask>
     <marker id="ah-de" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--de)"/></marker>
     <marker id="ah-su" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--su)"/></marker>
   </defs><g class="zoomg"><g class="base"></g></g><g class="fg"></g><g class="evg"></g><g class="cityg"></g><g class="unitg"></g><g class="eventsg"></g><text class="frontlabel" x="12" y="0"></text>`);
   const defs = svg.select('defs').node();
+  const hatch = svg.select('#ctrl-hatch').node(); // skravering i fast skjermstørrelse uansett zoom
   const zoomG = svg.select('.zoomg'), base = svg.select('.base');
   const fg = svg.select('.fg').node(), evg = svg.select('.evg').node(), cityg = svg.select('.cityg').node(),
     eventsg = svg.select('.eventsg').node(), unitg = svg.select('.unitg').node(), frontLabel = svg.select('.frontlabel').node();
@@ -40,13 +46,32 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
     W = svgEl.clientWidth; H = svgEl.clientHeight;
     proj.fitExtent([[20, 70], [W - 20, H - 20]], BOUNDS);
     base.html('');
-    base.append('path').attr('class', 'land').attr('d', path(land));
+    const landD = path(land);
+    base.append('path').attr('class', 'land').attr('d', landD);
+    // området aksen holdt: en kopi av landet, maskert med sovjetisk side, nøytrale land, lommer og brohoder
+    base.append('path').attr('class', 'ctrl').attr('d', landD).attr('mask', 'url(#ctrlmask)');
+    mask.select('.m-sphere').attr('d', ringD(AXIS_SPHERE));
+    mask.select('.m-neutral').attr('d', ringD(SWEDEN) + ringD(SWITZERLAND));
+    updateControl();
     base.append('path').attr('class', 'lake').attr('d', path(lakes));
     base.append('path').attr('class', 'river').attr('d', path(rivers));
     base.append('path').attr('class', 'border').attr('d', path(borders)).attr('display', showBorders ? null : 'none');
   }
   let showBorders = false;
-  const z = d3zoom().scaleExtent([0.6, 600]).on('zoom', (ev) => { T = ev.transform; zoomG.attr('transform', T); schedule(); });
+  const mask = svg.select('#ctrlmask');
+  const ringD = (r) => 'M' + r.map((c) => proj(c).map((v) => v.toFixed(1)).join(',')).join('L') + 'Z';
+  let ctrlKey = '';
+  function updateControl() {
+    const ctl = state.showFront ? controlFor(state.front, state.day || '') : null;
+    base.select('.ctrl').attr('display', ctl?.su ? null : 'none');
+    if (!ctl?.su) return;
+    const suD = ringD(ctl.su), axD = ctl.axis.map((a) => ringD(a.coords)).join(''), suaD = ctl.suAreas.map((a) => ringD(a.coords)).join('');
+    const key = suD + '|' + axD + '|' + suaD;
+    if (key === ctrlKey) return;
+    ctrlKey = key;
+    mask.select('.m-su').attr('d', suD); mask.select('.m-ax').attr('d', axD); mask.select('.m-sua').attr('d', suaD);
+  }
+  const z = d3zoom().scaleExtent([0.6, 600]).on('zoom', (ev) => { T = ev.transform; zoomG.attr('transform', T); hatch.setAttribute('patternTransform', `scale(${1 / T.k}) rotate(45)`); schedule(); });
   svg.call(z).on('dblclick.zoom', null);
   const P = (lon, lat) => { const p = proj([lon, lat]); return [T.applyX(p[0]), T.applyY(p[1])]; };
   const line = (coords) => 'M' + coords.map((c) => P(c[0], c[1]).map((v) => v.toFixed(1)).join(',')).join('L');
@@ -195,7 +220,11 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
 
   return {
     on(name, fn) { handlers[name] = fn; },
-    update(patch) { Object.assign(state, patch); schedule(); },
+    update(patch) {
+      Object.assign(state, patch);
+      if ('front' in patch || 'day' in patch || 'showFront' in patch) updateControl();
+      schedule();
+    },
     redraw: schedule,
     zoomLevel: () => T.k,
     setBorders(v) { showBorders = v; base.select('.border').attr('display', v ? null : 'none'); },

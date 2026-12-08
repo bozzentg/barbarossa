@@ -336,6 +336,25 @@ while day <= date(1945, 5, 8):
 frontlines = [dict(date=dt, segments=[[list(p) for p in seg] for seg in segs], precision="schematic",
                    note="Skjematisk – må verifiseres mot OKH Lagekarten", note_en=EN.FRONTLINE_NOTE, source="barch-rh2-lagekarten")
               for dt, segs in geo.FRONTLINES]
+# kontrollerte områder (lommer, brohoder, halvøyer) per nøkkeldato
+_fdates = [f["date"] for f in frontlines]
+assert set(geo.FRONT_AREAS) <= set(_fdates), f"områder for ukjent nøkkeldato: {set(geo.FRONT_AREAS) - set(_fdates)}"
+for i, f in enumerate(frontlines):
+    nxt = _fdates[i + 1] if i + 1 < len(_fdates) else "1945-05-09"
+    areas = []
+    for a in geo.FRONT_AREAS.get(f["date"], []):
+        assert a["side"] in ("axis", "su"), a
+        ring = [list(p) for p in a["coords"]]
+        if ring[0] != ring[-1]:
+            ring.append(list(ring[0]))
+        assert len(ring) >= 4, a["name"]
+        for lon, lat in ring:
+            assert 10 <= lon <= 50 and 40 <= lat <= 71, (a["name"], lon, lat)
+        for k in ("from", "until"):
+            if k in a:
+                assert f["date"] <= a[k] < nxt, f"{a['name']}: {k}={a[k]} utenfor {f['date']}–{nxt}"
+        areas.append({k: v for k, v in dict(a, coords=ring).items()})
+    f["areas"] = areas
 cities = [dict(name=n, name_en=EN.CITIES.get(n, n), alt=a, lon=lo, lat=la, rank=r) for n, a, lo, la, r in geo.CITIES]
 
 # ---------------------------------------------------------------- engelsk (standardspråk i appen)
@@ -463,7 +482,7 @@ for s_ in SOURCES:
     assert not s_.get("note") or s_["note_en"], ("source note", s_["id"])
 
 seed = dict(
-    meta=dict(name="Barbarossa – østfronten dag for dag", name_en="Barbarossa – the Eastern Front day by day", version="0.5.0", period=dict(start=D0, end="1945-05-08"),
+    meta=dict(name="Barbarossa – østfronten dag for dag", name_en="Barbarossa – the Eastern Front day by day", version="0.5.1", period=dict(start=D0, end="1945-05-08"),
               perspective="Tysk side (inkl. aksemaktenes armeer på armé-nivå)",
               coverage=[
                   dict(level="army_group", from_="1941-06-22", to="1945-05-08", note="Navnehistorikk og sjefer"),

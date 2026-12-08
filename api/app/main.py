@@ -33,7 +33,7 @@ async def lifespan(_app):
     db.close()
 
 
-app = FastAPI(title="Barbarossa API", version="0.5.0", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
+app = FastAPI(title="Barbarossa API", version="0.5.1", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
               description="Østfronten 1941–45 dag for dag: tidsavhengig slagorden, posisjoner, hendelser og kilder.")
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("CORS_ORIGINS", "*").split(","), allow_methods=["GET", "POST"],
@@ -130,13 +130,13 @@ def state(date_: str = Query(..., alias="date")):
 def frontline(date_: str = Query(..., alias="date")):
     day = parse_day(date_)
     with db.conn() as c:
-        lines = c.execute("SELECT day, segments, precision, note, note_en FROM frontline ORDER BY day").fetchall()
+        lines = c.execute("SELECT day, segments, precision, note, note_en, areas FROM frontline ORDER BY day").fetchall()
     pair = frontline_pair(day, lines)
     out = {"t": pair["t"]}
     for k in ("prev", "next"):
         ln = pair[k]
         out[k] = dict(date=ln["day"].isoformat(), segments=ln["segments"], precision=ln["precision"], note=ln["note"],
-                      note_en=ln["note_en"]) if ln else None
+                      note_en=ln["note_en"], areas=ln["areas"]) if ln else None
     return out
 
 

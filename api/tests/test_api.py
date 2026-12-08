@@ -161,3 +161,12 @@ def test_stats(client):
     q = [r for r in s["front_losses"] if r["side"] == "su" and r["kind"] == "irrecoverable"]
     assert q[0]["from"] == "1941-06-22" and q[0]["to"] == "1941-09-30" and q[0]["value"] == 2_129_677 and len(q) == 16
     assert {x["id"] for x in s["sources"]} >= {"glantz-house-table-c", "bse-gpw", "wiki-soviet-casualties"}
+
+
+@needs_db
+def test_frontline_areas(client):
+    f = client.get("/api/frontline", params={"date": "1945-03-01"}).json()
+    names = {a["name_en"] for a in f["prev"]["areas"]}
+    assert {"Courland", "Festung Breslau", "Samland and Königsberg"} <= names
+    assert all(a["side"] in ("axis", "su") and a["coords"][0] == a["coords"][-1] for a in f["prev"]["areas"])
+    assert client.get("/api/frontline", params={"date": "1941-06-22"}).json()["prev"]["areas"] == []

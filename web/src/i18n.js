@@ -90,7 +90,7 @@ const DICT = {
     tplBtn: 'Show typical structure (KStN template)', tplMark: 'template', lowMark: 'uncertain',
     noHits: 'No matches on this date.', noUnits: 'No units recorded on this date.',
     // legend
-    lgArmy: 'Army', lgPzCorps: 'Panzer corps', lgInfDiv: 'Inf. division', lgRoDiv: 'Romanian division', lgFront: 'Front line (schematic)',
+    lgArmy: 'Army', lgPzCorps: 'Panzer corps', lgInfDiv: 'Inf. division', lgRoDiv: 'Romanian division', lgFront: 'Front line (schematic)', lgCtrl: 'Held by Germany and its allies (schematic)',
     lgSovAtt: 'Soviet attack · ', lgBlue: 'blue = German', lgPocket: 'Pocket / siege', lgItal: 'Italic/pale', lgDerived: '= derived placement',
     // about
     about: 'About the data',
@@ -199,7 +199,7 @@ const DICT = {
     frontInterp: (a, b) => `Frontlinje (skjematisk), interpolert mellom ${a} og ${b}`, frontAt: (a) => `Frontlinje (skjematisk) per ${a}`,
     tplBtn: 'Vis typisk struktur (KStN-mal)', tplMark: 'mal', lowMark: 'usikker',
     noHits: 'Ingen treff denne datoen.', noUnits: 'Ingen registrerte avdelinger denne datoen.',
-    lgArmy: 'Armé', lgPzCorps: 'Panserkorps', lgInfDiv: 'Inf.-divisjon', lgRoDiv: 'Rumensk divisjon', lgFront: 'Frontlinje (skjematisk)',
+    lgArmy: 'Armé', lgPzCorps: 'Panserkorps', lgInfDiv: 'Inf.-divisjon', lgRoDiv: 'Rumensk divisjon', lgFront: 'Frontlinje (skjematisk)', lgCtrl: 'Holdt av Tyskland og de allierte (skjematisk)',
     lgSovAtt: 'Sovjetisk angrep · ', lgBlue: 'blå = tysk', lgPocket: 'Lomme / beleiring', lgItal: 'Kursiv/blek', lgDerived: '= avledet plassering',
     about: 'Om dataene',
     aboutIntro: 'Kartet er en tidsavhengig database over østfronten 22.06.1941–08.05.1945, sett fra tysk side. Alt er lagret med gyldighetsperioder: navn, sjefer, hvem en avdeling var underlagt, og posisjoner. Appen beregner tilstanden for hver dag. Mellom kjente punkter interpoleres posisjoner og frontlinjer lineært.',

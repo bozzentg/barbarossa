@@ -5,6 +5,7 @@
 - [x] v0.2 – våpen og materiell per divisjon (faktiske stridsvogntall og KStN-oppsett), summert oppover.
 - [x] v0.3 – engelsk som standardspråk med norsk som valg, i grensesnitt, API og datainnhold.
 - [x] v0.4 – slag i flere nivåer: 35 trefninger, sjefer, styrker og tap med kilde per tall, og forløp dag for dag for 19 store slag.
+- [x] v0.5.1 – skravering av området Tyskland og de allierte holdt, avledet av frontlinjen, med 40 lommer, brohoder og halvøyer.
 - [x] v0.5 – statistikkvisning: personell (26 datoer), stridsvogner, kanoner og fly (7 datoer) og tap per dag for hele fronten, med verdier for valgt dag og våpentypene i databasen.
 
 ## Neste – tysk side, bredere dekning

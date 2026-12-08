@@ -123,10 +123,11 @@ def load(cur: psycopg.Cursor, data: dict, mode: str = "merge") -> dict:
     counts["events"] = len(data.get("events", []))
 
     for f in data.get("frontlines", []):
-        cur.execute("""INSERT INTO frontline (day, segments, precision, note, source_id, note_en) VALUES (%s,%s,%s,%s,%s,%s)
+        cur.execute("""INSERT INTO frontline (day, segments, precision, note, source_id, note_en, areas) VALUES (%s,%s,%s,%s,%s,%s,%s)
                        ON CONFLICT (day) DO UPDATE SET segments=EXCLUDED.segments, precision=EXCLUDED.precision,
-                       note=EXCLUDED.note, source_id=EXCLUDED.source_id, note_en=EXCLUDED.note_en""",
-                    (f["date"], Jsonb(f["segments"]), f.get("precision", "schematic"), f.get("note"), f.get("source"), f.get("note_en")))
+                       note=EXCLUDED.note, source_id=EXCLUDED.source_id, note_en=EXCLUDED.note_en, areas=EXCLUDED.areas""",
+                    (f["date"], Jsonb(f["segments"]), f.get("precision", "schematic"), f.get("note"), f.get("source"), f.get("note_en"),
+                     Jsonb(f.get("areas", []))))
     counts["frontlines"] = len(data.get("frontlines", []))
 
     if data.get("cities"):
@@ -321,7 +322,8 @@ def export(cur) -> dict:
                            commanders=[dict(side=c["side"], name=c["name"], role=c["role"], role_en=c["role_en"]) for c in cm],
                            figures=[dict(side=f["side"], kind=f["kind"], text=f["body"], text_en=f["body_en"], source=f["source_id"]) for f in fg],
                            chronology=[dict(date=iso(k["day"]), text=k["body"], text_en=k["body_en"], lon=k["lon"], lat=k["lat"]) for k in ch]))
-    frontlines = [dict(date=iso(r["day"]), segments=r["segments"], precision=r["precision"], note=r["note"], note_en=r["note_en"], source=r["source_id"])
+    frontlines = [dict(date=iso(r["day"]), segments=r["segments"], precision=r["precision"], note=r["note"], note_en=r["note_en"], source=r["source_id"],
+                       areas=r["areas"])
                   for r in cur.execute("SELECT * FROM frontline ORDER BY day")]
     cities = [dict(name=r["name"], name_en=r["name_en"], alt=r["alt"], lon=r["lon"], lat=r["lat"], rank=r["rank"])
               for r in cur.execute("SELECT * FROM city ORDER BY rank, name")]

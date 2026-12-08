@@ -4,6 +4,7 @@ FRONTLINJENE ER SKJEMATISKE (±25–60 km). De er tegnet gjennom kjente byer/elv
 hovedforløpet, og interpoleres dag for dag mellom nøkkeldatoene i appen.
 Segment 0 = nordfronten (Finland/Lappland/Nord-Norge), segment 1 = hovedfronten.
 Ekstra segmenter = isolerte lommer/brohoder (vises uten interpolasjon).
+FRONT_AREAS = hvem som holdt lommer, brohoder og halvøyer (brukes til skraveringen av området aksen holdt).
 Primærkilde for forbedring: OKH Lagekarten Ost (BArch Kart RH 2), 1:1 000 000.
 """
 
@@ -198,7 +199,7 @@ POCKET_VYAZMA = [(33.10, 55.30), (33.80, 55.50), (34.60, 55.35), (34.70, 55.00),
 POCKET_BRYANSK = [(33.40, 53.30), (34.30, 53.10), (34.40, 52.50), (33.80, 52.30), (33.30, 52.70), (33.40, 53.30)]
 PEREKOP = [(33.45, 46.30), (33.70, 46.15), (33.95, 46.05)]
 COURLAND = [(23.30, 57.05), (23.20, 56.75), (22.50, 56.60), (21.60, 56.45), (21.05, 56.35)]
-SAMLAND_1945 = [(20.00, 54.95), (20.40, 54.70), (20.55, 54.60), (20.30, 54.55), (19.95, 54.60)]
+SAMLAND_1945 = [(20.00, 54.95), (20.40, 54.78), (20.62, 54.72), (20.60, 54.62), (20.35, 54.56), (19.95, 54.60)]  # Königsberg innenfor
 HELA_DELTA_1945 = [(18.60, 54.45), (18.90, 54.35), (19.30, 54.35), (19.60, 54.40)]
 
 FRONTLINES = [
@@ -235,6 +236,72 @@ FRONTLINES = [
     ("1945-04-15", [NORTH_LYNGEN, M_1945_04_15, COURLAND, HELA_DELTA_1945]),
     ("1945-05-08", [NORTH_LYNGEN, M_1945_05_08, COURLAND, HELA_DELTA_1945]),
 ]
+
+# ------------------------------------------------------------------ kontrollerte områder
+# Appen skraverer området Tyskland og de allierte holdt. Det avledes av segment 0 og 1 (se web/src/data/control.js).
+# Lommer, brohoder og halvøyer som ikke følger av hovedlinjene står her per nøkkeldato, med side
+# «axis» (holdt av Tyskland/aksen) eller «su» (holdt av Sovjetunionen). Ringene lukkes gjennom sjøen;
+# appen viser bare landdelen. Valgfritt «from»/«until» begrenser området innenfor perioden til neste nøkkeldato.
+# Like skjematisk som frontlinjene (±10–40 km).
+CRIMEA_SEA = [(34.40, 45.95), (35.15, 45.70), (35.60, 45.55), (36.10, 45.62), (36.62, 45.32), (36.60, 44.95), (35.40, 44.85),
+              (34.20, 44.38), (33.35, 44.45), (32.40, 45.38), (33.10, 45.95)]
+CRIMEA = PEREKOP + CRIMEA_SEA
+SEVASTOPOL = [(33.53, 44.80), (33.72, 44.74), (33.85, 44.62), (33.80, 44.50), (33.65, 44.42), (33.40, 44.47), (33.42, 44.68)]
+KERCH_1942 = [(35.45, 45.42), (35.42, 45.12), (36.05, 44.98), (36.62, 45.00), (36.68, 45.42), (36.05, 45.55)]
+ODESSA_1941 = [(30.35, 46.62), (30.75, 46.75), (31.05, 46.62), (30.95, 46.40), (30.70, 46.30), (30.45, 46.38)]
+KUBAN_AREA_EARLY = KUBAN_1943_EARLY + [(37.30, 44.62), (36.60, 44.95), (36.55, 45.25), (36.75, 45.55), (37.60, 45.65), (38.35, 46.15)]
+KUBAN_AREA = KUBAN_1943 + [(37.30, 44.62), (36.60, 44.95), (36.55, 45.25), (36.75, 45.55), (37.55, 45.55)]
+COURLAND_AREA = COURLAND + [(20.70, 56.40), (20.70, 57.40), (21.70, 57.85), (22.35, 57.83), (23.00, 57.60), (23.45, 57.25)]
+SAMLAND_AREA = SAMLAND_1945 + [(19.75, 54.62), (19.75, 54.98)]
+HELA_AREA = HELA_DELTA_1945 + [(19.60, 54.55), (18.90, 54.66), (18.40, 54.86), (18.45, 54.74), (18.70, 54.58)]
+HEILIGENBEIL_1945 = [(19.65, 54.38), (19.95, 54.10), (20.45, 54.10), (20.70, 54.40), (20.40, 54.62), (19.95, 54.50)]
+BUDAPEST_1945 = [(18.85, 47.60), (19.05, 47.66), (19.25, 47.58), (19.30, 47.45), (19.10, 47.36), (18.90, 47.42)]
+POSEN_1945 = [(16.82, 52.45), (16.98, 52.47), (17.05, 52.40), (16.98, 52.34), (16.85, 52.35)]
+DANZIG_1945 = [(18.25, 54.80), (18.85, 54.62), (19.45, 54.45), (19.45, 54.20), (18.95, 54.05), (18.45, 54.15), (18.15, 54.45)]
+BRESLAU_1945 = [(16.86, 51.10), (16.90, 51.17), (17.05, 51.20), (17.17, 51.13), (17.12, 51.05), (16.95, 51.04)]
+
+
+def _a(side, ring, name, name_en, **kw):
+    return dict(side=side, coords=ring, name=name, name_en=name_en, **kw)
+
+
+FRONT_AREAS = {
+    "1941-06-30": [_a("su", POCKET_BIALYSTOK, "Lommen ved Białystok", "Białystok pocket"),
+                   _a("su", POCKET_NOVOGRUDOK, "Lommen ved Novogrudok", "Novogrudok pocket")],
+    "1941-09-01": [_a("su", ODESSA_1941, "Odessa (beleiret)", "Odessa (besieged)")],
+    "1941-09-16": [_a("su", POCKET_KIEV, "Kyiv-lommen", "Kyiv pocket"), _a("su", ODESSA_1941, "Odessa (beleiret)", "Odessa (besieged)")],
+    "1941-09-30": [_a("su", ODESSA_1941, "Odessa (beleiret)", "Odessa (besieged)")],
+    "1941-10-10": [_a("su", POCKET_VYAZMA, "Vjazma-lommen", "Vyazma pocket"), _a("su", POCKET_BRYANSK, "Brjansk-lommen", "Bryansk pocket"),
+                   _a("su", CRIMEA, "Krim", "Crimea"), _a("su", ODESSA_1941, "Odessa (beleiret)", "Odessa (besieged)", until="1941-10-16")],
+    "1941-11-15": [_a("su", SEVASTOPOL, "Sevastopol (beleiret)", "Sevastopol (besieged)")],
+    "1941-12-05": [_a("su", SEVASTOPOL, "Sevastopol (beleiret)", "Sevastopol (besieged)"),
+                   _a("su", KERCH_1942, "Kertsj-halvøya", "Kerch peninsula", **{"from": "1941-12-30"})],
+    "1942-01-31": [_a("su", SEVASTOPOL, "Sevastopol (beleiret)", "Sevastopol (besieged)"),
+                   _a("su", KERCH_1942, "Kertsj-halvøya", "Kerch peninsula", until="1942-05-19")],
+    "1942-06-27": [_a("su", SEVASTOPOL, "Sevastopol (beleiret)", "Sevastopol (besieged)", until="1942-07-04")],
+    "1942-11-23": [_a("axis", STALINGRAD_POCKET, "Stalingrad-lommen", "Stalingrad pocket")],
+    "1942-12-31": [_a("axis", STALINGRAD_POCKET, "Stalingrad-lommen", "Stalingrad pocket")],
+    "1943-01-31": [_a("axis", STALINGRAD_POCKET_LATE, "Stalingrad-lommen", "Stalingrad pocket", until="1943-02-02"),
+                   _a("axis", KUBAN_AREA_EARLY, "Kuban-brohodet", "Kuban bridgehead")],
+    "1943-02-03": [_a("axis", KUBAN_AREA_EARLY, "Kuban-brohodet", "Kuban bridgehead")],
+    "1943-03-25": [_a("axis", KUBAN_AREA, "Kuban-brohodet", "Kuban bridgehead")],
+    "1943-07-04": [_a("axis", KUBAN_AREA, "Kuban-brohodet", "Kuban bridgehead")],
+    "1943-09-30": [_a("axis", KUBAN_AREA, "Kuban-brohodet", "Kuban bridgehead", until="1943-10-09")],
+    "1943-12-31": [_a("axis", CRIMEA, "Krim (avskåret)", "Crimea (cut off)", until="1944-04-12"),
+                   _a("axis", SEVASTOPOL, "Sevastopol", "Sevastopol", **{"from": "1944-04-13"})],
+    "1944-04-30": [_a("axis", SEVASTOPOL, "Sevastopol", "Sevastopol", until="1944-05-12")],
+    "1944-12-31": [_a("axis", COURLAND_AREA, "Kurland", "Courland"),
+                   _a("axis", BUDAPEST_1945, "Budapest (beleiret)", "Budapest (besieged)", until="1945-02-13"),
+                   _a("axis", POSEN_1945, "Festung Posen", "Festung Posen", **{"from": "1945-01-25"})],
+    "1945-02-15": [_a("axis", COURLAND_AREA, "Kurland", "Courland"), _a("axis", SAMLAND_AREA, "Samland og Königsberg", "Samland and Königsberg"),
+                   _a("axis", HEILIGENBEIL_1945, "Heiligenbeil-lommen", "Heiligenbeil pocket", until="1945-03-29"),
+                   _a("axis", POSEN_1945, "Festung Posen", "Festung Posen", until="1945-02-23"),
+                   _a("axis", DANZIG_1945, "Danzig og Gotenhafen", "Danzig and Gotenhafen", until="1945-03-30"),
+                   _a("axis", BRESLAU_1945, "Festung Breslau", "Festung Breslau")],
+    "1945-04-15": [_a("axis", COURLAND_AREA, "Kurland", "Courland"), _a("axis", HELA_AREA, "Hela og Weichsel-deltaet", "Hela and the Vistula delta"),
+                   _a("axis", BRESLAU_1945, "Festung Breslau", "Festung Breslau", until="1945-05-06")],
+    "1945-05-08": [_a("axis", COURLAND_AREA, "Kurland", "Courland"), _a("axis", HELA_AREA, "Hela og Weichsel-deltaet", "Hela and the Vistula delta")],
+}
 
 # Byer: (navn, alternativt/historisk navn, lon, lat, rang 1=størst)
 CITIES = [

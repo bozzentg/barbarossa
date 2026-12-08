@@ -7,7 +7,7 @@
   --bg:light-dark(#eceee8,#0f1418);--panel:light-dark(#f8f9f6,#151b21);--ink:light-dark(#191d21,#e7eaec);
   --muted:light-dark(#596067,#98a2ab);--line:light-dark(#d3d6ce,#29313a);
   --land:light-dark(#e4e6dd,#1b2229);--water:light-dark(#bfd1dc,#0b1217);--river:light-dark(#7a9db5,#2f4c61);
-  --border:light-dark(#a9ada3,#36404a);--de:light-dark(#1f5aa6,#6ea8ef);--su:light-dark(#b3261e,#f06b5f);
+  --border:light-dark(#a9ada3,#36404a);--de:light-dark(#1f5aa6,#6ea8ef);--ctrl:light-dark(rgb(31 90 166 / .06),rgb(110 168 239 / .07));--ctrl-line:light-dark(rgb(31 90 166 / .22),rgb(110 168 239 / .26));--su:light-dark(#b3261e,#f06b5f);
   --hi:light-dark(#fff3b0,#5a4c10);--chip:light-dark(#e3e6df,#1f272f);
   /* grafer: validert palett (dataviz-validatoren) mot --panel i lys og mørk modus */
   --c-de:light-dark(#1f5aa6,#4a8be0);--c-su:light-dark(#b3261e,#e5554b);--c-al:light-dark(#00896f,#00a888)}
@@ -91,6 +91,7 @@ select,input[type=date],input[type=search]{font-size:16px;color:var(--ink);backg
 #map{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
 #map:active{cursor:grabbing}
 #map .land{fill:var(--land);stroke:none}
+#map .ctrl{fill:url(#ctrl-hatch);stroke:none;pointer-events:none}
 #map .lake{fill:var(--water)}
 #map .river{fill:none;stroke:var(--river);stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-linecap:round}
 #map .border{fill:none;stroke:var(--border);stroke-width:.8;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
@@ -233,7 +234,7 @@ dialog.about::backdrop{background:rgb(0 0 0 / .45)}
   .datebox{margin-left:0;text-align:left;order:3;width:100%}
   .maptools{top:8px;left:8px;right:8px;padding:4px 8px}.maptools .chk:nth-of-type(4){display:none}
   #map .frontlabel{display:none}
-  .actions{gap:6px}.actions .btn{font-size:14px;padding:0 9px;min-height:34px}.langsw .btn{min-width:34px}
+  .actions{gap:6px;flex-wrap:wrap}.actions .btn{font-size:14px;padding:0 9px;min-height:34px}.langsw .btn{min-width:34px}
   .panel.left{inset:0 0 0 0}
 }
 

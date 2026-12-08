@@ -17,7 +17,7 @@ Alle gyldighetsperioder er halvåpne: `[fra, til)`. `til` er første dag det **i
 | `event_figure` | `event_id`, `side`, `kind` ∈ strength, losses, `body`, `body_en`, `source_id` | Styrke og tap som tekst, med kilde **per tall**. Tekst fordi kildene ofte oppgir spenn og forbehold |
 | `event_chronology` | `event_id`, `day`, `body`, `body_en`, `lon`, `lat` | Forløp dag for dag. Punkter med sted nummereres på kartet |
 | `event_participant` | `event_id`, `unit_id`, `side`, `role` | Deltakende avdelinger |
-| `frontline` | `day`, `segments` (jsonb), `precision` | Nøkkeldatoer for frontlinjen |
+| `frontline` | `day`, `segments` (jsonb), `precision` | Nøkkeldatoer for frontlinjen. `areas` (migrering 007) angir hvem som holdt lommer, brohoder og halvøyer: `[{"side": "axis"|"su", "coords": ring, "name", "name_en", "from"?, "until"?}]` |
 | `source`, `unit_source`, `event_source` | | Kilderegister. `role` ∈ used (brukt), pointer (arkivbestand til verifisering), reference (litteratur) |
 | `city`, `dataset_meta`, `ingest_run` | | Byer, metadata (inkl. dekning) og importlogg |
 
@@ -27,6 +27,8 @@ Alle gyldighetsperioder er halvåpne: `[fra, til)`. `til` er første dag det **i
 | `strength_report`, `strength_item` | `unit_id`, `day`, `source_id`; `quantity`, `operational` | **Faktisk** beholdning på en dato (f.eks. fra Zustandsberichte). Vises som gjeldende i 30 dager |
 | `front_strength` | `day`, `side` ∈ de, axis_allies, axis, su; `category` ∈ personnel, tanks, guns, aircraft; `value`, `approx`, `source_id`, `note`/`note_en` | Samlet styrke for hele østfronten på rapporterte datoer (migrering 006). Unik per dato, side, kategori og kilde |
 | `front_losses` | `period` (daterange), `side` ∈ de, su; `kind` ∈ irrecoverable, wounded_sick, dead; `value`, `approx`, `source_id` | Tap per periode (kvartal eller år). Periodene for samme side og type kan ikke overlappe |
+
+**Området aksen holdt.** Kartet skraverer landet Tyskland og de allierte holdt på hver dag. Det avledes i `web/src/data/control.js`: sovjetisk side er nordfronten (segment 0) og hovedfronten (segment 1), koblet gjennom Østersjøen og lukket mot sør og øst. Aksens område er det tyskkontrollerte og allierte Europa minus Sverige, Sveits og sovjetisk side. `areas` legger til lommer og brohoder (Stalingrad, Kuban, Kurland, Breslau …) og trekker fra sovjetiske lommer og halvøyer (Kyiv-lommen, Krim 1941, Sevastopol, Odessa). `from`/`until` begrenser et område innenfor perioden til neste nøkkeldato. Like skjematisk som frontlinjene; Finland, Romania, Ungarn og de andre allierte er med i samme skravering.
 
 **Samlet statistikk.** `front_strength` og `front_losses` er tall for hele fronten, ikke summer av avdelingene i databasen. Sidene er `de` (tyske styrker i øst), `axis_allies` (Tysklands allierte), `axis` (Tyskland og allierte samlet, brukt for materiell der kildene ikke skiller) og `su` (Den røde armé ved fronten). Appen interpolerer lineært mellom rapporterte datoer og merker alltid om et tall er rapportert, interpolert eller et anslag i kilden (`approx`). Tap vises som gjennomsnitt per dag i perioden. Kildene bruker ulike definisjoner; merknaden per rad forklarer avvik (for eksempel at sovjetiske tall for juni 1941 bare gjelder de vestlige militærdistriktene).
 
@@ -56,7 +58,8 @@ PostGIS-migreringen legger til `geom`-kolonner (Point 4326) og visningene `gis_f
               "figures": [{"side": "axis", "kind": "strength", "text": "780 900 mann ...", "text_en": "780,900 men ...", "source": "wiki-citadel"}],
               "chronology": [{"date": "1943-07-12", "text": "...", "text_en": "...", "lon": 36.73, "lat": 51.04}]},
              {"id": "prokhorovka-1943", "kind": "engagement", "importance": 3, "parent": "kursk", "...": "..."}],
-  "frontlines": [{"date": "1941-06-22", "segments": [[[lon, lat], ...], ...], "precision": "schematic"}],
+  "frontlines": [{"date": "1941-06-22", "segments": [[[lon, lat], ...], ...], "precision": "schematic",
+                  "areas": [{"side": "axis", "coords": [[lon, lat], ...], "name": "Kurland", "name_en": "Courland", "until": "1945-05-08"}]}],
   "cities": [{"name": "Kyiv", "alt": "Kiev", "lon": 30.52, "lat": 50.45, "rank": 1}],
   "equipment_types": [{"id": "pz38t", "category": "stridsvogn", "name": "Panzer 38(t)", "caliber_mm": 37}],
   "establishments": [{"id": "kstn-id-1w-1941", "basis": "authorized", "valid_from": "1941-06-01", "valid_to": "1942-01-01",

@@ -2,7 +2,7 @@
 
 Webapplikasjon og database som viser østfronten fra Operasjon Barbarossa (22.06.1941) til Tysklands kapitulasjon (08.05.1945), i første omgang fra tysk side.
 
-- **Kart med tidslinje dag for dag.** Frontlinjer, armeer og korps vises som NATO-symboler (APP-6/MIL-STD-2525). Slag har faseskisser med piler og lommer.
+- **Kart med tidslinje dag for dag.** Frontlinjer, armeer og korps vises som NATO-symboler (APP-6/MIL-STD-2525). Området Tyskland og de allierte holdt er lett skravert i blått og følger fronten dag for dag, med lommer og brohoder som Stalingrad, Kuban og Kurland. Slag har faseskisser med piler og lommer.
 - **Drill-down i slagordenen.** Treet går fra OKH/OKW via armégruppe, armé, korps og divisjon til regiment, bataljon, kompani, tropp og lag.
 - **Tidsavhengig datamodell.** Navn, sjefer, underlagt-forhold og posisjoner har gyldighetsperioder. API-et beregner tilstanden for hver dag og interpolerer mellom kjente punkter.
 - **Våpen og materiell.** Faktisk beholdning (f.eks. stridsvogner per type) holdes adskilt fra autorisert oppsett (KStN). Alt summeres oppover i kommandokjeden.
