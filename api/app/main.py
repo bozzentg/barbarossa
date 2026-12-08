@@ -37,7 +37,7 @@ async def lifespan(_app):
     db.close()
 
 
-app = FastAPI(title="Barbarossa API", version="0.6.0", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
+app = FastAPI(title="Barbarossa API", version="0.6.1", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
               description="Østfronten 1941–45 dag for dag: tidsavhengig slagorden, posisjoner, hendelser og kilder.")
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 _cors = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]

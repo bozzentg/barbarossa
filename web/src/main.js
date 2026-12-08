@@ -23,6 +23,7 @@ import { aggregate, tankTotal } from './data/equipment.js';
 import { createStats } from './stats.js';
 import { longDate, weekday, h } from './format.js';
 import { t, L, setLang, onLang, applyStatic } from './i18n.js';
+import { APP_VERSION } from './version.js';
 
 const $ = (id) => document.getElementById(id);
 const ui = { date: $('dateLabel'), dayno: $('dayLabel'), cov: $('coverage'), detail: $('detail'), pick: $('datePick'), play: $('btnPlay'),
@@ -278,8 +279,11 @@ function bindUI() {
   // språkvalg: engelsk standard, norsk valgfritt
   for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => setLang(b.dataset.lang);
   for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => setView(b.dataset.view);
+  const showVersion = () => { const v = $('appVer'); v.textContent = 'v' + APP_VERSION; v.title = t('verTip', APP_VERSION, init.meta?.version || '–'); };
+  showVersion();
   onLang(() => {
     applyStatic();
+    showVersion();
     ui.play.setAttribute('aria-label', t(st.playing ? 'pause' : 'play'));
     $('legend').innerHTML = legendHTML();
     tl.refresh();

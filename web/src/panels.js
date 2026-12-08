@@ -1,5 +1,6 @@
 // Detaljpanel (enhet/hendelse/intro), «Om dataene» og tegnforklaring. Alle tekster går via i18n.
 import { iconSVG, markOf } from './symbols.js';
+import { APP_VERSION } from './version.js';
 import { TANK_IDS, ACTUAL_VALID_DAYS } from './data/equipment.js';
 import { diffDays } from './data/temporal.js';
 import { h, longDate, period, validPeriod, fmtN } from './format.js';
@@ -182,6 +183,7 @@ export function aboutHTML(init) {
   const groups = t('srcGroups');
   return `<div class="inner"><button class="btn close" id="aboutClose">${h(t('close'))}</button>
   <h2>${h(t('about'))}</h2>
+  <p class="note">${h(t('verAbout', APP_VERSION, init.meta?.version || '–'))}</p>
   <p>${h(t('aboutIntro'))}</p>
   <h3>${h(t('covIn', init.meta?.version || ''))}</h3>
   <table><tr><th>${h(t('thLevel'))}</th><th>${h(t('thPeriod'))}</th><th>${h(t('thContent'))}</th></tr>${cov.map((c) => `<tr><td>${h(tm('ech', c.level))}</td><td>${h(period(c.from_, c.to))}</td><td>${h(L(c, 'note'))}</td></tr>`).join('')}</table>

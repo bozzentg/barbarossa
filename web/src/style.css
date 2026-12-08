@@ -355,3 +355,7 @@ table.st td.nt{white-space:normal;color:var(--muted);min-width:16em}
 a.wlink{color:inherit;text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:2px}
 a.wlink:hover{text-decoration-color:currentColor}
 @media (max-width:900px){.eqgrid.eq2{grid-template-columns:minmax(0,1fr)}}
+/* versjonsnummer ved tittelen */
+.brandrow{display:flex;align-items:baseline;gap:8px}
+.ver{font:600 12px/1 "Barlow Semi Condensed",sans-serif;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap;cursor:default}
+h4.sub{font-size:16px;margin-top:18px}

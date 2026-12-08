@@ -310,6 +310,7 @@ for uid, row in EQ.TANKS_1941.items():
         items.append(dict(equipment="sig33sf", quantity=row[9], note="Kilde: ww2weapons"))
     strength_reports.append(dict(unit=uid, date="1941-06-22", basis="actual", source="panzerworld-1941", confidence="medium",
                                  note=EQ.TANK_GENERAL_NOTE, items=items))
+strength_reports += AS.strength_reports()  # flybeholdning per luftflåte 21.06.1941
 
 # ---------------------------------------------------------------- validering
 src_ids = {s["id"] for s in SOURCES}
@@ -492,9 +493,10 @@ for est in establishments:
 for ue in unit_establishments:
     ue["note_en"] = EN.UNIT_EST_NOTES[ue["note"]] if ue["note"] else None
 for r in strength_reports:
-    r["note_en"] = EN.TANK_GENERAL_NOTE
+    r.setdefault("note_en", EN.TANK_GENERAL_NOTE)
     for it in r["items"]:
-        it["note_en"] = _en_note(it["note"])
+        if "note_en" not in it:
+            it["note_en"] = _en_note(it["note"])
 for s_ in SOURCES:
     ti, no = EN.SOURCES.get(s_["id"], (s_.get("title_en"), s_.get("note_en")))
     s_["title_en"] = ti
@@ -502,7 +504,7 @@ for s_ in SOURCES:
     assert not s_.get("note") or s_["note_en"], ("source note", s_["id"])
 
 seed = dict(
-    meta=dict(name="Barbarossa – østfronten dag for dag", name_en="Barbarossa – the Eastern Front day by day", version="0.6.0", period=dict(start=D0, end="1945-05-08"),
+    meta=dict(name="Barbarossa – østfronten dag for dag", name_en="Barbarossa – the Eastern Front day by day", version="0.6.1", period=dict(start=D0, end="1945-05-08"),
               perspective="Tysk side (inkl. aksemaktenes armeer på armé-nivå)",
               coverage=[
                   dict(level="army_group", from_="1941-06-22", to="1945-05-08", note="Navnehistorikk og sjefer"),
@@ -514,8 +516,8 @@ seed = dict(
                   dict(level="equipment", from_="1941-06-22", to="1941-12-31", note="Faktiske stridsvogntall for 17 panserdivisjoner (22.06.1941); autorisert KStN-oppsett for infanteri- og panserdivisjoner"),
                   dict(level="battle", from_="1941-06-22", to="1945-05-08", note="Slag med trefninger under; sjefer, styrker, tap og forløp dag for dag for de store slagene"),
                   dict(level="stats", from_="1941-06-22", to="1945-05-08", note="Samlet personell på 26 datoer, materiell på 7 datoer og tap per kvartal/år for hele østfronten"),
-                  dict(level="air", from_="1941-06-22", to="1945-05-08", note="Luftflåtene i øst med sjefer (skjematisk plassert ved armégruppen de støttet); fly i øst på 5 datoer og fordeling på roller 1941 og 1945"),
-                  dict(level="armour", from_="1941-06-22", to="1945-05-08", note="Tyske stridsvogner og stormkanoner per type på 6 datoer; sovjetiske per klasse på 7 datoer; våpenkatalog med 63 nye typer og lenker"),
+                  dict(level="air", from_="1941-06-22", to="1945-05-08", note="Luftflåtene i øst med sjefer (skjematisk plassert ved armégruppen de støttet) og flybeholdning 21.06.1941; Luftwaffe i øst per type på 5 datoer og sovjetisk flyvåpen per type på 7 datoer"),
+                  dict(level="armour", from_="1941-06-22", to="1945-05-08", note="Tyske stridsvogner og stormkanoner per type på 6 datoer; sovjetiske per klasse på 7 datoer; våpenkatalog med 124 typer og lenker"),
               ]),
     sources=SOURCES,
     units=list(units.values()),

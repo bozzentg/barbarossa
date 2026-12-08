@@ -5,7 +5,8 @@
 - [x] v0.2 – våpen og materiell per divisjon (faktiske stridsvogntall og KStN-oppsett), summert oppover.
 - [x] v0.3 – engelsk som standardspråk med norsk som valg, i grensesnitt, API og datainnhold.
 - [x] v0.4 – slag i flere nivåer: 35 trefninger, sjefer, styrker og tap med kilde per tall, og forløp dag for dag for 19 store slag.
-- [x] v0.6 – stridsvogner etter type på tyske rapportdatoer (Panther, Tiger, stormkanoner, panserjagere) og sovjetisk panser per klasse; Luftwaffe med luftflåtene på kartet (fiolett, «LW») og egen statistikk mot sovjetisk flyvåpen; SS-avdelinger merket med svart ramme og «SS»; våpenkatalog med 99 typer for begge sider til 1945 med lenker til Wikipedia.
+- [x] v0.6.1 – fly per type for begge sider: Luftwaffe i øst på 5 datoer (Price) og sovjetisk flyvåpen ved fronten på 7 datoer, flybeholdning per luftflåte 21.06.1941, 25 nye flytyper i katalogen og synlig versjonsnummer.
+- [x] v0.6 – stridsvogner etter type på tyske rapportdatoer (Panther, Tiger, stormkanoner, panserjagere) og sovjetisk panser per klasse; Luftwaffe med luftflåtene på kartet (fiolett, «LW») og egen statistikk mot sovjetisk flyvåpen; SS-avdelinger merket med svart ramme og «SS»; våpenkatalog med 99 typer for begge sider (124 fra v0.6.1) til 1945 med lenker til Wikipedia.
 - [x] v0.5.2 – sikkerhetsgjennomgang før publisering på internett (CSP, rate limiting, import av som standard, herdet Docker-oppsett).
 - [x] v0.5.1 – skravering av området Tyskland og de allierte holdt, avledet av frontlinjen, med 40 lommer, brohoder og halvøyer.
 - [x] v0.5 – statistikkvisning: personell (26 datoer), stridsvogner, kanoner og fly (7 datoer) og tap per dag for hele fronten, med verdier for valgt dag og våpentypene i databasen.

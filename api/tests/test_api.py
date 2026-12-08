@@ -213,5 +213,11 @@ def test_air_force_and_catalogue(client):
     types = {t["id"]: t for t in client.get("/api/equipment/types").json()}
     assert types["tiger2"]["url"].startswith("https://") and types["tiger2"]["service_from"] == 1944 and types["is2"]["side"] == "su"
     st = client.get("/api/stats").json()["front_strength"]
-    assert any(r["side"] == "lw" and r["category"] == "aircraft" and r["date"] == "1941-06-22" and r["value"] == 2770 for r in st)
+    assert any(r["side"] == "lw" and r["category"] == "aircraft" and r["date"] == "1941-06-24" and r["value"] == 3094 for r in st)
+    assert any(r["side"] == "su" and r["category"] == "su_air_all" and r["date"] == "1945-01-01" and r["value"] == 22621 for r in st)
+    lw44 = {r["category"]: r["value"] for r in st if r["side"] == "lw" and r["date"] == "1944-05-31"}
+    assert lw44["aircraft"] == sum(v for k, v in lw44.items() if k.startswith("lw_")) == 2383
+    eq = client.get("/api/equipment", params={"date": "1941-06-24"}).json()  # flybeholdning per luftflåte 21.06.1941
+    eq = eq["units"]
+    assert eq["lf2"]["actual"]["items"]["bf109"] == 358 and eq["lf4"]["actual"]["items"]["cls_lw_kampf"] == 334
     assert any(r["side"] == "de" and r["category"] == "de_panther" and r["date"] == "1945-04-05" and r["value"] == 544 for r in st)

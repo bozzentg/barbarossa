@@ -16,15 +16,18 @@ const EQ_CHARTS = [
 const EQ_TABLE = [['de', 'sDeDoc'], ['axis', 'sAxisSov'], ['su', 'sSuEq'], ['lw', 'sLw']];
 const EQ_TCATS = [['tanks', 'cTanks'], ['guns', 'cGuns'], ['aircraft', 'cAir']];
 // flyvåpen: [side, etikett, stiplet, farge]
-const AIR = [['lw', 'sLw', false, COL.lw], ['axis', 'sAxisSov', true, COL.lw], ['su', 'sVvs', false, COL.su]];
+// flyvåpen: [side, kategori, etikett, stiplet, farge]. Heltrukket = summen av typene; stiplet = sovjetiske offisielle tall
+const AIR = [['lw', 'aircraft', 'sLw', false, COL.lw], ['axis', 'aircraft', 'sAxisSov', true, COL.lw],
+  ['su', 'su_air_all', 'sVvs', false, COL.su], ['su', 'aircraft', 'sSuOff', true, COL.su]];
 const TCOL = Array.from({ length: 8 }, (_, i) => `var(--t${i + 1})`);
 const DE_TYPES = ['de_light', 'de_pz3', 'de_pz4', 'de_panther', 'de_tiger', 'de_ag', 'de_td', 'de_other'];
 const SU_TYPES = ['su_light', 'su_medium', 'su_heavy', 'su_spg'];
-const LW_ROLES = ['lw_fighter', 'lw_ground', 'lw_bomber', 'lw_recon', 'lw_other'];
+const LW_TYPES = ['lw_fighter', 'lw_heavy', 'lw_ground', 'lw_night', 'lw_bomber', 'lw_recon', 'lw_transport', 'lw_other'];
+const SU_AIR_TYPES = ['su_air_fighter', 'su_air_ground', 'su_air_bomber', 'su_air_recon', 'su_air_other'];
 // lenke fra en kategori til et typisk våpen i katalogen
 const TYPE_LINK = { de_light: 'pz38t', de_pz3: 'pz3_50', de_pz4: 'pz4_long', de_panther: 'panther', de_tiger: 'tiger1', de_ag: 'stug3', de_td: 'hetzer',
-  de_other: 'pzbef', su_light: 't70', su_medium: 't34', su_heavy: 'is2', su_spg: 'su76', lw_fighter: 'bf109', lw_ground: 'ju87', lw_bomber: 'he111',
-  lw_other: 'ju52' };
+  de_other: 'pzbef', su_light: 't70', su_medium: 't34', su_heavy: 'is2', su_spg: 'su76', lw_fighter: 'bf109', lw_heavy: 'bf110', lw_ground: 'ju87', lw_night: 'go145',
+  lw_bomber: 'he111', lw_recon: 'fw189', lw_transport: 'ju52', su_air_fighter: 'yak9', su_air_ground: 'il2', su_air_bomber: 'pe2' };
 const LOSS = [['su:irrecoverable', 'lSuIrr', 'su', false], ['su:wounded_sick', 'lSuWs', 'su', true], ['de:dead', 'lDeDead', 'de', false]];
 const SHORT_SRC = { 'glantz-house-table-c': 'Glantz & House', 'bse-gpw': 'GSE / БСЭ', 'meltyukhov-2000': 'Meltyukhov 2000',
   'wiki-soviet-casualties': 'Krivosheev 1997', 'wiki-german-casualties': 'Overmans', 'murray-1983': 'Murray 1983',
@@ -199,7 +202,7 @@ export function createStats(root, { onDate }) {
     charts = [];
     if (!data) { root.innerHTML = `<div class="st-inner"><p class="note">${h(t('stLoading'))}</p></div>`; return; }
     const tb = tables();
-    const deRows = groups('de', DE_TYPES), suRows = groups('su', SU_TYPES), lwRows = groups('lw', LW_ROLES);
+    const deRows = groups('de', DE_TYPES), suRows = groups('su', SU_TYPES), lwRows = groups('lw', LW_TYPES), vvsRows = groups('su', SU_AIR_TYPES);
     const tbl = (html) => `<details class="tbl"><summary>${h(t('showTable'))}</summary><div class="tblwrap">${html}</div></details>`;
     root.innerHTML = `<div class="st-inner">
       <header class="st-head"><h2 id="statsTitle">${h(t('stTitle'))}</h2><p class="st-date" id="stDate"></p><p class="cap">${h(t('stIntro'))}</p></header>
@@ -216,7 +219,9 @@ export function createStats(root, { onDate }) {
       <section class="card air"><h3><svg class="airic" width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M10 1l1.6 5.2L19 8.6v1.6l-7.4-1.3-.6 4 2.2 1.6V16L10 15l-3.2 1v-1.5L9 12.9l-.6-4L1 10.2V8.6l7.4-2.4z" fill="currentColor"/></svg>${h(t('cAirTitle'))}</h3>
         <p class="cap">${h(t('cAirCap'))}</p>
         <div class="now lg" id="now-air"></div><div id="chAir"></div>
-        <h4>${h(t('cAirRoles'))}</h4><p class="cap">${h(t('cAirRolesCap'))}</p>${stackHTML('stkLw', lwRows, LW_ROLES)}${tbl(stackTable(lwRows, LW_ROLES))}</section>
+        <h4 class="sub">${h(t('cAirTypes'))}</h4><p class="cap">${h(t('cAirTypesCap'))}</p>
+        <div class="eqgrid eq2"><div class="eqc"><h4>${h(t('cAirLw'))}</h4>${stackHTML('stkLw', lwRows, LW_TYPES)}${tbl(stackTable(lwRows, LW_TYPES))}</div>
+          <div class="eqc"><h4>${h(t('cAirSu'))}</h4>${stackHTML('stkVvs', vvsRows, SU_AIR_TYPES)}${tbl(stackTable(vvsRows, SU_AIR_TYPES))}</div></div></section>
       <section class="card"><h3>${h(t('cLoss'))}</h3><p class="cap">${h(t('cLossCap'))}</p>
         <div class="now lg" id="now-loss"></div><div id="chLoss"></div><p class="note">${h(t('lossDef'))}</p>${tbl(tb.loss)}</section>
       <section class="card" id="stWeap"></section>
@@ -228,7 +233,7 @@ export function createStats(root, { onDate }) {
     for (const [c, k, ser] of EQ_CHARTS) charts.push(createChart($('ch-' + c), { kind: 'line', cat: c, height: 200, onDate, title: () => t(k),
       series: ser.map(([s, kk, dash]) => ({ color: COL[s], dash, label: t(kk), points: S.strength[c]?.[s] || [] })) }));
     charts.push(createChart($('chAir'), { kind: 'line', cat: 'aircraft', height: 220, onDate, title: () => t('cAirTitle'),
-      series: AIR.map(([s, k, dash, c]) => ({ color: c, dash, label: t(k), points: S.strength.aircraft?.[s] || [] })) }));
+      series: AIR.map(([s, cat, k, dash, c]) => ({ color: c, dash, label: t(k), points: S.strength[cat]?.[s] || [] })) }));
     for (const el of root.querySelectorAll('.stack')) wireStack(el);
     renderCatalog();
     charts.push(createChart($('chLoss'), { kind: 'step', cat: 'loss', height: 230, onDate, title: () => t('cLoss'),
@@ -256,8 +261,8 @@ export function createStats(root, { onDate }) {
     const nowSpan = (pts, color, dash, cat) => { const r = valueAt(pts, day);
       return `<span title="${h(modeText(r, pts))}">${sw(color, dash)}<b>${h(fmtVal(r, cat))}</b> <small>${h(r ? (r.mode === 'reported' ? t('lgRep') : t('lgInt')) : '–')}</small></span>`; };
     for (const [c, , ser] of EQ_CHARTS) $('now-' + c).innerHTML = ser.map(([s, , dash]) => nowSpan(S.strength[c]?.[s] || [], COL[s], dash, c)).join('');
-    const A = S.strength.aircraft || {}, lw = valueAt(A.lw, day), vvs = valueAt(A.su, day);
-    $('now-air').innerHTML = AIR.map(([s, k, dash, c]) => nowSpan(A[s] || [], c, dash, 'aircraft').replace('<b>', `${h(t(k))}: <b>`)).join('') +
+    const A = S.strength.aircraft || {}, lw = valueAt(A.lw, day), vvs = valueAt(S.strength.su_air_all?.su, day) || valueAt(A.su, day);
+    $('now-air').innerHTML = AIR.map(([s, cat, k, dash, c]) => nowSpan(S.strength[cat]?.[s] || [], c, dash, 'aircraft').replace('<b>', `${h(t(k))}: <b>`)).join('') +
       (lw && vvs ? `<span><small>${h(t('airRatio', fmtN(Math.round((vvs.value / lw.value) * 10) / 10)))}</small></span>` : '');
     for (const el of root.querySelectorAll('.stack')) {  // nærmeste rapport på eller før valgt dag
       let cur = null;
@@ -292,7 +297,8 @@ export function createStats(root, { onDate }) {
   }
 
   // ---------- våpenkatalog
-  const catTypes = () => Object.values(T).filter((ty) => ty.id !== 'personnel' && ty.category);
+  // klassetyper (cls_…) brukes bare i styrkeoppgaver som ikke skiller på flytype
+  const catTypes = () => Object.values(T).filter((ty) => ty.id !== 'personnel' && !ty.id.startsWith('cls_') && ty.category);
   function renderCatalog() {
     const el = root.querySelector('#stCat'); if (!el) return;
     const kinds = [...new Set(catTypes().map((ty) => ty.category))].sort((a, b) => CAT_ORDER.indexOf(a) - CAT_ORDER.indexOf(b));
