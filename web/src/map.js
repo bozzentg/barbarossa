@@ -5,7 +5,8 @@ import { zoom as d3zoom, zoomIdentity } from 'd3-zoom';
 import { feature, mesh } from 'topojson-client';
 import { symbolDef } from './symbols.js';
 import { echRank } from './data/temporal.js';
-import { h, longDate, STATUS_NO, MODE_NO } from './format.js';
+import { h, longDate } from './format.js';
+import { t, tm, L, evName } from './i18n.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const BOUNDS = { type: 'MultiPoint', coordinates: [[15, 44.2], [45, 44.2], [36, 60.5], [17, 58]] };
@@ -67,7 +68,7 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
     fg.innerHTML = s;
     frontLabel.setAttribute('y', H - 10);
     frontLabel.setAttribute('x', W - 12); frontLabel.setAttribute('text-anchor', 'end');
-    frontLabel.textContent = f.t > 0 ? `Frontlinje (skjematisk), interpolert mellom ${longDate(f.date)} og ${longDate(f.nextDate)}` : `Frontlinje (skjematisk) per ${longDate(f.date)}`;
+    frontLabel.textContent = f.t > 0 ? t('frontInterp', longDate(f.date), longDate(f.nextDate)) : t('frontAt', longDate(f.date));
   }
 
   function drawEventGfx() {
@@ -87,7 +88,7 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
       if ((c.rank === 2 && k < 1.5) || (c.rank === 3 && k < 2.6)) continue;
       const [x, y] = P(c.lon, c.lat);
       if (x < -50 || y < -20 || x > W + 50 || y > H + 20) continue;
-      s += `<g class="city r${c.rank}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="${c.rank === 1 ? 3.2 : 2.4}"/><text x="5" y="-4">${h(c.name)}</text></g>`;
+      s += `<g class="city r${c.rank}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="${c.rank === 1 ? 3.2 : 2.4}"/><text x="5" y="-4">${h(L(c, 'name'))}</text></g>`;
     }
     cityg.innerHTML = s;
   }
@@ -103,7 +104,7 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
       g.setAttribute('class', 'ev' + (state.selEvent === e.id ? ' sel' : ''));
       g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`);
       const r = e.importance === 1 ? 9 : 7;
-      g.innerHTML = `<path d="${burst(r)}"/>` + (e.importance === 1 || T.k > 2 || state.selEvent === e.id ? `<text x="${r + 4}" y="4">${h(e.name_no)}</text>` : '');
+      g.innerHTML = `<path d="${burst(r)}"/>` + (e.importance === 1 || T.k > 2 || state.selEvent === e.id ? `<text x="${r + 4}" y="4">${h(evName(e))}</text>` : '');
       g.addEventListener('click', (ev) => { ev.stopPropagation(); handlers.event(e.id); });
       frag.appendChild(g);
     }
@@ -146,8 +147,8 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
   }
 
   function showTip(ev, u) {
-    tipEl.innerHTML = `<b>${h(u.name)}</b>${u.commander ? h(u.commander) + '<br>' : ''}${h(STATUS_NO[u.p.status] || '')} · ${h(MODE_NO[u.p.mode] || '')}` +
-      (u.tanks ? `<br>Stridsvogner: ${h(u.tanks)} (per ${h(longDate(u.tanksDate))})` : '');
+    tipEl.innerHTML = `<b>${h(u.name)}</b>${u.commander ? h(u.commander) + '<br>' : ''}${h(tm('status', u.p.status))} · ${h(tm('mode', u.p.mode))}` +
+      (u.tanks ? `<br>${h(t('tipTanks', u.tanks, longDate(u.tanksDate)))}` : '');
     tipEl.hidden = false; moveTip(ev);
   }
   function moveTip(ev) {
@@ -164,6 +165,7 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
   return {
     on(name, fn) { handlers[name] = fn; },
     update(patch) { Object.assign(state, patch); schedule(); },
+    redraw: schedule,
     zoomLevel: () => T.k,
     setBorders(v) { showBorders = v; base.select('.border').attr('display', v ? null : 'none'); },
     reset() { svg.call(z.transform, zoomIdentity); },

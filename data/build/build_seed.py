@@ -17,6 +17,7 @@ import armies as AR  # noqa: E402
 import equipment as EQ  # noqa: E402
 import events as EV  # noqa: E402
 import geo  # noqa: E402
+import i18n_en as EN  # noqa: E402
 import oob_1941 as OOB  # noqa: E402
 import regiments as RG  # noqa: E402
 from sources import SOURCES as BASE_SOURCES  # noqa: E402
@@ -330,12 +331,57 @@ while day <= date(1945, 5, 8):
     day += timedelta(days=97)
 
 frontlines = [dict(date=dt, segments=[[list(p) for p in seg] for seg in segs], precision="schematic",
-                   note="Skjematisk – må verifiseres mot OKH Lagekarten", source="barch-rh2-lagekarten")
+                   note="Skjematisk – må verifiseres mot OKH Lagekarten", note_en=EN.FRONTLINE_NOTE, source="barch-rh2-lagekarten")
               for dt, segs in geo.FRONTLINES]
-cities = [dict(name=n, alt=a, lon=lo, lat=la, rank=r) for n, a, lo, la, r in geo.CITIES]
+cities = [dict(name=n, name_en=EN.CITIES.get(n, n), alt=a, lon=lo, lat=la, rank=r) for n, a, lo, la, r in geo.CITIES]
+
+# ---------------------------------------------------------------- engelsk (standardspråk i appen)
+import re as _re  # noqa: E402
+for e in events:
+    t = EN.EVENTS[e["id"]]
+    e.update(name_en=t["name"], summary_en=t["summary"], description_en=t["description"], outcome_en=t["outcome"],
+             losses_en=t.get("losses"), opponent_en=t["opponent"], theatre_en=EN.THEATRE.get(e.get("theatre"), e.get("theatre")))
+    assert bool(e["losses"]) == bool(t.get("losses")), e["id"]
+    assert len(t["phases"]) == len(e["phases"]), (e["id"], len(t["phases"]), len(e["phases"]))
+    for ph, (ti, tx) in zip(e["phases"], t["phases"]):
+        ph.update(title_en=ti, text_en=tx)
+assert set(EN.EVENTS) == {e["id"] for e in events}
+for uid, (nm, sh) in EN.UNIT_NAMES.items():
+    for n in units[uid]["names"]:
+        if n["name"] != "Armee-Abteilung Hollidt":
+            n.update(name_en=nm, short_en=sh)
+for u in units.values():
+    u["fate_en"] = EN.FATES.get(u["id"]) if u.get("fate") else None
+    u["description_en"] = EN.DESCRIPTIONS.get(u["id"]) if u.get("description") else None
+    assert bool(u.get("fate")) == bool(u["fate_en"]), ("fate", u["id"])
+    assert bool(u.get("description")) == bool(u["description_en"]), ("desc", u["id"])
+for t in equipment_types:
+    t["name_en"], t["description_en"] = EN.EQUIPMENT[t["id"]]
+def _en_note(n):
+    if not n:
+        return None
+    m = _re.match(r"Brukt (\S+) \((\d+)\); (\S+) oppgir (\d+)", n)
+    if m:
+        return f"Used {m.group(1)} ({m.group(2)}); {m.group(3)} gives {m.group(4)}"
+    return EN.ITEM_NOTES.get(n, n)
+for est in establishments:
+    est["name_en"], est["note_en"] = EN.ESTABLISHMENTS[est["id"]]
+    for it in est["items"]:
+        it["note_en"] = _en_note(it["note"])
+for ue in unit_establishments:
+    ue["note_en"] = EN.UNIT_EST_NOTES[ue["note"]] if ue["note"] else None
+for r in strength_reports:
+    r["note_en"] = EN.TANK_GENERAL_NOTE
+    for it in r["items"]:
+        it["note_en"] = _en_note(it["note"])
+for s_ in SOURCES:
+    ti, no = EN.SOURCES.get(s_["id"], (None, None))
+    s_["title_en"] = ti
+    s_["note_en"] = no if s_.get("note") else None
+    assert not s_.get("note") or s_["note_en"], ("source note", s_["id"])
 
 seed = dict(
-    meta=dict(name="Barbarossa – østfronten dag for dag", version="0.2.0", period=dict(start=D0, end="1945-05-08"),
+    meta=dict(name="Barbarossa – østfronten dag for dag", name_en="Barbarossa – the Eastern Front day by day", version="0.3.0", period=dict(start=D0, end="1945-05-08"),
               perspective="Tysk side (inkl. aksemaktenes armeer på armé-nivå)",
               coverage=[
                   dict(level="army_group", from_="1941-06-22", to="1945-05-08", note="Navnehistorikk og sjefer"),
@@ -358,6 +404,9 @@ seed = dict(
     unit_establishments=unit_establishments,
     strength_reports=strength_reports,
 )
+for c in seed["meta"]["coverage"]:
+    c["note_en"] = EN.COVERAGE[c["note"]]
+seed["meta"]["languages"] = ["en", "nb"]
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps(seed, ensure_ascii=False, indent=1))
 print(f"skrev {OUT} – enheter={len(units)} tilknytninger={len(subs)} posisjoner={len(positions)} "

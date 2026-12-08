@@ -7,6 +7,7 @@ import { createTree } from './tree.js';
 import { introHTML, unitHTML, eventHTML, aboutHTML, legendHTML, equipmentHTML, aggregateHTML } from './panels.js';
 import { aggregate, tankTotal } from './data/equipment.js';
 import { longDate, weekday, h } from './format.js';
+import { t, L, setLang, onLang, applyStatic } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const ui = { date: $('dateLabel'), dayno: $('dayLabel'), cov: $('coverage'), detail: $('detail'), pick: $('datePick'), play: $('btnPlay'),
@@ -23,6 +24,7 @@ const getEvent = (id) => { if (!evCache.has(id)) evCache.set(id, P.event(id)); r
 const getUnit = (id) => { if (!unitCache.has(id)) unitCache.set(id, P.unit(id)); return unitCache.get(id); };
 
 async function boot() {
+  applyStatic();
   try {
     P = await createProvider();
     const [ini, basemap] = await Promise.all([P.init(), fetch('data/basemap.json').then((r) => r.json())]);
@@ -39,7 +41,7 @@ async function boot() {
     await setDay(fromHash, true);
     ui.loading.hidden = true;
   } catch (err) {
-    ui.loading.textContent = 'Kunne ikke laste data: ' + err.message;
+    ui.loading.textContent = t('loadErr') + err.message;
     console.error(err);
   }
 }
@@ -51,13 +53,14 @@ async function setDay(day, force = false) {
   st.day = day;
   const id = ++st.reqId;
   ui.date.textContent = longDate(day);
-  ui.dayno.textContent = `${weekday(day)} · dag ${diffDays(day, START) + 1} av ${TOTAL_DAYS}`;
+  ui.dayno.textContent = t('dayOf', weekday(day), diffDays(day, START) + 1, TOTAL_DAYS);
   ui.pick.value = day;
   tl.set(day, st.event);
   try { history.replaceState(null, '', '#' + day); } catch { /* sandbox */ }
   const [state, pair] = await Promise.all([P.state(day), P.frontline(day)]);
   if (id !== st.reqId) return; // utdatert svar
-  st.units = state.units.map((u) => ({ ...u }));
+  // navn på valgt språk; originalnavnet beholdes for søk
+  st.units = state.units.map((u) => ({ ...u, name_orig: u.name, name: L(u, 'name') || u.name, short: L(u, 'short') || u.short }));
   const { byId, kids } = derivePositions(st.units);
   st.byId = byId; st.kids = kids;
   for (const u of st.units) { const a = st.equip[u.id]?.actual; if (a) { u.tanks = tankTotal(a.items); u.tanksDate = a.date; } }
@@ -101,24 +104,22 @@ async function eventGraphics(day) {
 }
 
 function renderCoverage() {
-  const levels = [['army', 'Armé'], ['corps', 'Korps'], ['division', 'Divisjon'], ['regiment', 'Regiment'], ['company', 'Kompani']];
-  ui.cov.innerHTML = levels.map(([e, t]) => {
+  const lv = t('covLevels');
+  ui.cov.innerHTML = Object.entries(lv).map(([e, label]) => {
     const list = st.units.filter((u) => u.echelon === e);
     const own = list.filter((u) => u.pos).length;
     const cls = own ? 'on' : list.length ? 'part' : '';
-    return `<span class="chip ${cls}" title="${list.length} aktive, ${own} med egen posisjon">${h(t)}</span>`;
+    return `<span class="chip ${cls}" title="${h(t('covChip', list.length, own))}">${h(label)}</span>`;
   }).join('');
 }
 
 function coverageLines() {
-  const names = { army_group: 'Armégrupper', army: 'Armeer', corps: 'Korps', division: 'Divisjoner', brigade: 'Brigader', regiment: 'Regimenter',
-    battalion: 'Bataljoner', company: 'Kompanier', platoon: 'Tropper', squad: 'Lag' };
-  return Object.entries(names).map(([e, t]) => {
+  return Object.entries(t('covNames')).map(([e, label]) => {
     const list = st.units.filter((u) => u.echelon === e);
     if (!list.length) return null;
     const own = list.filter((u) => u.pos).length, tpl = list.filter((u) => u.template).length;
-    return `${t}: ${list.length} registrert` + (own ? `, ${own} med egen posisjon` : ', plassering avledet') + (tpl ? ` (${tpl} mal)` : '');
-  }).filter(Boolean).concat(st.units.some((u) => u.echelon === 'division') ? [] : ['Divisjonsnivået er ikke kartlagt for denne datoen ennå (se «Om dataene»).']);
+    return t('covLine', label, list.length, own, tpl);
+  }).filter(Boolean).concat(st.units.some((u) => u.echelon === 'division') ? [] : [t('covNoDiv')]);
 }
 
 let detailToken = 0;
@@ -175,7 +176,7 @@ let raf = 0, last = 0, acc = 0;
 function togglePlay(force) {
   st.playing = force ?? !st.playing;
   ui.play.textContent = st.playing ? '❚❚' : '▶';
-  ui.play.setAttribute('aria-label', st.playing ? 'Pause' : 'Spill av');
+  ui.play.setAttribute('aria-label', t(st.playing ? 'pause' : 'play'));
   if (st.playing) {
     if (st.day >= END) setDay(START);
     last = performance.now(); acc = 0;
@@ -205,7 +206,18 @@ function bindUI() {
   $('btnTree').onclick = () => ui.left.classList.toggle('open');
   $('btnTreeClose').onclick = () => ui.left.classList.remove('open');
   const about = $('about');
-  $('btnAbout').onclick = () => { about.innerHTML = aboutHTML(init); about.showModal(); $('aboutClose').onclick = () => about.close(); };
+  const renderAbout = () => { about.innerHTML = aboutHTML(init); $('aboutClose').onclick = () => about.close(); };
+  $('btnAbout').onclick = () => { renderAbout(); about.showModal(); };
+  // språkvalg: engelsk standard, norsk valgfritt
+  for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => setLang(b.dataset.lang);
+  onLang(() => {
+    applyStatic();
+    ui.play.setAttribute('aria-label', t(st.playing ? 'pause' : 'play'));
+    $('legend').innerHTML = legendHTML();
+    tl.refresh();
+    if (about.open) renderAbout();
+    setDay(st.day, true).then(() => { if (st.playing) slowUpdates(); });
+  });
   ui.detail.addEventListener('click', (ev) => {
     const u = ev.target.closest('[data-unit]'); if (u) return selectUnit(u.dataset.unit);
     const e = ev.target.closest('[data-event]'); if (e) return selectEvent(e.dataset.event);

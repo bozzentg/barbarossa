@@ -7,6 +7,9 @@ Webapplikasjon og database som viser østfronten fra Operasjon Barbarossa (22.06
 - **Tidsavhengig datamodell.** Navn, sjefer, underlagt-forhold og posisjoner har gyldighetsperioder. API-et beregner tilstanden for hver dag og interpolerer mellom kjente punkter.
 - **Våpen og materiell.** Faktisk beholdning (f.eks. stridsvogner per type) holdes adskilt fra autorisert oppsett (KStN). Alt summeres oppover i kommandokjeden.
 - **Kildesporing.** Alle data har sikkerhetsgrad, presisjon og kildehenvisning, med et register over arkivbestander i Tyskland, Østerrike, Romania, USA og Russland.
+- **Engelsk og norsk.** Engelsk er standardspråk; norsk velges med EN/NO-knappen øverst til høyre (huskes i nettleseren, eller `?lang=nb` i adressen). Tyske avdelingsnavn er originalnavn og vises likt på begge språk.
+
+> **English:** A web app and database showing the Eastern Front day by day from Operation Barbarossa (22 June 1941) to Germany's surrender (8 May 1945), from the German side. Timeline map with NATO symbols, battles with phase sketches, a drill-down order of battle from army group to squad, and each division's weapons and tanks (actual holdings kept separate from authorized KStN establishments). The interface and all data texts are in English by default, with Norwegian as an option. The documentation in this repository is in Norwegian.
 
 ## Hurtigstart (Docker)
 
@@ -48,15 +51,15 @@ Webappen finner selv ut om API-et er tilgjengelig. Hvis ikke, bruker den `data/s
 
 ```
 api/            FastAPI, loader (JSON/CSV/GeoJSON), CLI, tester
-db/migrations/  001_core.sql (PostgreSQL), 002_postgis.sql (romlige kolonner + GIS-visninger)
-data/build/     Kildemoduler: slagorden, armeer, hendelser, frontlinjer, kilder (Python)
+db/migrations/  001_core.sql (PostgreSQL), 002_postgis.sql (romlige kolonner + GIS-visninger), 003_equipment.sql (materiell), 004_i18n.sql (engelske tekstfelt)
+data/build/     Kildemoduler: slagorden, armeer, hendelser, frontlinjer, kilder, materiell, engelske oversettelser (i18n_en.py)
 data/seed/      Kanonisk datasett (bygges med data/build/build_seed.py)
-web/            Vite-app: kart (d3-geo), symboler (milsymbol), tidslinje, slagorden, paneler
+web/            Vite-app: kart (d3-geo), symboler (milsymbol), tidslinje, slagorden, paneler, språk (src/i18n.js)
 infra/nginx/    Reverse proxy for web + /api
 docs/           Arkitektur, datamodell, kilder, import, veikart
 ```
 
-## Datastatus (v0.1.0)
+## Datastatus (v0.3.0)
 
 | Nivå | Dekning |
 |---|---|
@@ -68,6 +71,7 @@ docs/           Arkitektur, datamodell, kilder, import, veikart
 | Hendelser | 59 slag og operasjoner 1941–45 med beskrivelse, utfall og deltakere; 42 faseskisser fordelt på 28 av dem |
 | Frontlinjer | 32 nøkkeldatoer, skjematiske og interpolert dag for dag |
 | Våpen og materiell | **Faktisk:** stridsvogner etter type, panserbiler og selvdrevet skyts for 17 panserdivisjoner 22.06.1941. **Autorisert (KStN):** personell, artilleri, infanteriskyts, panservern, bombekastere, MG, kjøretøy og hestespann for infanteri- og panserdivisjoner, med avvik per divisjon. Summeres automatisk for korps, armeer og armégrupper |
+| Språk | Alle tekster i grensesnittet og datainnholdet (slag, faser, skjebner, materiell, kilder, bynavn) finnes på engelsk og norsk |
 
 Neste trinn er beskrevet i [docs/VEIKART.md](docs/VEIKART.md). Arbeidsflyten for å fylle databasen fra arkivene står i [docs/IMPORT.md](docs/IMPORT.md) og [docs/KILDER.md](docs/KILDER.md).
 

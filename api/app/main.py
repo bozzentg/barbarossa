@@ -33,7 +33,7 @@ async def lifespan(_app):
     db.close()
 
 
-app = FastAPI(title="Barbarossa API", version="0.1.0", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
+app = FastAPI(title="Barbarossa API", version="0.3.0", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
               description="Østfronten 1941–45 dag for dag: tidsavhengig slagorden, posisjoner, hendelser og kilder.")
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("CORS_ORIGINS", "*").split(","), allow_methods=["GET", "POST"],
@@ -84,7 +84,7 @@ def meta():
 # ------------------------------------------------------------------ tilstand for én dag
 STATE_SQL = """
 WITH active AS (
-    SELECT u.id, u.nation, u.branch, u.echelon, u.unit_type, u.confidence, u.is_template, n.name, n.short_name
+    SELECT u.id, u.nation, u.branch, u.echelon, u.unit_type, u.confidence, u.is_template, n.name, n.short_name, n.name_en, n.short_en
     FROM unit u JOIN unit_name n ON n.unit_id = u.id AND n.valid @> %(day)s::date
 ),
 par AS (SELECT unit_id, parent_id, confidence FROM subordination WHERE valid @> %(day)s::date),
@@ -110,14 +110,15 @@ def state(date_: str = Query(..., alias="date")):
     with db.conn() as c:
         rows = c.execute(STATE_SQL, {"day": day}).fetchall()
         active_parent = {r["id"] for r in rows}
-        events = c.execute("""SELECT id, name_no, kind, importance, start_day, end_day, lon, lat FROM event
+        events = c.execute("""SELECT id, name_no, name_en, kind, importance, start_day, end_day, lon, lat FROM event
                               WHERE start_day <= %s AND end_day >= %s ORDER BY importance, start_day""", (day, day)).fetchall()
     units = []
     for r in rows:
         prev = dict(day=r["p_day"], lon=r["p_lon"], lat=r["p_lat"], status=r["p_status"], precision=r["p_precision"],
                     hold_days=r["p_hold"]) if r["p_day"] else None
         nxt = dict(day=r["n_day"], lon=r["n_lon"], lat=r["n_lat"]) if r["n_day"] else None
-        units.append(dict(id=r["id"], name=r["name"], short=r["short_name"], echelon=r["echelon"], type=r["unit_type"],
+        units.append(dict(id=r["id"], name=r["name"], short=r["short_name"], name_en=r["name_en"], short_en=r["short_en"],
+                          echelon=r["echelon"], type=r["unit_type"],
                           nation=r["nation"], branch=r["branch"], confidence=r["confidence"], template=r["is_template"],
                           parent=r["parent_id"] if r["parent_id"] in active_parent else None,
                           commander=r["commander"], pos=interpolate(day, prev, nxt)))
@@ -129,12 +130,13 @@ def state(date_: str = Query(..., alias="date")):
 def frontline(date_: str = Query(..., alias="date")):
     day = parse_day(date_)
     with db.conn() as c:
-        lines = c.execute("SELECT day, segments, precision, note FROM frontline ORDER BY day").fetchall()
+        lines = c.execute("SELECT day, segments, precision, note, note_en FROM frontline ORDER BY day").fetchall()
     pair = frontline_pair(day, lines)
     out = {"t": pair["t"]}
     for k in ("prev", "next"):
         ln = pair[k]
-        out[k] = dict(date=ln["day"].isoformat(), segments=ln["segments"], precision=ln["precision"], note=ln["note"]) if ln else None
+        out[k] = dict(date=ln["day"].isoformat(), segments=ln["segments"], precision=ln["precision"], note=ln["note"],
+                      note_en=ln["note_en"]) if ln else None
     return out
 
 
@@ -145,16 +147,18 @@ def unit_detail(uid: str):
         u = c.execute("SELECT * FROM unit WHERE id=%s", (uid,)).fetchone()
         if not u:
             raise HTTPException(404, "Ukjent enhet")
-        names = c.execute("SELECT lower(valid) f, upper(valid) t, name, short_name FROM unit_name WHERE unit_id=%s ORDER BY lower(valid)", (uid,)).fetchall()
+        names = c.execute("SELECT lower(valid) f, upper(valid) t, name, short_name, name_en, short_en FROM unit_name WHERE unit_id=%s ORDER BY lower(valid)", (uid,)).fetchall()
         cmds = c.execute("SELECT lower(valid) f, upper(valid) t, name FROM unit_commander WHERE unit_id=%s ORDER BY lower(valid)", (uid,)).fetchall()
         sup = c.execute("""SELECT lower(s.valid) f, upper(s.valid) t, s.parent_id, s.confidence, s.source_id,
-                                  (SELECT n.name FROM unit_name n WHERE n.unit_id=s.parent_id AND n.valid @> lower(s.valid) LIMIT 1) parent_name
+                                  (SELECT n.name FROM unit_name n WHERE n.unit_id=s.parent_id AND n.valid @> lower(s.valid) LIMIT 1) parent_name,
+                                  (SELECT n.name_en FROM unit_name n WHERE n.unit_id=s.parent_id AND n.valid @> lower(s.valid) LIMIT 1) parent_name_en
                            FROM subordination s WHERE s.unit_id=%s ORDER BY lower(s.valid)""", (uid,)).fetchall()
         sub = c.execute("""SELECT lower(s.valid) f, upper(s.valid) t, s.unit_id,
-                                  (SELECT n.name FROM unit_name n WHERE n.unit_id=s.unit_id AND n.valid @> lower(s.valid) LIMIT 1) unit_name
+                                  (SELECT n.name FROM unit_name n WHERE n.unit_id=s.unit_id AND n.valid @> lower(s.valid) LIMIT 1) unit_name,
+                                  (SELECT n.name_en FROM unit_name n WHERE n.unit_id=s.unit_id AND n.valid @> lower(s.valid) LIMIT 1) unit_name_en
                            FROM subordination s WHERE s.parent_id=%s ORDER BY lower(s.valid), s.unit_id""", (uid,)).fetchall()
         pos = c.execute("SELECT day, lon, lat, status, precision FROM position WHERE unit_id=%s ORDER BY day", (uid,)).fetchall()
-        evs = c.execute("""SELECT e.id, e.name_no, e.start_day, e.end_day, e.importance FROM event e
+        evs = c.execute("""SELECT e.id, e.name_no, e.name_en, e.start_day, e.end_day, e.importance FROM event e
                            JOIN event_participant p ON p.event_id=e.id WHERE p.unit_id=%s ORDER BY e.start_day""", (uid,)).fetchall()
         srcs = c.execute("""SELECT s.* FROM source s WHERE s.id IN (
                                 SELECT source_id FROM unit_source WHERE unit_id=%(u)s
@@ -168,7 +172,8 @@ def unit_detail(uid: str):
 # ------------------------------------------------------------------ hendelser
 @app.get("/api/events")
 def events(from_: str | None = Query(None, alias="from"), to: str | None = None, q: str | None = None):
-    sql = "SELECT id, kind, importance, theatre, name_no, name_de, start_day, end_day, lon, lat, summary FROM event WHERE true"
+    sql = ("SELECT id, kind, importance, theatre, theatre_en, name_no, name_en, name_de, start_day, end_day, lon, lat, summary, summary_en "
+           "FROM event WHERE true")
     args: list = []
     if from_:
         sql += " AND end_day >= %s"
@@ -177,8 +182,8 @@ def events(from_: str | None = Query(None, alias="from"), to: str | None = None,
         sql += " AND start_day <= %s"
         args.append(parse_day(to))
     if q:
-        sql += " AND (name_no ILIKE %s OR name_de ILIKE %s OR summary ILIKE %s)"
-        args += [f"%{q}%"] * 3
+        sql += " AND (name_no ILIKE %s OR name_en ILIKE %s OR name_de ILIKE %s OR summary ILIKE %s OR summary_en ILIKE %s)"
+        args += [f"%{q}%"] * 5
     with db.conn() as c:
         return c.execute(sql + " ORDER BY start_day, importance", args).fetchall()
 
@@ -189,10 +194,11 @@ def event_detail(eid: str):
         e = c.execute("SELECT * FROM event WHERE id=%s", (eid,)).fetchone()
         if not e:
             raise HTTPException(404, "Ukjent hendelse")
-        e["phases"] = c.execute("SELECT seq, day, title, body, arrows, areas FROM event_phase WHERE event_id=%s ORDER BY seq", (eid,)).fetchall()
+        e["phases"] = c.execute("SELECT seq, day, title, body, title_en, body_en, arrows, areas FROM event_phase WHERE event_id=%s ORDER BY seq", (eid,)).fetchall()
         e["participants"] = c.execute("""SELECT p.unit_id, p.side, p.role, u.echelon, u.unit_type, u.nation,
                     coalesce((SELECT n.name FROM unit_name n WHERE n.unit_id=p.unit_id AND n.valid @> %s::date LIMIT 1),
-                             (SELECT n.name FROM unit_name n WHERE n.unit_id=p.unit_id ORDER BY lower(n.valid) LIMIT 1)) AS name
+                             (SELECT n.name FROM unit_name n WHERE n.unit_id=p.unit_id ORDER BY lower(n.valid) LIMIT 1)) AS name,
+                    (SELECT n.name_en FROM unit_name n WHERE n.unit_id=p.unit_id ORDER BY lower(n.valid) LIMIT 1) AS name_en
                  FROM event_participant p JOIN unit u ON u.id=p.unit_id WHERE p.event_id=%s
                  ORDER BY array_position(ARRAY['command','army_group','army','corps','division','brigade','regiment'], u.echelon)""",
                                       (e["start_day"], eid)).fetchall()
@@ -210,7 +216,7 @@ def sources():
 @app.get("/api/cities")
 def cities():
     with db.conn() as c:
-        return c.execute("SELECT name, alt, lon, lat, rank FROM city ORDER BY rank").fetchall()
+        return c.execute("SELECT name, name_en, alt, lon, lat, rank FROM city ORDER BY rank").fetchall()
 
 
 @app.get("/api/search")
@@ -219,10 +225,10 @@ def search(q: str = Query(..., min_length=2)):
     with db.conn() as c:
         units = c.execute("""SELECT DISTINCT ON (u.id) u.id, n.name, n.short_name, u.echelon, lower(n.valid) AS valid_from, upper(n.valid) AS valid_to
                              FROM unit u JOIN unit_name n ON n.unit_id=u.id
-                             WHERE n.name ILIKE %s OR n.short_name ILIKE %s OR u.id ILIKE %s
-                             ORDER BY u.id, lower(n.valid) LIMIT 50""", (like, like, like)).fetchall()
-        evs = c.execute("SELECT id, name_no, start_day, end_day FROM event WHERE name_no ILIKE %s OR name_de ILIKE %s LIMIT 20",
-                        (like, like)).fetchall()
+                             WHERE n.name ILIKE %s OR n.short_name ILIKE %s OR n.name_en ILIKE %s OR u.id ILIKE %s
+                             ORDER BY u.id, lower(n.valid) LIMIT 50""", (like, like, like, like)).fetchall()
+        evs = c.execute("""SELECT id, name_no, name_en, start_day, end_day FROM event
+                           WHERE name_no ILIKE %s OR name_en ILIKE %s OR name_de ILIKE %s LIMIT 20""", (like, like, like)).fetchall()
     return {"units": units, "events": evs}
 
 
@@ -252,7 +258,7 @@ ACTUAL_VALID_DAYS = 30  # en faktisk beholdningsrapport vises som «gjeldende» 
 
 
 def _est_items(c, est_ids):
-    rows = c.execute("SELECT establishment_id, equipment_id, quantity, note FROM establishment_item WHERE establishment_id = ANY(%s)",
+    rows = c.execute("SELECT establishment_id, equipment_id, quantity, note, note_en FROM establishment_item WHERE establishment_id = ANY(%s)",
                      (list(est_ids),)).fetchall()
     out: dict = {}
     for r in rows:
@@ -263,7 +269,8 @@ def _est_items(c, est_ids):
 @app.get("/api/equipment/types")
 def equipment_types():
     with db.conn() as c:
-        return c.execute("SELECT id, category, name, name_de, caliber_mm::float AS caliber_mm, description, sort FROM equipment_type ORDER BY sort").fetchall()
+        return c.execute("""SELECT id, category, name, name_de, name_en, caliber_mm::float AS caliber_mm, description, description_en, sort
+                            FROM equipment_type ORDER BY sort""").fetchall()
 
 
 @app.get("/api/equipment")
@@ -282,37 +289,40 @@ def equipment(date_: str = Query(..., alias="date")):
         for r in reps:
             out.setdefault(r["unit_id"], {})["actual"] = dict(date=r["day"].isoformat(), source=r["source_id"], confidence=r["confidence"],
                                                               items=by_rep.get(r["id"], {}))
-        ues = c.execute("""SELECT ue.unit_id, ue.establishment_id, ue.confidence, ue.overrides, e.name, e.basis, e.source_id
+        ues = c.execute("""SELECT ue.unit_id, ue.establishment_id, ue.confidence, ue.overrides, e.name, e.name_en, e.basis, e.source_id
                            FROM unit_establishment ue JOIN establishment e ON e.id = ue.establishment_id
                            WHERE ue.valid @> %s::date""", (day,)).fetchall()
         est_items = _est_items(c, {u["establishment_id"] for u in ues})
         for u in ues:
             its = {i["equipment_id"]: i["quantity"] for i in est_items.get(u["establishment_id"], [])}
             its.update(u["overrides"] or {})
-            out.setdefault(u["unit_id"], {})["authorized"] = dict(establishment=u["establishment_id"], name=u["name"], basis=u["basis"],
+            out.setdefault(u["unit_id"], {})["authorized"] = dict(establishment=u["establishment_id"], name=u["name"], name_en=u["name_en"],
+                                                                  basis=u["basis"],
                                                                   source=u["source_id"], confidence=u["confidence"], items=its)
     return {"date": day.isoformat(), "valid_days": ACTUAL_VALID_DAYS, "units": out}
 
 
 def unit_equipment(c, uid: str) -> dict:
-    reps = c.execute("SELECT id, day, source_id, confidence, note FROM strength_report WHERE unit_id=%s ORDER BY day", (uid,)).fetchall()
+    reps = c.execute("SELECT id, day, source_id, confidence, note, note_en FROM strength_report WHERE unit_id=%s ORDER BY day", (uid,)).fetchall()
     for r in reps:
-        r["items"] = c.execute("SELECT equipment_id AS equipment, quantity, operational, note FROM strength_item WHERE report_id=%s",
+        r["items"] = c.execute("SELECT equipment_id AS equipment, quantity, operational, note, note_en FROM strength_item WHERE report_id=%s",
                                (r.pop("id"),)).fetchall()
         r["date"] = r.pop("day")
         r["source"] = r.pop("source_id")
     ues = c.execute("""SELECT lower(ue.valid) f, upper(ue.valid) t, ue.establishment_id, ue.confidence, ue.overrides, ue.note AS unit_note,
-                              e.name, e.basis, e.source_id, e.note
+                              ue.note_en AS unit_note_en, e.name, e.name_en, e.basis, e.source_id, e.note, e.note_en
                        FROM unit_establishment ue JOIN establishment e ON e.id = ue.establishment_id
                        WHERE ue.unit_id=%s ORDER BY lower(ue.valid)""", (uid,)).fetchall()
     est_items = _est_items(c, {u["establishment_id"] for u in ues})
     ests = []
     for u in ues:
         ov = u["overrides"] or {}
-        its = [dict(equipment=i["equipment_id"], quantity=ov.get(i["equipment_id"], i["quantity"]), base_quantity=i["quantity"], note=i["note"])
+        its = [dict(equipment=i["equipment_id"], quantity=ov.get(i["equipment_id"], i["quantity"]), base_quantity=i["quantity"], note=i["note"],
+                    note_en=i["note_en"])
                for i in est_items.get(u["establishment_id"], [])]
-        ests.append(dict(from_=u["f"], to=u["t"], establishment=u["establishment_id"], name=u["name"], basis=u["basis"],
-                         source=u["source_id"], confidence=u["confidence"], note=u["note"], unit_note=u["unit_note"], items=its))
+        ests.append(dict(from_=u["f"], to=u["t"], establishment=u["establishment_id"], name=u["name"], name_en=u["name_en"], basis=u["basis"],
+                         source=u["source_id"], confidence=u["confidence"], note=u["note"], note_en=u["note_en"], unit_note=u["unit_note"],
+                         unit_note_en=u["unit_note_en"], items=its))
     return {"reports": reps, "establishments": ests}
 
 
@@ -320,6 +330,7 @@ def unit_equipment(c, uid: str) -> dict:
 TEMPLATES = {
     "infantry_regiment_1941": {
         "note": "Typisk infanteriregiment 1941 (KStN). Ikke verifisert for den enkelte avdeling.",
+        "note_en": "Typical infantry regiment 1941 (KStN). Not verified for the individual unit.",
         "children": [
             {"suffix": "I. Bataillon", "echelon": "battalion", "children": [{"suffix": f"{k}. Kompanie", "echelon": "company"} for k in (1, 2, 3, 4)]},
             {"suffix": "II. Bataillon", "echelon": "battalion", "children": [{"suffix": f"{k}. Kompanie", "echelon": "company"} for k in (5, 6, 7, 8)]},
@@ -327,6 +338,7 @@ TEMPLATES = {
             {"suffix": "13. (IG) Kompanie", "echelon": "company"}, {"suffix": "14. (PzJg) Kompanie", "echelon": "company"}]},
     "artillery_regiment_1941": {
         "note": "Typisk artilleriregiment 1941 (3 lette + 1 tung avdeling). Ikke verifisert for den enkelte avdeling.",
+        "note_en": "Typical artillery regiment 1941 (3 light + 1 heavy battalion). Not verified for the individual unit.",
         "children": [{"suffix": f"{r}. Abteilung", "echelon": "battalion",
                       "children": [{"suffix": f"{b}. Batterie", "echelon": "company"} for b in range(i * 3 + 1, i * 3 + 4)]}
                      for i, r in enumerate(("I", "II", "III", "IV"))]},

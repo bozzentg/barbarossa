@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="nb">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Østfronten 1941–45</title>
-<meta name="claude:search" content="Interaktivt situasjonskart over østfronten fra Operasjon Barbarossa 22. juni 1941 til Tysklands kapitulasjon 8. mai 1945, sett fra tysk side. Brukeren spoler dag for dag langs en tidslinje, ser frontlinjer, armeer og korps som NATO-symboler, slag med faseskisser, og klikker seg ned i slagordenen fra armégruppe til kompani. Ligner en generalstabs Lagekarte med kildeliste og presisjonsmerking.">
+<title>Eastern Front 1941–45</title>
+<meta name="claude:search" content="Interactive situation map of the Eastern Front from Operation Barbarossa on 22 June 1941 to Germany's surrender on 8 May 1945, seen from the German side. The user scrubs day by day along a timeline and sees front lines, armies and corps as NATO symbols, battles with phase sketches, and divisions' weapons and tanks, and drills down the order of battle from army group to company. English by default with a Norwegian option. Looks like a general staff Lagekarte with a source list and precision labels.">
 <meta name="barbarossa-mode" content="%VITE_DATA_MODE%">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,76 +13,79 @@
 <body>
 <header class="top">
   <div class="brand">
-    <h1>Østfronten 1941–1945</h1>
-    <p class="sub">Tysk side · dag for dag · fra Barbarossa til kapitulasjonen</p>
+    <h1 data-i18n="brand">Eastern Front 1941–1945</h1>
+    <p class="sub" data-i18n="brandSub">German side · day by day · from Barbarossa to the surrender</p>
   </div>
   <div class="datebox" aria-live="polite">
-    <div class="date" id="dateLabel">22. juni 1941</div>
-    <div class="dayno" id="dayLabel">Dag 1 av 1417</div>
+    <div class="date" id="dateLabel">22 June 1941</div>
+    <div class="dayno" id="dayLabel">Day 1 of 1417</div>
   </div>
-  <div class="coverage" id="coverage" aria-label="Datadekning for valgt dato"></div>
+  <div class="coverage" id="coverage" data-i18n-attr="aria-label:coverageAria" aria-label="Data coverage for the selected date"></div>
   <nav class="actions">
-    <button id="btnTree" class="btn ghost narrow-only" aria-controls="left">Slagorden</button>
-    <button id="btnAbout" class="btn ghost">Om dataene</button>
+    <button id="btnTree" class="btn ghost narrow-only" aria-controls="left" data-i18n="btnTree">Order of battle</button>
+    <button id="btnAbout" class="btn ghost" data-i18n="btnAbout">About the data</button>
+    <div class="langsw" role="group" data-i18n-attr="aria-label:langLabel" aria-label="Language">
+      <button class="btn ghost small" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button><button class="btn ghost small" data-lang="nb" aria-pressed="false" lang="nb" title="Norsk">NO</button>
+    </div>
   </nav>
 </header>
 
 <main class="stage">
-  <aside class="panel left" id="left" aria-label="Slagorden">
+  <aside class="panel left" id="left" data-i18n-attr="aria-label:treeTitle" aria-label="Order of battle">
     <div class="panel-head">
-      <h2>Slagorden <button class="btn ghost small narrow-only" id="btnTreeClose" aria-label="Lukk slagorden">Lukk</button></h2>
-      <input id="search" type="search" placeholder="Søk avdeling, sjef …" autocomplete="off" aria-label="Søk i slagordenen">
+      <h2><span data-i18n="treeTitle">Order of battle</span> <button class="btn ghost small narrow-only" id="btnTreeClose" data-i18n="close" data-i18n-attr="aria-label:treeCloseAria" aria-label="Close the order of battle">Close</button></h2>
+      <input id="search" type="search" placeholder="Search unit, commander …" autocomplete="off" data-i18n-attr="placeholder:searchPh,aria-label:searchAria" aria-label="Search the order of battle">
     </div>
     <div class="tree" id="tree" role="tree"></div>
   </aside>
 
-  <section class="mapwrap" aria-label="Kart">
-    <svg id="map" role="img" aria-label="Situasjonskart"></svg>
+  <section class="mapwrap" data-i18n-attr="aria-label:mapAria" aria-label="Map">
+    <svg id="map" role="img" data-i18n-attr="aria-label:mapSvgAria" aria-label="Situation map"></svg>
     <div class="maptools">
-      <label class="sel">Vis ned til
+      <label class="sel"><span data-i18n="showTo">Show down to</span>
         <select id="echelon">
-          <option value="auto" selected>Auto (etter zoom)</option>
-          <option value="army_group">Armégruppe</option>
-          <option value="army">Armé</option>
-          <option value="corps">Korps</option>
-          <option value="division">Divisjon</option>
-          <option value="regiment">Regiment</option>
-          <option value="battalion">Bataljon</option>
-          <option value="company">Kompani</option>
-          <option value="squad">Lag</option>
+          <option value="auto" selected data-i18n="echAuto">Auto (by zoom)</option>
+          <option value="army_group" data-ech="army_group">Army group</option>
+          <option value="army" data-ech="army">Army</option>
+          <option value="corps" data-ech="corps">Corps</option>
+          <option value="division" data-ech="division">Division</option>
+          <option value="regiment" data-ech="regiment">Regiment</option>
+          <option value="battalion" data-ech="battalion">Battalion</option>
+          <option value="company" data-ech="company">Company</option>
+          <option value="squad" data-ech="squad">Squad</option>
         </select>
       </label>
-      <label class="chk"><input type="checkbox" id="optFront" checked> Frontlinje</label>
-      <label class="chk"><input type="checkbox" id="optEvents" checked> Slag</label>
-      <label class="chk"><input type="checkbox" id="optBorders"> Moderne grenser</label>
-      <button class="btn ghost small" id="btnReset" title="Vis hele fronten">Hele fronten</button>
+      <label class="chk"><input type="checkbox" id="optFront" checked> <span data-i18n="optFront">Front line</span></label>
+      <label class="chk"><input type="checkbox" id="optEvents" checked> <span data-i18n="optEvents">Battles</span></label>
+      <label class="chk"><input type="checkbox" id="optBorders"> <span data-i18n="optBorders">Modern borders</span></label>
+      <button class="btn ghost small" id="btnReset" data-i18n="reset" data-i18n-attr="title:resetTitle" title="Show the whole front">Whole front</button>
     </div>
-    <details class="legend"><summary>Tegnforklaring</summary><div id="legend"></div></details>
+    <details class="legend"><summary data-i18n="legend">Legend</summary><div id="legend"></div></details>
     <div class="tip" id="tip" hidden></div>
-    <div class="loading" id="loading">Laster kart og data …</div>
+    <div class="loading" id="loading" data-i18n="loading">Loading map and data …</div>
   </section>
 
-  <aside class="panel right" id="right" aria-label="Detaljer">
+  <aside class="panel right" id="right" data-i18n-attr="aria-label:detailsAria" aria-label="Details">
     <div id="detail" class="detail"></div>
   </aside>
 </main>
 
 <footer class="timeline" id="timeline">
   <div class="tl-controls">
-    <button class="btn icon" id="btnBack" title="Én uke tilbake (Shift+←)" aria-label="Én uke tilbake">«</button>
-    <button class="btn icon" id="btnPrev" title="Én dag tilbake (←)" aria-label="Én dag tilbake">‹</button>
-    <button class="btn play" id="btnPlay" title="Spill av (mellomrom)" aria-label="Spill av">▶</button>
-    <button class="btn icon" id="btnNext" title="Én dag fram (→)" aria-label="Én dag fram">›</button>
-    <button class="btn icon" id="btnFwd" title="Én uke fram (Shift+→)" aria-label="Én uke fram">»</button>
-    <select id="speed" aria-label="Avspillingsfart">
-      <option value="3">3 dager/s</option>
-      <option value="10" selected>10 dager/s</option>
-      <option value="30">30 dager/s</option>
-      <option value="90">90 dager/s</option>
+    <button class="btn icon" id="btnBack" data-i18n-attr="title:backKey,aria-label:back" title="One week back (Shift+←)" aria-label="One week back">«</button>
+    <button class="btn icon" id="btnPrev" data-i18n-attr="title:prevKey,aria-label:prev" title="One day back (←)" aria-label="One day back">‹</button>
+    <button class="btn play" id="btnPlay" data-i18n-attr="title:playKey" title="Play (space)" aria-label="Play">▶</button>
+    <button class="btn icon" id="btnNext" data-i18n-attr="title:nextKey,aria-label:next" title="One day forward (→)" aria-label="One day forward">›</button>
+    <button class="btn icon" id="btnFwd" data-i18n-attr="title:fwdKey,aria-label:fwd" title="One week forward (Shift+→)" aria-label="One week forward">»</button>
+    <select id="speed" data-i18n-attr="aria-label:speed" aria-label="Playback speed">
+      <option value="3" data-speed="3">3 days/s</option>
+      <option value="10" data-speed="10" selected>10 days/s</option>
+      <option value="30" data-speed="30">30 days/s</option>
+      <option value="90" data-speed="90">90 days/s</option>
     </select>
-    <input type="date" id="datePick" min="1941-06-22" max="1945-05-08" value="1941-06-22" aria-label="Velg dato">
+    <input type="date" id="datePick" min="1941-06-22" max="1945-05-08" value="1941-06-22" data-i18n-attr="aria-label:pickDate" aria-label="Choose date">
   </div>
-  <svg id="tl" class="tl-svg" role="slider" aria-label="Tidslinje" tabindex="0"></svg>
+  <svg id="tl" class="tl-svg" role="slider" data-i18n-attr="aria-label:timeline" aria-label="Timeline" tabindex="0"></svg>
 </footer>
 
 <dialog id="about" class="about"></dialog>

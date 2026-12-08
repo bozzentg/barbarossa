@@ -123,3 +123,14 @@ def test_equipment(client):
     d = client.get("/api/units/pd-3").json()["equipment"]
     assert d["reports"][0]["date"] == "1941-06-22"
     assert sum(i["quantity"] for i in d["reports"][0]["items"] if i["equipment"].startswith("pz")) == 215
+
+
+@needs_db
+def test_english_fields(client):
+    e = client.get("/api/events/stalingrad").json()
+    assert e["name_en"] == "Battle of Stalingrad" and e["phases"][2]["title_en"] == "Uranus"
+    s = {u["id"]: u for u in client.get("/api/state", params={"date": "1941-06-22"}).json()["units"]}
+    assert s["ro-a3"]["name_en"] == "Romanian 3rd Army" and s["pzgr2"]["name_en"] is None
+    assert any(c["name_en"] == "Moscow" for c in client.get("/api/cities").json())
+    t = {x["id"]: x for x in client.get("/api/equipment/types").json()}
+    assert t["lefh18"]["name_en"].startswith("10.5 cm")

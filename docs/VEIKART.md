@@ -1,6 +1,11 @@
 # Veikart
 
-## v0.2 – tysk side, bredere dekning
+## Ferdig
+- [x] v0.1 – kart, tidslinje, slagorden 22.06.1941, 59 slag, skjematiske frontlinjer, Docker-oppsett.
+- [x] v0.2 – våpen og materiell per divisjon (faktiske stridsvogntall og KStN-oppsett), summert oppover.
+- [x] v0.3 – engelsk som standardspråk med norsk som valg, i grensesnitt, API og datainnhold.
+
+## Neste – tysk side, bredere dekning
 - [ ] **Tessin-parser**: månedlig underlagt-forhold for alle korps og divisjoner 1941–45 fra Tessin og Archivportal-beskrivelsene (RH 20/21).
 - [ ] **Slagorden på nøkkeldatoer** ned til divisjon: 28.06.1942 (Blau), 19.11.1942 (Uranus), 05.07.1943 (Zitadelle), 22.06.1944 (Bagration), 12.01.1945 (Weichsel–Oder), 16.04.1945 (Berlin).
 - [ ] **Lagekarten-digitalisering**: ukentlige frontlinjer (ca. 200 kart) erstatter de skjematiske. Presisjon `approx`.
@@ -11,11 +16,11 @@
 - [ ] Stridsvognstatus per måned 1941–45 (Generalinspekteur der Panzertruppen), inkludert Sturmgeschütz-avdelinger og Tiger-bataljoner.
 - [ ] Tap og påfyll per divisjon (materiell).
 
-## v0.3 – sovjetisk side
+## v0.4 – sovjetisk side
 - [ ] Fronter og armeer (Glantz' slagordener; Boevoj sostav Sovetskoj armii) med samme tidsmodell, vist som fiendtlige symboler (rød ramme).
 - [ ] Pamjat naroda / TsAMO-kart som kilde.
 
-## v0.4 – verktøy
+## v0.5 – verktøy
 - [ ] Redigeringsgrensesnitt med innlogging og godkjenningsflyt (forslag → kontroll → publisert).
 - [ ] Versjonering og «hvem endret hva» per rad.
 - [ ] Engelsk og tysk grensesnitt.

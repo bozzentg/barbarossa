@@ -1,6 +1,7 @@
 // Tidslinje 22.06.1941–08.05.1945 med hendelser i baner og dra-bar markør.
 import { START, END, diffDays, addDays, TOTAL_DAYS } from './data/temporal.js';
 import { h, period } from './format.js';
+import { evName } from './i18n.js';
 
 export function createTimeline(svg, events, { onDate, onEvent }) {
   let W = 0, day = START, sel = null;
@@ -28,7 +29,7 @@ export function createTimeline(svg, events, { onDate, onEvent }) {
     for (const e of placed) {
       if (e.lane >= nLanes) continue;
       const x0 = x(e.start), x1 = Math.max(x(e.end), x0 + 3);
-      s += `<g class="bar i${e.importance}${sel === e.id ? ' sel' : ''}" data-id="${h(e.id)}"><title>${h(e.name_no)} (${h(period(e.start, e.end))})</title>` +
+      s += `<g class="bar i${e.importance}${sel === e.id ? ' sel' : ''}" data-id="${h(e.id)}"><title>${h(evName(e))} (${h(period(e.start, e.end))})</title>` +
         `<rect x="${x0.toFixed(1)}" y="${TOP + e.lane * LANE}" width="${(x1 - x0).toFixed(1)}" height="${LANE - 2}" rx="2"/></g>`;
     }
     const cx = x(day);
@@ -55,5 +56,6 @@ export function createTimeline(svg, events, { onDate, onEvent }) {
   new ResizeObserver(render).observe(svg);
   return {
     set(d, selected = sel) { day = d; sel = selected; render(); },
+    refresh: render,
   };
 }

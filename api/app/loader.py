@@ -30,32 +30,34 @@ def load(cur: psycopg.Cursor, data: dict, mode: str = "merge") -> dict:
         cur.execute("TRUNCATE " + ", ".join(TABLES) + " RESTART IDENTITY CASCADE")
 
     for s in data.get("sources", []):
-        cur.execute("""INSERT INTO source (id, kind, role, title, archive, signature, url, note)
-                       VALUES (%(id)s, %(kind)s, %(role)s, %(title)s, %(archive)s, %(signature)s, %(url)s, %(note)s)
+        cur.execute("""INSERT INTO source (id, kind, role, title, archive, signature, url, note, title_en, note_en)
+                       VALUES (%(id)s, %(kind)s, %(role)s, %(title)s, %(archive)s, %(signature)s, %(url)s, %(note)s, %(title_en)s, %(note_en)s)
                        ON CONFLICT (id) DO UPDATE SET kind=EXCLUDED.kind, role=EXCLUDED.role, title=EXCLUDED.title,
-                       archive=EXCLUDED.archive, signature=EXCLUDED.signature, url=EXCLUDED.url, note=EXCLUDED.note""",
-                    {k: s.get(k) for k in ("id", "kind", "role", "title", "archive", "signature", "url", "note")})
+                       archive=EXCLUDED.archive, signature=EXCLUDED.signature, url=EXCLUDED.url, note=EXCLUDED.note,
+                       title_en=EXCLUDED.title_en, note_en=EXCLUDED.note_en""",
+                    {k: s.get(k) for k in ("id", "kind", "role", "title", "archive", "signature", "url", "note", "title_en", "note_en")})
     counts["sources"] = len(data.get("sources", []))
 
     units = data.get("units", [])
     for u in units:
-        cur.execute("""INSERT INTO unit (id, nation, branch, echelon, unit_type, archive_ref, description, fate, confidence, is_template, sidc)
-                       VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+        cur.execute("""INSERT INTO unit (id, nation, branch, echelon, unit_type, archive_ref, description, fate, confidence, is_template, sidc,
+                       fate_en, description_en)
+                       VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
                        ON CONFLICT (id) DO UPDATE SET nation=EXCLUDED.nation, branch=EXCLUDED.branch, echelon=EXCLUDED.echelon,
                        unit_type=EXCLUDED.unit_type, archive_ref=EXCLUDED.archive_ref, description=EXCLUDED.description,
                        fate=EXCLUDED.fate, confidence=EXCLUDED.confidence, is_template=EXCLUDED.is_template, sidc=EXCLUDED.sidc,
-                       updated_at=now()""",
+                       fate_en=EXCLUDED.fate_en, description_en=EXCLUDED.description_en, updated_at=now()""",
                     (u["id"], u.get("nation", "DE"), u.get("branch"), u["echelon"], u.get("type", "infantry"),
                      u.get("archive_ref"), u.get("description"), u.get("fate"), u.get("confidence", "high"),
-                     bool(u.get("template")), u.get("sidc")))
+                     bool(u.get("template")), u.get("sidc"), u.get("fate_en"), u.get("description_en")))
     ids = [u["id"] for u in units]
     if ids and mode == "merge":
         for t in ("unit_name", "unit_commander", "unit_source"):
             cur.execute(f"DELETE FROM {t} WHERE unit_id = ANY(%s)", (ids,))
     for u in units:
         for n in u.get("names", []):
-            cur.execute("INSERT INTO unit_name (unit_id, valid, name, short_name) VALUES (%s,%s,%s,%s)",
-                        (u["id"], _rng(n["valid_from"], n.get("valid_to")), n["name"], n.get("short")))
+            cur.execute("INSERT INTO unit_name (unit_id, valid, name, short_name, name_en, short_en) VALUES (%s,%s,%s,%s,%s,%s)",
+                        (u["id"], _rng(n["valid_from"], n.get("valid_to")), n["name"], n.get("short"), n.get("name_en"), n.get("short_en")))
         for c in u.get("commanders", []):
             cur.execute("INSERT INTO unit_commander (unit_id, valid, name) VALUES (%s,%s,%s)",
                         (u["id"], _rng(c["valid_from"], c.get("valid_to")), c["name"]))
@@ -79,21 +81,27 @@ def load(cur: psycopg.Cursor, data: dict, mode: str = "merge") -> dict:
 
     for e in data.get("events", []):
         cur.execute("""INSERT INTO event (id, kind, importance, theatre, name_no, name_de, name_ru, start_day, end_day, lon, lat,
-                       summary, description, outcome, losses, opponent)
+                       summary, description, outcome, losses, opponent, name_en, summary_en, description_en, outcome_en, losses_en, opponent_en, theatre_en)
                        VALUES (%(id)s,%(kind)s,%(importance)s,%(theatre)s,%(name_no)s,%(name_de)s,%(name_ru)s,%(start)s,%(end)s,
-                       %(lon)s,%(lat)s,%(summary)s,%(description)s,%(outcome)s,%(losses)s,%(opponent)s)
+                       %(lon)s,%(lat)s,%(summary)s,%(description)s,%(outcome)s,%(losses)s,%(opponent)s,
+                       %(name_en)s,%(summary_en)s,%(description_en)s,%(outcome_en)s,%(losses_en)s,%(opponent_en)s,%(theatre_en)s)
                        ON CONFLICT (id) DO UPDATE SET kind=EXCLUDED.kind, importance=EXCLUDED.importance, theatre=EXCLUDED.theatre,
                        name_no=EXCLUDED.name_no, name_de=EXCLUDED.name_de, name_ru=EXCLUDED.name_ru, start_day=EXCLUDED.start_day,
                        end_day=EXCLUDED.end_day, lon=EXCLUDED.lon, lat=EXCLUDED.lat, summary=EXCLUDED.summary,
-                       description=EXCLUDED.description, outcome=EXCLUDED.outcome, losses=EXCLUDED.losses, opponent=EXCLUDED.opponent""",
+                       description=EXCLUDED.description, outcome=EXCLUDED.outcome, losses=EXCLUDED.losses, opponent=EXCLUDED.opponent,
+                       name_en=EXCLUDED.name_en, summary_en=EXCLUDED.summary_en, description_en=EXCLUDED.description_en,
+                       outcome_en=EXCLUDED.outcome_en, losses_en=EXCLUDED.losses_en, opponent_en=EXCLUDED.opponent_en, theatre_en=EXCLUDED.theatre_en""",
                     {**{k: e.get(k) for k in ("id", "kind", "theatre", "name_no", "name_de", "name_ru", "start", "end", "lon", "lat",
-                                              "summary", "description", "outcome", "losses", "opponent")},
+                                              "summary", "description", "outcome", "losses", "opponent", "name_en", "summary_en",
+                                              "description_en", "outcome_en", "losses_en", "opponent_en", "theatre_en")},
                      "importance": e.get("importance", 2)})
         for t in ("event_phase", "event_participant", "event_source"):
             cur.execute(f"DELETE FROM {t} WHERE event_id=%s", (e["id"],))
         for i, ph in enumerate(e.get("phases", [])):
-            cur.execute("INSERT INTO event_phase (event_id, seq, day, title, body, arrows, areas) VALUES (%s,%s,%s,%s,%s,%s,%s)",
-                        (e["id"], i, ph["date"], ph["title"], ph.get("text"), Jsonb(ph.get("arrows", [])), Jsonb(ph.get("areas", []))))
+            cur.execute("""INSERT INTO event_phase (event_id, seq, day, title, body, arrows, areas, title_en, body_en)
+                           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                        (e["id"], i, ph["date"], ph["title"], ph.get("text"), Jsonb(ph.get("arrows", [])), Jsonb(ph.get("areas", [])),
+                         ph.get("title_en"), ph.get("text_en")))
         for p in e.get("participants", []):
             cur.execute("INSERT INTO event_participant (event_id, unit_id, side, role) VALUES (%s,%s,%s,%s) ON CONFLICT DO NOTHING",
                         (e["id"], p["unit"], p.get("side", "axis"), p.get("role")))
@@ -102,17 +110,17 @@ def load(cur: psycopg.Cursor, data: dict, mode: str = "merge") -> dict:
     counts["events"] = len(data.get("events", []))
 
     for f in data.get("frontlines", []):
-        cur.execute("""INSERT INTO frontline (day, segments, precision, note, source_id) VALUES (%s,%s,%s,%s,%s)
+        cur.execute("""INSERT INTO frontline (day, segments, precision, note, source_id, note_en) VALUES (%s,%s,%s,%s,%s,%s)
                        ON CONFLICT (day) DO UPDATE SET segments=EXCLUDED.segments, precision=EXCLUDED.precision,
-                       note=EXCLUDED.note, source_id=EXCLUDED.source_id""",
-                    (f["date"], Jsonb(f["segments"]), f.get("precision", "schematic"), f.get("note"), f.get("source")))
+                       note=EXCLUDED.note, source_id=EXCLUDED.source_id, note_en=EXCLUDED.note_en""",
+                    (f["date"], Jsonb(f["segments"]), f.get("precision", "schematic"), f.get("note"), f.get("source"), f.get("note_en")))
     counts["frontlines"] = len(data.get("frontlines", []))
 
     if data.get("cities"):
         cur.execute("DELETE FROM city")
         for c in data["cities"]:
-            cur.execute("INSERT INTO city (name, alt, lon, lat, rank) VALUES (%s,%s,%s,%s,%s)",
-                        (c["name"], c.get("alt"), c["lon"], c["lat"], c.get("rank", 3)))
+            cur.execute("INSERT INTO city (name, alt, lon, lat, rank, name_en) VALUES (%s,%s,%s,%s,%s,%s)",
+                        (c["name"], c.get("alt"), c["lon"], c["lat"], c.get("rank", 3), c.get("name_en")))
     counts["cities"] = len(data.get("cities", []))
 
     counts.update(load_equipment(cur, data, mode))
@@ -125,38 +133,43 @@ def load(cur: psycopg.Cursor, data: dict, mode: str = "merge") -> dict:
 
 def load_equipment(cur, data: dict, mode: str) -> dict:
     for t in data.get("equipment_types", []):
-        cur.execute("""INSERT INTO equipment_type (id, category, name, name_de, caliber_mm, description, sort)
-                       VALUES (%(id)s,%(category)s,%(name)s,%(name_de)s,%(caliber_mm)s,%(description)s,%(sort)s)
+        cur.execute("""INSERT INTO equipment_type (id, category, name, name_de, caliber_mm, description, sort, name_en, description_en)
+                       VALUES (%(id)s,%(category)s,%(name)s,%(name_de)s,%(caliber_mm)s,%(description)s,%(sort)s,%(name_en)s,%(description_en)s)
                        ON CONFLICT (id) DO UPDATE SET category=EXCLUDED.category, name=EXCLUDED.name, name_de=EXCLUDED.name_de,
-                       caliber_mm=EXCLUDED.caliber_mm, description=EXCLUDED.description, sort=EXCLUDED.sort""",
-                    {k: t.get(k) for k in ("id", "category", "name", "name_de", "caliber_mm", "description", "sort")} | {"sort": t.get("sort", 100)})
+                       caliber_mm=EXCLUDED.caliber_mm, description=EXCLUDED.description, sort=EXCLUDED.sort,
+                       name_en=EXCLUDED.name_en, description_en=EXCLUDED.description_en""",
+                    {k: t.get(k) for k in ("id", "category", "name", "name_de", "caliber_mm", "description", "sort", "name_en", "description_en")}
+                    | {"sort": t.get("sort", 100)})
     for e in data.get("establishments", []):
-        cur.execute("""INSERT INTO establishment (id, name, unit_kind, valid, basis, source_id, note) VALUES (%s,%s,%s,%s,%s,%s,%s)
+        cur.execute("""INSERT INTO establishment (id, name, unit_kind, valid, basis, source_id, note, name_en, note_en)
+                       VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)
                        ON CONFLICT (id) DO UPDATE SET name=EXCLUDED.name, unit_kind=EXCLUDED.unit_kind, valid=EXCLUDED.valid,
-                       basis=EXCLUDED.basis, source_id=EXCLUDED.source_id, note=EXCLUDED.note""",
-                    (e["id"], e["name"], e.get("unit_kind"), _rng(e["valid_from"], e.get("valid_to")), e["basis"], e.get("source"), e.get("note")))
+                       basis=EXCLUDED.basis, source_id=EXCLUDED.source_id, note=EXCLUDED.note, name_en=EXCLUDED.name_en, note_en=EXCLUDED.note_en""",
+                    (e["id"], e["name"], e.get("unit_kind"), _rng(e["valid_from"], e.get("valid_to")), e["basis"], e.get("source"), e.get("note"),
+                     e.get("name_en"), e.get("note_en")))
         cur.execute("DELETE FROM establishment_item WHERE establishment_id=%s", (e["id"],))
         for it in e.get("items", []):
-            cur.execute("INSERT INTO establishment_item (establishment_id, equipment_id, quantity, note) VALUES (%s,%s,%s,%s)",
-                        (e["id"], it["equipment"], it["quantity"], it.get("note")))
+            cur.execute("INSERT INTO establishment_item (establishment_id, equipment_id, quantity, note, note_en) VALUES (%s,%s,%s,%s,%s)",
+                        (e["id"], it["equipment"], it["quantity"], it.get("note"), it.get("note_en")))
     ues = data.get("unit_establishments", [])
     if ues and mode == "merge":
         cur.execute("DELETE FROM unit_establishment WHERE unit_id = ANY(%s)", (list({u["unit"] for u in ues}),))
     for ue in ues:
-        cur.execute("""INSERT INTO unit_establishment (unit_id, establishment_id, valid, confidence, overrides, note)
-                       VALUES (%s,%s,%s,%s,%s,%s)""",
+        cur.execute("""INSERT INTO unit_establishment (unit_id, establishment_id, valid, confidence, overrides, note, note_en)
+                       VALUES (%s,%s,%s,%s,%s,%s,%s)""",
                     (ue["unit"], ue["establishment"], _rng(ue["valid_from"], ue.get("valid_to")), ue.get("confidence", "medium"),
-                     Jsonb(ue.get("overrides") or {}), ue.get("note")))
+                     Jsonb(ue.get("overrides") or {}), ue.get("note"), ue.get("note_en")))
     for r in data.get("strength_reports", []):
-        rid = cur.execute("""INSERT INTO strength_report (unit_id, day, basis, source_id, confidence, note) VALUES (%s,%s,%s,%s,%s,%s)
-                             ON CONFLICT (unit_id, day, source_id) DO UPDATE SET confidence=EXCLUDED.confidence, note=EXCLUDED.note
-                             RETURNING id""",
-                          (r["unit"], r["date"], r.get("basis", "actual"), r.get("source"), r.get("confidence", "medium"), r.get("note"))).fetchone()
+        rid = cur.execute("""INSERT INTO strength_report (unit_id, day, basis, source_id, confidence, note, note_en) VALUES (%s,%s,%s,%s,%s,%s,%s)
+                             ON CONFLICT (unit_id, day, source_id) DO UPDATE SET confidence=EXCLUDED.confidence, note=EXCLUDED.note,
+                             note_en=EXCLUDED.note_en RETURNING id""",
+                          (r["unit"], r["date"], r.get("basis", "actual"), r.get("source"), r.get("confidence", "medium"), r.get("note"),
+                           r.get("note_en"))).fetchone()
         rid = rid["id"] if isinstance(rid, dict) else rid[0]
         cur.execute("DELETE FROM strength_item WHERE report_id=%s", (rid,))
         for it in r.get("items", []):
-            cur.execute("INSERT INTO strength_item (report_id, equipment_id, quantity, operational, note) VALUES (%s,%s,%s,%s,%s)",
-                        (rid, it["equipment"], it["quantity"], it.get("operational"), it.get("note")))
+            cur.execute("INSERT INTO strength_item (report_id, equipment_id, quantity, operational, note, note_en) VALUES (%s,%s,%s,%s,%s,%s)",
+                        (rid, it["equipment"], it["quantity"], it.get("operational"), it.get("note"), it.get("note_en")))
     return {"equipment_types": len(data.get("equipment_types", [])), "establishments": len(data.get("establishments", [])),
             "unit_establishments": len(ues), "strength_reports": len(data.get("strength_reports", []))}
 
@@ -164,26 +177,26 @@ def load_equipment(cur, data: dict, mode: str) -> dict:
 def export_equipment(cur) -> dict:
     def iso(d):
         return d.isoformat() if d else None
-    types = [dict(id=r["id"], category=r["category"], name=r["name"], name_de=r["name_de"],
+    types = [dict(id=r["id"], category=r["category"], name=r["name"], name_de=r["name_de"], name_en=r["name_en"], description_en=r["description_en"],
                   caliber_mm=float(r["caliber_mm"]) if r["caliber_mm"] is not None else None, description=r["description"], sort=r["sort"])
              for r in cur.execute("SELECT * FROM equipment_type ORDER BY sort, id")]
     ests = []
     for e in cur.execute("SELECT * FROM establishment ORDER BY id").fetchall():
-        items = cur.execute("SELECT equipment_id, quantity, note FROM establishment_item WHERE establishment_id=%s ORDER BY equipment_id",
+        items = cur.execute("SELECT equipment_id, quantity, note, note_en FROM establishment_item WHERE establishment_id=%s ORDER BY equipment_id",
                             (e["id"],)).fetchall()
         ests.append(dict(id=e["id"], name=e["name"], unit_kind=e["unit_kind"], valid_from=iso(e["valid"].lower), valid_to=iso(e["valid"].upper),
-                         basis=e["basis"], source=e["source_id"], note=e["note"],
-                         items=[dict(equipment=i["equipment_id"], quantity=i["quantity"], note=i["note"]) for i in items]))
+                         basis=e["basis"], source=e["source_id"], note=e["note"], name_en=e["name_en"], note_en=e["note_en"],
+                         items=[dict(equipment=i["equipment_id"], quantity=i["quantity"], note=i["note"], note_en=i["note_en"]) for i in items]))
     ues = [dict(unit=r["unit_id"], establishment=r["establishment_id"], valid_from=iso(r["valid"].lower), valid_to=iso(r["valid"].upper),
-                confidence=r["confidence"], overrides=r["overrides"], note=r["note"])
+                confidence=r["confidence"], overrides=r["overrides"], note=r["note"], note_en=r["note_en"])
            for r in cur.execute("SELECT * FROM unit_establishment ORDER BY unit_id, lower(valid)")]
     reps = []
     for r in cur.execute("SELECT * FROM strength_report ORDER BY unit_id, day").fetchall():
-        items = cur.execute("SELECT equipment_id, quantity, operational, note FROM strength_item WHERE report_id=%s ORDER BY equipment_id",
+        items = cur.execute("SELECT equipment_id, quantity, operational, note, note_en FROM strength_item WHERE report_id=%s ORDER BY equipment_id",
                             (r["id"],)).fetchall()
         reps.append(dict(unit=r["unit_id"], date=iso(r["day"]), basis=r["basis"], source=r["source_id"], confidence=r["confidence"],
-                         note=r["note"], items=[dict(equipment=i["equipment_id"], quantity=i["quantity"], operational=i["operational"],
-                                                     note=i["note"]) for i in items]))
+                         note=r["note"], note_en=r["note_en"], items=[dict(equipment=i["equipment_id"], quantity=i["quantity"],
+                                                     operational=i["operational"], note=i["note"], note_en=i["note_en"]) for i in items]))
     return dict(equipment_types=types, establishments=ests, unit_establishments=ues, strength_reports=reps)
 
 
@@ -215,16 +228,20 @@ def export(cur) -> dict:
         return iso(r.lower), iso(r.upper)
 
     meta = cur.execute("SELECT value FROM dataset_meta WHERE key='meta'").fetchone()
-    sources = cur.execute("SELECT id, kind, role, title, archive, signature, url, note FROM source ORDER BY id").fetchall()
+    sources = cur.execute("SELECT id, kind, role, title, archive, signature, url, note, title_en, note_en FROM source ORDER BY id").fetchall()
     units = {}
     for r in cur.execute("SELECT * FROM unit ORDER BY id").fetchall():
         units[r["id"]] = dict(id=r["id"], nation=r["nation"], branch=r["branch"], echelon=r["echelon"], type=r["unit_type"],
                               archive_ref=r["archive_ref"], description=r["description"], fate=r["fate"],
                               confidence=r["confidence"], template=r["is_template"], sidc=r["sidc"],
+                              fate_en=r["fate_en"], description_en=r["description_en"],
                               names=[], commanders=[], sources=[])
-    for r in cur.execute("SELECT unit_id, valid, name, short_name FROM unit_name ORDER BY unit_id, lower(valid)"):
+    for r in cur.execute("SELECT unit_id, valid, name, short_name, name_en, short_en FROM unit_name ORDER BY unit_id, lower(valid)"):
         a, b = rng(r["valid"])
-        units[r["unit_id"]]["names"].append(dict(valid_from=a, valid_to=b, name=r["name"], short=r["short_name"]))
+        n = dict(valid_from=a, valid_to=b, name=r["name"], short=r["short_name"])
+        if r["name_en"]:
+            n.update(name_en=r["name_en"], short_en=r["short_en"])
+        units[r["unit_id"]]["names"].append(n)
     for r in cur.execute("SELECT unit_id, valid, name FROM unit_commander ORDER BY unit_id, lower(valid)"):
         a, b = rng(r["valid"])
         units[r["unit_id"]]["commanders"].append(dict(valid_from=a, valid_to=b, name=r["name"]))
@@ -246,13 +263,16 @@ def export(cur) -> dict:
         events.append(dict(id=e["id"], kind=e["kind"], importance=e["importance"], theatre=e["theatre"], name_no=e["name_no"],
                            name_de=e["name_de"], name_ru=e["name_ru"], start=iso(e["start_day"]), end=iso(e["end_day"]),
                            lon=e["lon"], lat=e["lat"], summary=e["summary"], description=e["description"], outcome=e["outcome"],
-                           losses=e["losses"], opponent=e["opponent"],
+                           losses=e["losses"], opponent=e["opponent"], name_en=e["name_en"], summary_en=e["summary_en"],
+                           description_en=e["description_en"], outcome_en=e["outcome_en"], losses_en=e["losses_en"],
+                           opponent_en=e["opponent_en"], theatre_en=e["theatre_en"],
                            participants=[dict(unit=p["unit_id"], side=p["side"], role=p["role"]) for p in pa],
-                           phases=[dict(date=iso(p["day"]), title=p["title"], text=p["body"], arrows=p["arrows"], areas=p["areas"]) for p in ph],
+                           phases=[dict(date=iso(p["day"]), title=p["title"], text=p["body"], arrows=p["arrows"], areas=p["areas"],
+                                        title_en=p["title_en"], text_en=p["body_en"]) for p in ph],
                            sources=[s["source_id"] for s in so]))
-    frontlines = [dict(date=iso(r["day"]), segments=r["segments"], precision=r["precision"], note=r["note"], source=r["source_id"])
+    frontlines = [dict(date=iso(r["day"]), segments=r["segments"], precision=r["precision"], note=r["note"], note_en=r["note_en"], source=r["source_id"])
                   for r in cur.execute("SELECT * FROM frontline ORDER BY day")]
-    cities = [dict(name=r["name"], alt=r["alt"], lon=r["lon"], lat=r["lat"], rank=r["rank"])
+    cities = [dict(name=r["name"], name_en=r["name_en"], alt=r["alt"], lon=r["lon"], lat=r["lat"], rank=r["rank"])
               for r in cur.execute("SELECT * FROM city ORDER BY rank, name")]
     return dict(meta=meta["value"] if meta else {}, sources=sources, units=list(units.values()), subordinations=subs,
                 positions=positions, events=events, frontlines=frontlines, cities=cities, **export_equipment(cur))

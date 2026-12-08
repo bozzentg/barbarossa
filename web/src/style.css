@@ -33,7 +33,12 @@ select,input[type=date],input[type=search]{font-size:16px;color:var(--ink);backg
 .chip{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--chip);white-space:nowrap;color:var(--muted)}
 .chip.on{color:var(--ink)}.chip.on::before{content:"●";color:var(--de);margin-right:4px}
 .chip.part::before{content:"◐";color:var(--de);margin-right:4px}
-.actions{display:flex;gap:8px}
+.actions{display:flex;gap:8px;align-items:center}
+.actions .btn{white-space:nowrap}
+.langsw{display:inline-flex}
+.langsw .btn{min-width:40px;padding:0 8px;letter-spacing:.04em}
+.langsw .btn:first-child{border-radius:6px 0 0 6px}.langsw .btn:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
+.langsw .btn[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .narrow-only{display:none}
 
 /* scene */
@@ -176,6 +181,7 @@ dialog.about::backdrop{background:rgb(0 0 0 / .45)}
   .datebox{margin-left:0;text-align:left;order:3;width:100%}
   .maptools{top:8px;left:8px;right:8px;padding:4px 8px}.maptools .chk:nth-of-type(4){display:none}
   #map .frontlabel{display:none}
+  .actions{gap:6px}.actions .btn{font-size:14px;padding:0 9px;min-height:34px}.langsw .btn{min-width:34px}
   .panel.left{inset:0 0 0 0}
 }
 

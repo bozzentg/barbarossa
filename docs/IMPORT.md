@@ -11,6 +11,8 @@ python3 data/build/build_seed.py          # validerer: kilder, perioder, sykluse
 docker compose exec api python -m app.cli load /srv/data/seed/barbarossa_seed.json   # eller POST /api/import
 ```
 
+**Engelske tekster.** Oversettelsene ligger i `data/build/i18n_en.py`, med nøkler etter id. `build_seed.py` stopper med feil hvis et slag, en fase, en skjebne eller en kildemerknad mangler engelsk tekst. Nye data må derfor få en engelsk versjon samtidig. I JSON-formatet ligger de engelske tekstene som `<felt>_en` ved siden av de norske.
+
 ## 2. Posisjoner fra regneark (CSV)
 
 ```csv

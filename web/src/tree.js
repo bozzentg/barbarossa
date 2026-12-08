@@ -2,6 +2,7 @@
 import { iconSVG } from './symbols.js';
 import { echRank } from './data/temporal.js';
 import { h } from './format.js';
+import { t, L, locale } from './i18n.js';
 
 export function createTree(el, { onSelect, templates }) {
   const expanded = new Set(['okh', 'okw', 'hgr-nord', 'hgr-mitte', 'hgr-sued']);
@@ -23,14 +24,14 @@ export function createTree(el, { onSelect, templates }) {
     const ROOT = { okh: 0, okw: 1 };
     const lat = (u) => (u.p ? -u.p.lat : 0);
     for (const l of kids.values()) l.sort((a, b) => (ROOT[a.id] ?? 9) - (ROOT[b.id] ?? 9) || echRank(a.echelon) - echRank(b.echelon)
-      || lat(a) - lat(b) || a.name.localeCompare(b.name, 'nb', { numeric: true }));
+      || lat(a) - lat(b) || a.name.localeCompare(b.name, locale(), { numeric: true }));
     render();
   }
 
   function matches(u) {
     if (!query) return true;
     const q = query.toLowerCase();
-    return (u.name || '').toLowerCase().includes(q) || (u.short || '').toLowerCase().includes(q) || (u.commander || '').toLowerCase().includes(q);
+    return [u.name, u.short, u.name_orig, u.commander].some((v) => (v || '').toLowerCase().includes(q));
   }
   let visible = null;
   function computeVisible() {
@@ -46,28 +47,28 @@ export function createTree(el, { onSelect, templates }) {
     const open = (visible ? true : expanded.has(u.id));
     const hasKids = ch.length > 0;
     let s = `<div class="node${selected === u.id ? ' sel' : ''}${u.template ? ' tpl' : ''}" role="treeitem" aria-expanded="${hasKids ? open : ''}" data-id="${h(u.id)}">` +
-      `<button class="tog" ${hasKids ? '' : 'disabled'} aria-label="${open ? 'Lukk' : 'Åpne'}">${open ? '▾' : '▸'}</button>` +
+      `<button class="tog" ${hasKids ? '' : 'disabled'} aria-label="${t(open ? 'close' : 'open')}">${open ? '▾' : '▸'}</button>` +
       `<span class="nm">${icon(u)}<span>${h(u.name)}${u.commander ? `<small>${h(u.commander)}</small>` : ''}</span></span>` +
-      (u.template ? '<span class="mark">mal</span>' : u.confidence === 'low' ? '<span class="mark">usikker</span>' : '') + '</div>';
+      (u.template ? `<span class="mark">${h(t('tplMark'))}</span>` : u.confidence === 'low' ? `<span class="mark">${h(t('lowMark'))}</span>` : '') + '</div>';
     if (hasKids && open) s += `<div class="kids" role="group">${ch.map((c) => nodeHTML(c, depth + 1)).join('')}</div>`;
     if (tpl) {
       if (tplOpen.has(u.id)) s += `<div class="kids" role="group">${templateHTML(templates[tpl], u)}</div>`;
-      else s += `<button class="btn ghost small tplbtn" data-tpl="${h(u.id)}">Vis typisk struktur (KStN-mal)</button>`;
+      else s += `<button class="btn ghost small tplbtn" data-tpl="${h(u.id)}">${h(t('tplBtn'))}</button>`;
     }
     return s;
   }
-  function templateHTML(t, parent) {
+  function templateHTML(tp, parent) {
     const row = (c) => { const pseudo = { echelon: c.echelon, type: parent.type, nation: parent.nation, template: true };
-      return `<div class="node tpl"><button class="tog" disabled></button><span class="nm">${icon(pseudo)}<span>${h(c.suffix)} / ${h(parent.short || parent.name)}</span></span><span class="mark">mal</span></div>` +
+      return `<div class="node tpl"><button class="tog" disabled></button><span class="nm">${icon(pseudo)}<span>${h(c.suffix)} / ${h(parent.short || parent.name)}</span></span><span class="mark">${h(t('tplMark'))}</span></div>` +
         (c.children ? `<div class="kids">${c.children.map(row).join('')}</div>` : ''); };
-    return `<p class="note">${h(t.note)}</p>` + t.children.map(row).join('');
+    return `<p class="note">${h(L(tp, 'note'))}</p>` + tp.children.map(row).join('');
   }
 
   function render() {
     computeVisible();
     const roots = kids.get('__root') || [];
     const html = roots.map((u) => nodeHTML(u, 0)).join('');
-    el.innerHTML = html || `<p class="empty">${query ? 'Ingen treff denne datoen.' : 'Ingen registrerte avdelinger denne datoen.'}</p>`;
+    el.innerHTML = html || `<p class="empty">${h(t(query ? 'noHits' : 'noUnits'))}</p>`;
   }
 
   el.addEventListener('click', (ev) => {
@@ -83,6 +84,7 @@ export function createTree(el, { onSelect, templates }) {
   return {
     setUnits,
     search(q) { query = q.trim(); render(); },
+    refresh: () => setUnits(units),
     select(id, reveal = true) {
       selected = id;
       if (reveal && id) { let c = byId.get(id); while (c && c.parent) { expanded.add(c.parent); c = byId.get(c.parent); } }

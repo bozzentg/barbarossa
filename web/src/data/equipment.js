@@ -22,7 +22,7 @@ export function equipmentAt(data, day) {
     const e = estBy.get(ue.establishment);
     const items = Object.fromEntries(e.items.map((i) => [i.equipment, i.quantity]));
     Object.assign(items, ue.overrides || {});
-    (out[ue.unit] ||= {}).authorized = { establishment: e.id, name: e.name, basis: e.basis, source: e.source, confidence: ue.confidence, items };
+    (out[ue.unit] ||= {}).authorized = { establishment: e.id, name: e.name, name_en: e.name_en, basis: e.basis, source: e.source, confidence: ue.confidence, items };
   }
   return out;
 }
@@ -32,13 +32,14 @@ export function unitEquipment(data, uid) {
   const estBy = new Map(data.establishments.map((e) => [e.id, e]));
   return {
     reports: data.strength_reports.filter((r) => r.unit === uid).map((r) => ({ date: r.date, source: r.source, confidence: r.confidence,
-      note: r.note, items: r.items })),
+      note: r.note, note_en: r.note_en, items: r.items })),
     establishments: data.unit_establishments.filter((u) => u.unit === uid).map((ue) => {
       const e = estBy.get(ue.establishment);
       const ov = ue.overrides || {};
-      return { from_: ue.valid_from, to: ue.valid_to, establishment: e.id, name: e.name, basis: e.basis, source: e.source,
-        confidence: ue.confidence, note: e.note, unit_note: ue.note,
-        items: e.items.map((i) => ({ equipment: i.equipment, quantity: ov[i.equipment] ?? i.quantity, base_quantity: i.quantity, note: i.note })) };
+      return { from_: ue.valid_from, to: ue.valid_to, establishment: e.id, name: e.name, name_en: e.name_en, basis: e.basis, source: e.source,
+        confidence: ue.confidence, note: e.note, note_en: e.note_en, unit_note: ue.note, unit_note_en: ue.note_en,
+        items: e.items.map((i) => ({ equipment: i.equipment, quantity: ov[i.equipment] ?? i.quantity, base_quantity: i.quantity, note: i.note,
+          note_en: i.note_en })) };
     }),
   };
 }

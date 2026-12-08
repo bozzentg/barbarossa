@@ -25,6 +25,8 @@ Alle gyldighetsperioder er halvåpne: `[fra, til)`. `til` er første dag det **i
 
 **Faktisk og autorisert holdes adskilt.** Appen viser begge med hvert sitt merke. Summene for korps, armeer og armégrupper bruker «beste anslag»: faktiske tall der de finnes, ellers autorisert oppsett. Antall divisjoner i hver gruppe oppgis.
 
+**Språk.** De opprinnelige tekstfeltene er på norsk. Migrering `004_i18n.sql` legger til engelske søsterfelt med endelsen `_en` (for eksempel `event.summary_en`, `event_phase.title_en`/`body_en`, `unit.fate_en`, `unit_name.name_en`/`short_en`, `source.title_en`/`note_en`, `city.name_en`, `equipment_type.name_en`/`description_en`, `establishment.name_en`/`note_en` og `note_en` på materiellrader). Appen bruker `_en`-feltet når engelsk er valgt og faller tilbake til det norske feltet når det mangler. Tyske avdelingsnavn er originalnavn og har ikke `name_en`; bare allierte avdelinger med norsk navn har engelsk navn.
+
 PostGIS-migreringen legger til `geom`-kolonner (Point 4326) og visningene `gis_frontline`, `gis_event_arrow`, `gis_event_area` og `gis_unit_position`. Disse kan åpnes direkte i QGIS.
 
 ## Kanonisk JSON-format (seed, eksport, import)
