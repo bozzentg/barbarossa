@@ -241,3 +241,34 @@ def test_soviet_side(client):
     assert sum(1 for u in su.values() if u["echelon"] == "division") > 150
     d = client.get("/api/units/su-21a").json()
     assert [n["name_en"] for n in d["names"]] == ["21st Army", "6th Guards Army"]
+
+
+def test_soviet_dated_subordination_and_corps(client):
+    # daterte fronttilknytninger fra valka.cz/Feskov (v0.8)
+    d = client.get("/api/units/su-62a").json()
+    sup = [(s["f"], s["parent_id"], s["source_id"]) for s in d["superiors"]]
+    assert any(p == "f-se" and f == "1942-08-29" for f, p, _ in sup)
+    assert any(src == "valka-armies" for _, _, src in sup)
+    # 63. armé -> 1. gardearmé -> 3. gardearmé; ny 1. gardearmé fra 4. reservearmé
+    assert [n["name_en"] for n in client.get("/api/units/su-63a").json()["names"]] == ["63rd Army", "1st Guards Army", "3rd Guards Army"]
+    assert client.get("/api/units/su-1ga").json()["names"][0]["f"] == "1942-12-08"
+    # stridsvognkorps: Prokhorovka og Tatsinskaja-raidet
+    s = client.get("/api/state", params={"date": "1943-07-12"}).json()
+    su = {u["id"]: u for u in s["units"] if u["nation"] == "SU"}
+    assert su["su-tk-29"]["parent"] == "su-5gta" and su["su-tk-29"]["echelon"] == "corps" and su["su-tk-29"]["type"] == "armour"
+    s = client.get("/api/state", params={"date": "1943-01-05"}).json()
+    su = {u["id"]: u for u in s["units"] if u["nation"] == "SU"}
+    assert su["su-tk-24"]["name_en"] == "2nd Guards Tank Corps"
+    d = client.get("/api/units/su-tk-8").json()
+    assert [n["name_en"] for n in d["names"]] == ["8th Tank Corps", "3rd Mechanised Corps", "8th Guards Mechanised Corps"]
+
+
+def test_event_participants_both_sides(client):
+    e = client.get("/api/events/prokhorovka-1943").json()
+    sides = {p["side"] for p in e["participants"]}
+    assert sides == {"axis", "soviet"}
+    su = {p["unit_id"]: p for p in e["participants"] if p["side"] == "soviet"}
+    assert su["su-5gta"]["name_en"] == "5th Guards Tank Army" and "su-tk-29" in su
+    e = client.get("/api/events/uranus").json()
+    su = {p["unit_id"]: p for p in e["participants"] if p["side"] == "soviet"}
+    assert su["su-63a"]["name_en"] == "1st Guards Army"   # navnet på slagets første dag

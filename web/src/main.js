@@ -168,7 +168,7 @@ async function renderDetail() {
   } else if (st.event) {
     const e = await getEvent(st.event);
     if (tok !== detailToken) return;
-    ui.detail.innerHTML = eventHTML(e, st.phase, st.day);
+    ui.detail.innerHTML = eventHTML(e, st.phase, st.day, st.focus);
   } else {
     ui.detail.innerHTML = introHTML(st.day, st.events, coverageLines());
   }

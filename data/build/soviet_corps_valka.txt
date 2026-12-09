@@ -1,0 +1,721 @@
+# Rå «Nadřízené velitelství / Higher Command» og sjefer for sovjetiske stridsvogn- og mekaniserte korps 1942–45,
+# fra valka.cz (speil armedconflicts.com), hentet 2026-12-09. Format som soviet_subs_valka.txt; sjefslinjer begynner med «!».
+# Linje «= fra til» gir opprettelse/oppløsning; «> navn» gir etterfølger.
+@ su-tk-1 t44553
+31.03.1942-21.04.1942 Moscow Military District
+21.04.1942-03.09.1942 Bryansk Front
+03.09.1942-DD.01.1943 5th Tank Army
+DD.01.1943-DD.03.1943 Supreme Main Command of the Armed Forces
+DD.03.1943-DD.06.1943 Western Front
+DD.06.1943-DD.07.1943 11th Guards Army
+DD.07.1943-10.10.1943 Bryansk Front
+10.10.1943-20.10.1943 Baltic Front
+20.10.1943-DD.11.1943 1st Baltic Front
+DD.11.1943-DD.03.1944 11th Guards Army
+DD.03.1944-DD.06.1944 Supreme Main Command of the Armed Forces
+DD.06.1944-DD.07.1944 1st Baltic Front
+DD.07.1944-DD.08.1944 2nd Guards Army
+DD.08.1944-DD.09.1944 51st Army
+DD.09.1944-DD.10.1944 2nd Guards Army
+19.10.1944-13.02.1945 3rd Byelorussian Front
+13.02.1945-24.02.1945 1st Baltic Front
+24.02.1945-DD.04.1945 Samland Group of Forces
+DD.04.1945-15.06.1945 3rd Byelorussian Front
+! 31.03.1942-19.09.1942 Maj.-Gen. M. Ye. Katukov
+! 19.09.1942-15.06.1945 Maj.-Gen./Lt.-Gen. V. V. Butkov
+= 31.03.1942 15.06.1945
+@ su-tk-2 t44554
+24.04.1942-25.05.1942 Bryansk Front
+25.05.1942-15.07.1942 5th Tank Army
+15.07.1942-22.12.1942 Bryansk Front
+22.12.1942-19.09.1943 South-Western Front
+# Kilden har bare «Sørvestfronten» for hele 1943; under Kursk var korpset med i 5. gardestridsvognarmés motangrep
+# ved Prokhorovka (Glantz/House, «The Battle of Kursk», 1999). Den perioden er lagt inn som egen vurdering (~).
+~ 10.07.1943-25.07.1943 5th Guards Tank Army
+! 15.04.1942-28.05.1942 Maj.-Gen. A. I. Lizyukov
+! 02.07.1942-13.09.1942 Maj.-Gen. A. G. Kravchenko
+! 16.10.1942-19.09.1943 Maj.-Gen./Lt.-Gen. A. F. Popov
+= 15.04.1942 19.09.1943
+> gtc 8
+@ su-tk-3 t36875
+21.04.1942-27.06.1942 Bryansk Front
+27.06.1942-01.09.1942 61st Army
+DD.11.1942-DD.12.1942 3rd Tank Army
+DD.01.1943-DD.03.1943 South-Western Front
+21.04.1943-20.11.1944 2nd Tank Army
+! 31.03.1942-12.10.1942 Maj.-Gen. D. K. Mostovenko
+! 12.10.1942-04.10.1943 Maj.-Gen. M. D. Sinenko
+! 25.07.1944-20.11.1944 Maj.-Gen. N. D. Vedeneyev
+= 31.03.1942 20.11.1944
+> gtc 9
+@ su-tk-4 t44556
+21.04.1942-07.07.1942 Bryansk Front
+07.07.1942-DD.08.1942 6th Army
+DD.08.1942-DD.10.1942 1st Guards Army
+DD.10.1942-DD.11.1942 South-Western Front
+DD.11.1942-DD.12.1942 21st Army
+DD.01.1943-07.02.1943 Voronezh Front
+! 31.03.1942-18.09.1942 Lt.-Gen. V. A. Mishulin
+! 18.09.1942-07.02.1943 Maj.-Gen. A. G. Kravchenko
+= 31.03.1942 07.02.1943
+> gtc 5
+@ su-tk-5 t37231
+15.04.1942-15.08.1942 Western Front
+15.08.1942-15.09.1942 33rd Army
+15.09.1942-15.07.1943 Western Front
+15.07.1943-15.08.1943 Bryansk Front
+15.08.1943-15.10.1943 Moscow Military District
+15.10.1943-15.11.1943 2nd Baltic Front
+15.11.1943-15.02.1944 4th Shock Army
+15.02.1944-15.04.1944 1st Baltic Front
+15.04.1944-15.10.1944 2nd Baltic Front
+15.11.1944-15.03.1945 Belorussian Military District
+15.03.1945-15.06.1945 Supreme Main Command of the Armed Forces
+! 12.04.1942-30.12.1942 Maj.-Gen. K. A. Semenchenko
+! 01.01.1943-01.10.1944 Maj.-Gen. M. G. Sakhno
+= 19.04.1942 10.06.1945
+@ su-tk-6 t44558
+22.04.1942-06.09.1942 Western Front
+06.09.1942-26.09.1942 31st Army
+26.09.1942-01.02.1943 Western Front
+01.02.1943-05.09.1943 1st Tank Army
+05.09.1943-22.09.1943 40th Army
+22.09.1943-23.10.1943 1st Tank Army
+! 22.04.1942-23.10.1943 Col./Maj.-Gen./Lt.-Gen. A. L. Getman
+= 22.04.1942 23.10.1943
+> gtc 11
+@ su-tk-7 t44559
+15.05.1942-15.06.1942 Kalinin Front
+15.07.1942-15.08.1942 Bryansk Front
+15.08.1942-15.09.1942 1st Guards Army
+15.09.1942-15.10.1942 66th Army
+15.10.1942-15.11.1942 Volga Military District
+09.12.1942-29.12.1942 5th Shock Army
+! 17.04.1942-29.12.1942 Maj.-Gen. P. A. Rotmistrov
+= 17.04.1942 29.12.1942
+> gtc 3
+@ su-tk-8 t44560
+19.04.1942-31.08.1942 Western Front
+01.09.1942-13.09.1942 20th Army
+! 19.04.1942-07.09.1942 Maj.-Gen. M. D. Solomatin
+= 19.04.1942 18.09.1942
+> mc 3
+@ su-tk-9 t44561
+21.04.1942-15.05.1942 Moscow Military District
+15.05.1942-15.08.1942 Western Front
+15.08.1942-15.09.1942 16th Army
+15.09.1942-15.02.1943 Western Front
+15.02.1943-15.03.1943 16th Army
+15.03.1943-15.10.1943 Central Front
+15.10.1943-15.11.1943 65th Army
+15.11.1943-15.05.1944 Supreme Main Command of the Armed Forces
+15.05.1944-15.09.1944 1st Byelorussian Front
+15.09.1944-15.12.1944 2nd Tank Army
+15.12.1944-10.06.1945 1st Byelorussian Front
+! 21.04.1942-08.10.1942 Maj.-Gen. A. V. Kurkin
+! 18.01.1943-25.08.1943 Maj.-Gen./Lt.-Gen. S. I. Bogdanov
+! 01.09.1943-16.07.1944 Maj.-Gen. B. S. Bakharov
+! 07.12.1944-10.06.1945 Maj.-Gen. I. F. Kirichenko
+= 21.04.1942 09.05.1945
+@ su-tk-10 t44562
+19.04.1942-15.05.1942 Moscow Military District
+15.05.1942-15.07.1942 Western Front
+15.07.1942-15.09.1942 16th Army
+15.09.1942-15.11.1942 Moscow Military District
+15.11.1942-15.01.1943 Western Front
+15.01.1943-15.04.1943 South-Western Front
+15.04.1943-15.05.1943 66th Army
+15.05.1943-15.07.1943 5th Guards Tank Army
+15.07.1943-15.08.1943 Voronezh Front
+15.08.1943-15.09.1943 47th Army
+15.09.1943-15.11.1943 40th Army
+15.11.1943-15.07.1944 Kiev Military District
+15.07.1944-15.08.1944 Moscow Military District
+15.08.1944-15.10.1944 3rd Baltic Front
+15.10.1944-15.12.1944 2nd Baltic Front
+15.12.1944-15.02.1945 5th Guards Tank Army
+15.02.1945-10.06.1945 3rd Byelorussian Front
+! 19.04.1942-16.07.1943 Maj.-Gen./Lt.-Gen. V. G. Burkov
+! 17.07.1943-20.01.1944 Maj.-Gen. V. M. Alekseyev
+! 20.02.1944-03.10.1944 Col./Maj.-Gen. M. K. Shaposhnikov
+! 15.10.1944-15.06.1945 Maj.-Gen. M. G. Sakhno
+= 19.04.1942 09.05.1945
+# 11. stridsvognkorps: kilden har bare 5. stridsvognarmé (1942) og 1. gardestridsvognarmé (1945, uten startdato);
+# 1. hviterussiske front 1944–45 er lagt til etter korpsets kjente operasjoner (Bagration, Lublin, Magnuszew) og merket som egen vurdering.
+@ su-tk-11 t44563
+26.05.1942-17.07.1942 5th Tank Army
+~ 15.06.1944-15.04.1945 1st Byelorussian Front
+15.04.1945-09.05.1945 1st Guards Tank Army
+! 22.07.1942-07.06.1943 Maj.-Gen. I. G. Lazarev
+! 07.06.1943-21.10.1943 Maj.-Gen. N. N. Radkevich
+! 11.01.1944-14.07.1944 Maj.-Gen. F. N. Rudkin
+! 15.07.1944-10.06.1945 Maj.-Gen. I. I. Yushchuk
+= 19.05.1942 09.05.1945
+@ su-tk-12 t44579
+25.05.1942-15.03.1943 3rd Tank Army
+15.04.1943-15.05.1943 Moscow Military District
+15.05.1943-26.07.1943 3rd Guards Tank Army
+! 19.05.1942-31.08.1942 Maj.-Gen. S. I. Bogdanov
+! 04.02.1943-26.07.1943 Col./Maj.-Gen. M. I. Zinkovich
+= 19.05.1942 26.07.1943
+> gtc 6
+@ su-tk-13 t44586
+07.06.1942-22.06.1942 28th Army
+23.06.1942-04.07.1942 21st Army
+23.07.1942-25.07.1942 62nd Army
+26.07.1942-31.07.1942 1st Tank Army
+04.08.1942-25.10.1942 64th Army
+08.11.1942-03.12.1942 57th Army
+04.12.1942-01.02.1943 51st Army
+! 17.07.1942-09.01.1943 Col./Maj.-Gen. T. I. Tanaschishin
+= 09.05.1942 09.01.1943
+> gmc 4
+@ su-tk-14 t44585
+09.06.1942-26.06.1942 North-Caucasian Front
+26.06.1942-15.07.1942 South-Western Front
+15.07.1942-15.08.1942 North-Caucasian Front
+15.08.1942-15.09.1942 Transcaucasian Front
+! 19.05.1942-26.11.1942 Maj.-Gen. N. N. Radkevich
+= 19.05.1942 26.11.1942
+> mc 6
+@ su-tk-15 t44584
+25.05.1942-15.03.1943 3rd Tank Army
+15.04.1943-15.05.1943 Moscow Military District
+15.05.1943-26.07.1943 3rd Guards Tank Army
+! 21.05.1942-03.03.1943 Maj.-Gen. V. A. Koptsov
+! 11.06.1943-26.07.1943 Maj.-Gen. F. N. Rudkin
+= 21.05.1942 26.07.1943
+> gtc 7
+@ su-tk-16 t44583
+15.06.1942-15.08.1942 Bryansk Front
+15.08.1942-15.10.1942 1st Guards Army
+15.10.1942-15.11.1942 Don Front
+15.11.1942-15.12.1942 24th Army
+15.12.1942-15.01.1943 Volga Military District
+15.01.1943-15.08.1944 2nd Tank Army
+15.08.1944-15.09.1944 1st Byelorussian Front
+15.09.1944-20.11.1944 8th Guards Army
+! 20.09.1942-10.05.1943 Maj.-Gen. A. G. Maslov
+! 12.12.1943-10.08.1944 Maj.-Gen. I. V. Dubovoy
+! 11.08.1944-20.11.1944 Maj.-Gen. N. M. Telyakov
+= 01.06.1942 20.11.1944
+> gtc 12
+@ su-tk-17 t44582
+28.06.1942-15.07.1942 Bryansk Front
+15.07.1942-15.08.1942 60th Army
+15.08.1942-15.10.1942 Bryansk Front
+15.10.1942-15.11.1942 Volga Military District
+15.11.1942-15.12.1942 6th Army
+15.12.1942-03.01.1943 1st Guards Army
+! 22.06.1942-15.07.1942 Maj.-Gen. N. V. Feklenko
+! 07.08.1942-03.01.1943 Col./Maj.-Gen. P. P. Poluboyarov
+= 22.06.1942 03.01.1943
+> gtc 4
+@ su-tk-18 t44581
+15.07.1942-15.10.1942 60th Army
+15.10.1942-15.11.1942 Volga Military District
+15.11.1942-15.12.1942 South-Western Front
+15.12.1942-15.01.1943 1st Guards Army
+15.01.1943-15.02.1943 Maritime Operational Group
+15.02.1943-15.03.1943 1st Guards Army
+15.04.1943-15.06.1943 Steppe Military District
+15.08.1943-15.05.1944 5th Guards Tank Army
+15.05.1944-15.08.1944 2nd Ukrainian Front
+15.08.1944-15.09.1944 6th Tank Army
+15.09.1944-15.10.1944 53rd Army
+15.10.1944-09.05.1945 3rd Ukrainian Front
+! 15.06.1942-25.07.1942 Maj.-Gen. I. D. Chernyakhovsky
+! 07.09.1942-25.07.1943 Maj.-Gen. B. S. Bakharov
+! 11.09.1943-16.10.1943 Maj.-Gen. K. G. Trufanov
+! 24.12.1943-27.08.1944 Maj.-Gen. V. I. Polozkov
+! 07.09.1944-09.05.1945 Lt.-Gen. P. D. Govorunenko
+= 15.06.1942 09.05.1945
+@ su-tk-19 t44580
+19.01.1943-19.03.1943 Bryansk Front
+19.03.1943-15.04.1943 65th Army
+15.04.1943-15.09.1943 Central Front
+15.09.1943-15.10.1943 Southern Front
+15.10.1943-15.12.1943 4th Ukrainian Front
+15.12.1943-15.01.1944 3rd Guards Army
+15.01.1944-15.05.1944 4th Ukrainian Front
+15.06.1944-15.07.1944 Moscow Military District
+15.07.1944-15.08.1944 1st Baltic Front
+15.08.1944-15.09.1944 51st Army
+15.09.1944-15.11.1944 6th Guards Army
+15.11.1944-15.02.1945 2nd Baltic Front
+15.02.1945-15.03.1945 6th Guards Army
+15.03.1945-09.05.1945 Courland Group of Forces
+! 07.02.1943-02.11.1943 Maj.-Gen./Lt.-Gen. I. D. Vasilyev
+! 15.05.1944-09.05.1945 Lt.-Gen. I. D. Vasilyev
+= 31.12.1942 09.05.1945
+@ su-tk-20 t44567
+28.12.1942-25.01.1943 Bryansk Front
+25.01.1943-05.05.1943 3rd Army
+05.05.1943-07.07.1943 Supreme Main Command of the Armed Forces
+07.07.1943-11.07.1943 Bryansk Front
+11.07.1943-28.07.1943 61st Army
+28.07.1943-06.08.1943 Bryansk Front
+06.08.1943-08.09.1943 Supreme Main Command of the Armed Forces
+08.09.1943-13.09.1943 Southern Front
+13.09.1943-17.10.1943 44th Army
+17.10.1943-20.10.1943 Steppe Front
+20.10.1943-31.10.1943 2nd Ukrainian Front
+31.10.1943-06.11.1943 5th Guards Tank Army
+06.11.1943-01.01.1944 37th Army
+01.01.1944-01.05.1944 2nd Ukrainian Front
+01.05.1944-09.05.1945 Supreme Main Command of the Armed Forces
+! 02.03.1943-07.06.1943 Col. N. A. Yuplin
+! 07.06.1943-09.05.1945 Lt.-Gen. I. G. Lazarev
+= 28.12.1942 09.05.1945
+@ su-tk-21 t44568
+15.04.1942-15.05.1942 South-Western Front
+15.05.1942-24.06.1942 6th Army
+! 17.04.1942-28.05.1942 Maj.-Gen. G. I. Kuzmin
+= 19.04.1942 24.06.1942
+@ su-tk-22 t44569
+03.04.1942-17.04.1942 South-Western Front
+17.04.1942-23.07.1942 38th Army
+23.07.1942-01.08.1942 Stalingrad Front
+01.08.1942-15.08.1942 4th Tank Army
+15.08.1942-08.09.1942 Stalingrad Front
+! 03.04.1942-08.09.1942 Col./Maj.-Gen. A. A. Shamshin
+= 10.04.1942 08.09.1942
+> mc 5
+@ su-tk-23 t44570
+17.04.1942-20.06.1942 6th Army
+20.06.1942-15.07.1942 28th Army
+15.07.1942-22.07.1942 South-Western Front
+22.07.1942-23.07.1942 4th Tank Army
+23.07.1942-27.07.1942 Stalingrad Front
+27.07.1942-05.08.1942 1st Tank Army
+05.08.1942-11.08.1942 62nd Army
+11.08.1942-25.08.1942 Stalingrad Front
+! 17.04.1942-05.06.1942 Maj.-Gen. Ye. G. Pushkin
+! 05.06.1942-25.08.1942 Col./Maj.-Gen. A. M. Khasin
+= 17.04.1942 25.08.1942
+@ su-tk-23 t191992
+31.08.1942-28.10.1942 62nd Army
+28.10.1942-09.12.1942 Volga Military District
+09.12.1942-31.12.1942 5th Shock Army
+31.12.1942-03.01.1943 South-Western Front
+03.01.1943-25.02.1943 3rd Guards Army
+25.02.1943-08.08.1943 South-Western Front
+08.08.1943-26.08.1943 3rd Guards Army
+26.08.1943-04.09.1943 South-Western Front
+04.09.1943-30.09.1943 3rd Guards Army
+30.09.1943-17.10.1943 South-Western Front
+17.10.1943-20.10.1943 Southern Front
+20.10.1943-30.10.1943 4th Ukrainian Front
+30.10.1943-25.11.1943 46th Army
+25.11.1943-23.12.1943 8th Guards Army
+23.12.1943-04.06.1944 3rd Ukrainian Front
+04.06.1944-31.08.1944 2nd Ukrainian Front
+31.08.1944-05.09.1944 7th Guards Army
+05.09.1944-17.09.1944 2nd Ukrainian Front
+17.09.1944-26.09.1944 7th Guards Army
+26.09.1944-20.10.1944 27th Army
+20.10.1944-06.11.1944 2nd Ukrainian Front
+06.11.1944-27.11.1944 7th Guards Army
+27.11.1944-25.01.1945 2nd Ukrainian Front
+25.01.1945-19.03.1945 4th Guards Army
+19.03.1945-22.03.1945 9th Guards Army
+22.03.1945-14.04.1945 46th Army
+14.04.1945-09.05.1945 2nd Ukrainian Front
+! 31.08.1942-16.10.1942 Maj.-Gen. A. F. Popov
+! 29.11.1942-11.03.1944 Maj.-Gen./Lt.-Gen. Ye. G. Pushkin
+! 12.03.1944-09.05.1945 Maj.-Gen./Lt.-Gen. A. O. Akhmanov
+= 31.08.1942 09.05.1945
+@ su-tk-24 t44571
+17.04.1942-20.04.1942 Southern Front
+20.04.1942-28.06.1942 South-Western Front
+28.06.1942-07.07.1942 Bryansk Front
+07.07.1942-15.08.1942 6th Army
+15.08.1942-15.09.1942 Voronezh Front
+15.09.1942-15.10.1942 6th Army
+15.10.1942-15.12.1942 Supreme Main Command of the Armed Forces
+15.12.1942-26.12.1942 South-Western Front
+! 19.04.1942-26.12.1942 Maj.-Gen. V. M. Badanov
+= 17.04.1942 26.12.1942
+> gtc 2
+@ su-tk-25 t44572
+23.06.1942-11.07.1942 Moscow Military District
+11.07.1942-15.07.1942 Bryansk Front
+15.07.1942-15.08.1942 60th Army
+15.08.1942-15.10.1942 40th Army
+15.10.1942-15.11.1942 Voronezh Front
+15.11.1942-15.12.1942 6th Army
+15.12.1942-31.03.1943 South-Western Front
+31.03.1943-13.07.1943 Supreme Main Command of the Armed Forces
+13.07.1943-24.07.1943 Western Front
+24.07.1943-20.08.1943 11th Guards Army
+20.08.1943-19.11.1943 Supreme Main Command of the Armed Forces
+19.11.1943-20.12.1943 1st Ukrainian Front
+20.12.1943-17.04.1944 13th Army
+17.04.1944-25.08.1944 1st Ukrainian Front
+25.08.1944-15.10.1944 38th Army
+15.10.1944-15.12.1944 1st Ukrainian Front
+15.12.1944-09.05.1945 3rd Guards Army
+! 23.06.1942-15.03.1943 Maj.-Gen. P. P. Pavlov
+! 23.05.1943-04.10.1944 Maj.-Gen. F. G. Anikushkin
+! 10.11.1944-09.05.1945 Maj.-Gen. Ye. I. Fominykh
+= 23.06.1942 09.05.1945
+@ su-tk-26 t44573
+23.06.1942-10.08.1942 Moscow Military District
+10.08.1942-03.09.1942 Bryansk Front
+03.09.1942-27.11.1942 5th Tank Army
+27.11.1942-08.12.1942 21st Army
+! 23.06.1942-08.12.1942 Maj.-Gen. A. G. Rodin
+= 23.06.1942 08.12.1942
+> gtc 1
+# 27. stridsvognkorps sto i Moskva militærdistrikt hele tiden og ble 1. mekaniserte korps 08.09.1942; ikke tatt med på kartet.
+@ su-tk-28 t44190
+23.06.1942-26.07.1942 Stalingrad Military District
+26.07.1942-06.08.1942 1st Tank Army
+06.08.1942-05.09.1942 Stalingrad Front
+05.09.1942-08.09.1942 Supreme Main Command of the Armed Forces
+! 13.07.1942-10.09.1942 Col./Maj.-Gen. G. S. Rodin
+= 23.06.1942 08.09.1942
+> mc 4
+@ su-tk-29 t36877
+22.02.1943-10.03.1943 Moscow Military District
+10.03.1943-09.05.1945 5th Guards Tank Army
+! 21.03.1943-19.04.1944 Col./Maj.-Gen./Lt.-Gen. I. F. Kirichenko
+! 19.04.1944-13.08.1944 Maj.-Gen. Ye. I. Fominykh
+! 13.08.1944-09.05.1945 Maj.-Gen. K. M. Malakhov
+= 22.02.1943 09.05.1945
+@ su-tk-31 t35990
+28.05.1943-15.03.1944 1st Tank Army
+15.03.1944-15.03.1945 1st Ukrainian Front
+15.03.1945-09.05.1945 60th Army
+! 07.06.1943-18.08.1943 Maj.-Gen. D. Kh. Chernienko
+! 22.10.1943-08.01.1945 Maj.-Gen. V. Ye. Grigoryev
+! 08.01.1945-09.05.1945 Maj.-Gen. G. G. Kuznetsov
+= 28.05.1943 09.05.1945
+@ su-tk-26 t36685
+08.12.1942-25.12.1942 Don Front
+25.12.1942-31.03.1943 5th Tank Army
+31.03.1943-15.04.1943 Supreme Main Command of the Armed Forces
+15.04.1943-15.06.1943 Steppe Military District
+15.06.1943-15.08.1943 Bryansk Front
+15.08.1943-20.10.1943 Moscow Military District
+20.10.1943-15.12.1943 Byelorussian Front
+15.12.1943-15.01.1944 65th Army
+15.01.1944-24.02.1944 Byelorussian Front
+24.02.1944-15.03.1944 1st Byelorussian Front
+15.03.1944-16.04.1944 50th Army
+16.04.1944-15.05.1944 1st Byelorussian Front
+15.05.1944-15.06.1944 Supreme Main Command of the Armed Forces
+15.06.1944-15.11.1944 1st Byelorussian Front
+15.11.1944-15.01.1945 2nd Byelorussian Front
+15.01.1945-15.02.1945 70th Army
+15.02.1945-09.05.1945 2nd Byelorussian Front
+! 08.12.1942-06.02.1943 Maj.-Gen./Lt.-Gen. A. G. Rodin
+! 28.04.1943-09.05.1945 Maj.-Gen./Lt.-Gen. M. F. Panov
+= 08.12.1942 09.05.1945
+@ su-tk-24 t44530
+26.12.1942-15.01.1943 South-Western Front
+15.01.1943-15.02.1943 3rd Tank Army
+15.02.1943-15.03.1943 South-Western Front
+15.03.1943-15.07.1943 Voronezh Front
+15.07.1943-15.08.1943 Supreme Main Command of the Armed Forces
+15.08.1943-15.10.1943 21st Army
+15.10.1943-15.11.1943 31st Army
+15.11.1943-15.12.1943 10th Guards Army
+15.12.1943-15.02.1944 Western Front
+15.02.1944-15.04.1944 33rd Army
+15.04.1944-15.06.1944 Supreme Main Command of the Armed Forces
+15.06.1944-15.07.1944 11th Guards Army
+15.07.1944-09.05.1945 3rd Byelorussian Front
+! 26.12.1942-26.06.1943 Lt.-Gen. V. M. Badanov
+! 26.06.1943-09.05.1945 Col./Maj.-Gen./Lt.-Gen. A. S. Burdeyny
+= 26.12.1942 09.05.1945
+@ su-tk-7 t44531
+29.12.1942-31.03.1943 Southern Front
+31.03.1943-15.04.1943 Supreme Main Command of the Armed Forces
+15.04.1943-15.05.1943 Steppe Military District
+15.05.1943-15.09.1943 4th Guards Army
+15.09.1943-15.10.1943 38th Army
+15.10.1943-15.02.1944 Supreme Main Command of the Armed Forces
+15.02.1944-15.04.1944 Leningrad Front
+15.04.1944-15.05.1944 2nd Shock Army
+15.05.1944-15.12.1944 5th Guards Tank Army
+15.12.1944-15.02.1945 2nd Byelorussian Front
+15.02.1945-15.03.1945 19th Army
+15.03.1945-09.05.1945 2nd Byelorussian Front
+! 29.12.1942-18.03.1943 Lt.-Gen. P. A. Rotmistrov
+! 02.03.1943-11.08.1944 Maj.-Gen. I. A. Vovchenko
+! 11.08.1944-09.05.1945 Lt.-Gen. A. P. Panfilov
+= 29.12.1942 09.05.1945
+@ su-tk-17 t37136
+03.01.1943-31.01.1943 South-Western Front
+01.02.1943-23.02.1943 Operational Group of Lt. Gen. Popov
+24.02.1943-11.03.1943 South-Western Front
+11.03.1943-15.04.1943 Supreme Main Command of the Armed Forces
+15.04.1943-09.07.1943 Steppe Military District
+09.07.1943-15.08.1943 28th Army
+15.08.1943-15.09.1943 Voronezh Front
+15.09.1943-15.12.1943 Supreme Main Command of the Armed Forces
+15.12.1943-15.01.1944 1st Ukrainian Front
+15.01.1944-15.06.1944 60th Army
+15.06.1944-15.07.1944 1st Guards Army
+15.07.1944-15.08.1944 60th Army
+15.08.1944-15.02.1945 1st Ukrainian Front
+15.02.1945-09.05.1945 5th Guards Army
+! 03.01.1943-09.05.1945 Maj.-Gen./Lt.-Gen. P. P. Poluboyarov
+= 03.01.1943 09.05.1945
+@ su-tk-4 t37137
+07.02.1943-15.03.1943 Voronezh Front
+15.03.1943-15.04.1943 40th Army
+15.04.1943-15.07.1943 Voronezh Front
+15.07.1943-15.09.1943 6th Guards Army
+15.09.1943-20.10.1943 Voronezh Front
+20.10.1943-15.12.1943 38th Army
+15.12.1943-25.01.1944 1st Ukrainian Front
+25.01.1944-09.05.1945 6th Tank Army
+! 07.02.1943-20.01.1944 Maj.-Gen./Lt.-Gen. A. G. Kravchenko
+! 21.01.1944-25.08.1944 Lt.-Gen. V. M. Alekseyev
+! 27.08.1944-09.05.1945 Maj.-Gen./Lt.-Gen. M. I. Savelyev
+= 07.02.1943 09.05.1945
+@ su-tk-12 t44534
+26.07.1943-09.05.1945 3rd Guards Tank Army
+! 26.07.1943-24.09.1943 Maj.-Gen. M. I. Zinkovich
+! 08.10.1943-29.04.1944 Maj.-Gen./Lt.-Gen. A. P. Panfilov
+! 29.04.1944-10.04.1945 Maj.-Gen. V. V. Novikov
+! 10.04.1945-09.05.1945 Maj.-Gen. V. A. Mitrofanov
+= 26.07.1943 09.05.1945
+@ su-tk-15 t44535
+26.07.1943-09.05.1945 3rd Guards Tank Army
+! 07.08.1943-14.12.1943 Maj.-Gen. K. F. Suleykov
+! 14.12.1943-21.07.1944 Maj.-Gen. S. A. Ivanov
+! 08.10.1944-10.04.1945 Maj.-Gen. S. A. Ivanov
+! 13.04.1945-09.05.1945 Maj.-Gen. V. V. Novikov
+= 26.07.1943 09.05.1945
+@ su-tk-2 t36876
+19.09.1943-20.11.1943 40th Army
+20.11.1943-30.11.1943 38th Army
+30.11.1943-10.05.1944 Supreme Main Command of the Armed Forces
+10.05.1944-27.08.1944 2nd Tank Army
+27.08.1944-15.09.1944 1st Byelorussian Front
+15.09.1944-15.10.1944 47th Army
+15.10.1944-15.11.1944 65th Army
+15.11.1944-15.02.1945 2nd Byelorussian Front
+15.02.1945-15.04.1945 2nd Shock Army
+15.04.1945-09.05.1945 2nd Byelorussian Front
+! 19.09.1943-09.05.1945 Lt.-Gen. A. F. Popov
+= 19.09.1943 09.05.1945
+@ su-tk-3 t44537
+20.11.1944-09.05.1945 2nd Guards Tank Army
+! 20.11.1944-09.05.1945 Maj.-Gen. N. D. Vedeneyev
+= 20.11.1944 09.05.1945
+@ su-tk-30 t44577
+11.03.1943-02.06.1943 Ural Military District
+02.06.1943-25.06.1943 Moscow Military District
+25.06.1943-23.10.1943 4th Tank Army
+! 28.03.1943-23.10.1943 Maj.-Gen./Lt.-Gen. G. S. Rodin
+= 11.03.1943 23.10.1943
+> gtc 10
+@ su-tk-30 t44538
+23.10.1943-17.03.1945 4th Tank Army
+17.03.1945-09.05.1945 4th Guards Tank Army
+! 23.10.1943-15.03.1944 Lt.-Gen. G. S. Rodin
+! 16.03.1944-09.05.1945 Maj.-Gen./Lt.-Gen. Ye. Ye. Belov
+= 23.10.1943 09.05.1945
+@ su-tk-6 t44539
+23.10.1943-25.04.1944 1st Tank Army
+25.04.1944-09.05.1945 1st Guards Tank Army
+! 23.10.1943-25.08.1944 Lt.-Gen. A. L. Getman
+! 25.08.1944-09.05.1945 Col. A. Kh. Babadzhanyan
+= 23.10.1943 09.05.1945
+@ su-tk-16 t44540
+20.11.1944-15.01.1945 8th Guards Army
+15.01.1945-09.05.1945 2nd Guards Tank Army
+! 20.11.1944-18.04.1945 Maj.-Gen. N. M. Telyakov
+! 27.04.1945-09.05.1945 Maj.-Gen. M. F. Salminov
+= 20.11.1944 09.05.1945
+@ su-mk-1 t50356
+08.09.1942-15.10.1942 Kalinin Front
+15.10.1942-15.02.1943 41st Army
+15.02.1943-15.03.1943 4th Shock Army
+15.03.1943-15.04.1943 Supreme Main Command of the Armed Forces
+15.04.1943-09.07.1943 Steppe Military District
+09.07.1943-15.09.1943 53rd Army
+15.09.1943-15.11.1943 37th Army
+15.11.1943-15.01.1944 2nd Ukrainian Front
+15.01.1944-15.06.1944 Supreme Main Command of the Armed Forces
+15.06.1944-15.09.1944 1st Byelorussian Front
+15.09.1944-20.11.1944 2nd Tank Army
+20.11.1944-09.05.1945 2nd Guards Tank Army
+! 08.09.1942-10.02.1943 Maj.-Gen./Lt.-Gen. M. D. Solomatin
+! 10.02.1943-09.05.1945 Lt.-Gen. S. M. Krivoshein
+= 08.09.1942 09.05.1945
+@ su-mk-2 t54587
+08.09.1942-03.10.1942 Supreme Main Command of the Armed Forces
+03.10.1942-15.11.1942 43rd Army
+15.11.1942-01.05.1943 3rd Shock Army
+01.05.1943-10.07.1943 Steppe Military District
+10.07.1943-14.07.1943 Steppe Front
+14.07.1943-26.07.1943 3rd Guards Tank Army
+! 08.09.1942-26.07.1943 Maj.-Gen./Lt.-Gen. I. P. Korchagin
+= 08.09.1942 26.07.1943
+> gmc 7
+@ su-tk-8 t54658
+17.09.1942-05.10.1942 Supreme Main Command of the Armed Forces
+05.10.1942-15.02.1943 22nd Army
+15.02.1943-23.10.1943 1st Tank Army
+! 18.09.1942-30.01.1943 Maj.-Gen./Lt.-Gen. M. Ye. Katukov
+! 07.02.1943-23.10.1943 Maj.-Gen./Lt.-Gen. S. M. Krivoshein
+= 18.09.1942 23.10.1943
+> gmc 8
+@ su-tk-28 t50208
+15.09.1942-15.10.1942 Volga Military District
+15.10.1942-15.11.1942 Stalingrad Military District
+15.11.1942-18.12.1942 57th Army
+! 11.10.1942-18.12.1942 Maj.-Gen. V. T. Volsky
+= 10.09.1942 18.12.1942
+> gmc 3
+@ su-tk-22 t174776
+12.09.1942-30.10.1942 Moscow Military District
+30.10.1942-15.11.1942 Bryansk Front
+15.11.1942-15.12.1942 South-Western Front
+15.12.1942-10.02.1943 5th Tank Army
+10.02.1943-15.04.1943 Volga Military District
+15.04.1943-15.05.1943 Steppe Military District
+15.05.1943-27.07.1943 Supreme Main Command of the Armed Forces
+27.07.1943-15.08.1943 Western Front
+15.08.1943-15.09.1943 33rd Army
+15.09.1943-23.10.1943 Western Front
+23.10.1943-25.01.1944 Supreme Main Command of the Armed Forces
+25.01.1944-12.09.1944 6th Tank Army
+! 02.11.1942-12.09.1944 Maj.-Gen./Lt.-Gen. M. V. Volkov
+= 08.09.1942 12.09.1944
+> gmc 9
+@ su-tk-14 t192088
+26.11.1942-08.12.1942 Moscow Military District
+08.12.1942-18.12.1942 Stalingrad Front
+18.12.1942-09.01.1943 2nd Guards Army
+! 26.11.1942-09.01.1943 Maj.-Gen. S. I. Bogdanov
+= 26.11.1942 09.01.1943
+> gmc 5
+@ su-mk-7 t192051
+01.08.1943-01.10.1943 Moscow Military District
+01.10.1943-20.10.1943 Steppe Front
+20.10.1943-15.08.1944 2nd Ukrainian Front
+15.08.1944-15.09.1944 3rd Ukrainian Front
+15.09.1944-15.11.1944 2nd Ukrainian Front
+15.11.1944-15.02.1945 3rd Ukrainian Front
+15.02.1945-15.04.1945 Supreme Main Command of the Armed Forces
+15.04.1945-09.05.1945 2nd Ukrainian Front
+! 15.12.1943-09.05.1945 Maj.-Gen. F. G. Katkov
+= 01.08.1943 09.05.1945
+@ su-mk-8 t50358
+15.01.1943-02.11.1943 Moscow Military District
+02.11.1943-10.04.1944 2nd Ukrainian Front
+10.04.1944-03.12.1944 Supreme Main Command of the Armed Forces
+03.12.1944-09.05.1945 2nd Byelorussian Front
+! 09.08.1943-10.01.1944 Maj.-Gen. A. M. Khasin
+! 17.01.1944-09.05.1945 Maj.-Gen. A. N. Firsovich
+= 02.11.1943 09.05.1945
+@ su-mk-9 t174510
+01.08.1943-13.09.1943 Moscow Military District
+13.09.1943-09.05.1945 3rd Guards Tank Army
+! 01.08.1943-29.04.1944 Maj.-Gen. K. A. Malygin
+! 29.04.1944-09.05.1945 Lt.-Gen. I. P. Sukhov
+= 13.09.1943 09.05.1945
+# 1. gardemek. korps: kilden gir rekkefølgen på overordnede, men ingen datoer. Datoene under er vår egen tidfesting
+# ut fra korpsets kjente operasjoner (Lille Saturn, Donbas, Dnepr, Ungarn) og er merket som egen vurdering (~).
+@ su-gmk-1 t36569
+~ 24.10.1942-08.12.1942 Volga Military District
+~ 08.12.1942-15.01.1943 1st Guards Army
+~ 15.01.1943-15.02.1943 3rd Guards Army
+~ 15.02.1943-15.04.1943 1st Guards Army
+~ 15.04.1943-20.10.1943 South-Western Front
+~ 20.10.1943-15.03.1944 2nd Ukrainian Front
+~ 15.03.1944-15.12.1944 Supreme Main Command of the Armed Forces
+~ 15.12.1944-09.05.1945 3rd Ukrainian Front
+! 24.10.1942-09.05.1945 Maj.-Gen./Lt.-Gen. I. N. Russiyanov
+= 24.10.1942 09.05.1945
+@ su-gmk-2 t174485
+24.10.1942-15.02.1943 2nd Guards Army
+15.02.1943-15.03.1943 Southern Front
+15.03.1943-15.12.1943 2nd Guards Army
+15.12.1943-15.02.1944 4th Ukrainian Front
+15.02.1944-15.05.1944 3rd Ukrainian Front
+15.05.1944-15.09.1944 Supreme Main Command of the Armed Forces
+15.09.1944-15.11.1944 2nd Ukrainian Front
+15.11.1944-15.12.1944 46th Army
+15.12.1944-15.02.1945 3rd Ukrainian Front
+15.02.1945-15.04.1945 46th Army
+15.04.1945-09.05.1945 6th Guards Tank Army
+! 24.10.1942-09.05.1945 Maj.-Gen./Lt.-Gen. K. V. Sviridov
+= 24.10.1942 09.05.1945
+@ su-tk-28 t37242
+18.12.1942-15.03.1943 51st Army
+15.03.1943-15.05.1943 Southern Front
+15.05.1943-09.07.1943 Steppe Military District
+09.07.1943-15.10.1943 47th Army
+15.10.1943-15.06.1944 Supreme Main Command of the Armed Forces
+15.06.1944-15.07.1944 3rd Byelorussian Front
+15.07.1944-15.08.1944 1st Baltic Front
+15.08.1944-15.09.1944 51st Army
+15.09.1944-15.10.1944 1st Baltic Front
+15.10.1944-15.11.1944 61st Army
+15.11.1944-15.12.1944 1st Baltic Front
+15.12.1944-15.01.1945 4th Shock Army
+15.01.1945-15.02.1945 1st Baltic Front
+15.02.1945-01.04.1945 2nd Baltic Front
+01.04.1945-09.05.1945 Courland Group of Forces
+! 18.12.1942-03.01.1943 Maj.-Gen. V. T. Volsky
+! 03.05.1943-09.05.1945 Maj.-Gen./Lt.-Gen. V. T. Obukhov
+= 18.12.1942 09.05.1945
+@ su-tk-13 t174507
+09.01.1943-15.02.1943 51st Army
+15.02.1943-15.03.1943 2nd Guards Army
+15.03.1943-15.07.1943 Southern Front
+15.07.1943-15.08.1943 2nd Guards Army
+15.08.1943-20.10.1943 Southern Front
+20.10.1943-15.12.1943 4th Ukrainian Front
+15.12.1943-15.01.1944 3rd Guards Army
+15.01.1944-15.10.1944 3rd Ukrainian Front
+15.10.1944-15.12.1944 2nd Ukrainian Front
+15.12.1944-15.01.1945 6th Guards Tank Army
+15.01.1945-15.04.1945 2nd Ukrainian Front
+15.04.1945-09.05.1945 Supreme Main Command of the Armed Forces
+! 09.01.1943-31.03.1944 Maj.-Gen./Lt.-Gen. T. I. Tanaschishin
+! 31.03.1944-09.05.1945 Maj.-Gen./Lt.-Gen. V. I. Zhdanov
+= 09.01.1943 09.05.1945
+@ su-tk-14 t174508
+09.01.1943-15.02.1943 2nd Guards Army
+15.02.1943-15.03.1943 Southern Front
+15.03.1943-15.05.1944 5th Guards Tank Army
+15.05.1944-15.02.1945 Supreme Main Command of the Armed Forces
+15.02.1945-24.03.1945 4th Ukrainian Front
+24.03.1945-09.05.1945 4th Guards Tank Army
+! 21.03.1943-13.04.1945 Maj.-Gen. B. M. Skvortsov
+! 14.04.1945-09.05.1945 Maj.-Gen. I. P. Yermakov
+= 09.01.1943 09.05.1945
+@ su-gmk-6 t174509
+28.06.1943-20.07.1943 Moscow Military District
+20.07.1943-17.03.1945 4th Tank Army
+17.03.1945-09.05.1945 4th Guards Tank Army
+! 28.06.1943-07.12.1944 Maj.-Gen./Lt.-Gen. A. I. Akimov
+= 28.06.1943 09.05.1945
+@ su-mk-2 t174773
+26.07.1943-15.09.1943 2nd Tank Army
+15.09.1943-15.10.1943 60th Army
+15.10.1943-15.10.1944 Supreme Main Command of the Armed Forces
+15.10.1944-15.11.1944 3rd Byelorussian Front
+15.11.1944-15.03.1945 1st Ukrainian Front
+15.03.1945-15.04.1945 59th Army
+15.04.1945-09.05.1945 1st Ukrainian Front
+! 26.07.1943-09.05.1945 Lt.-Gen. I. P. Korchagin
+= 26.07.1943 09.05.1945
+@ su-tk-8 t174774
+23.10.1943-25.04.1944 1st Tank Army
+25.04.1944-09.05.1945 1st Guards Tank Army
+! 23.10.1943-03.01.1944 Lt.-Gen. S. M. Krivoshein
+! 03.01.1944-09.05.1945 Maj.-Gen. I. F. Dryomov
+= 23.10.1943 09.05.1945
+@ su-tk-22 t174775
+12.09.1944-09.05.1945 6th Guards Tank Army
+! 12.09.1944-09.05.1945 Lt.-Gen. M. V. Volkov
+= 12.09.1944 09.05.1945

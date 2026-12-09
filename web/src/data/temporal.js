@@ -57,7 +57,8 @@ export function derivePositions(units) {
   // 2) ovenfra og ned: plasser resten i en rekke ved overordnet
   const place = (u) => {
     const ch = kids.get(u.id) || [];
-    const missing = ch.filter((c) => !c.p);
+    // enheter i Stavkas reserve uten egen posisjon (f.eks. stridsvognkorps under oppfriskning) tegnes ikke ved Moskva
+    const missing = u.id === 'stavka' ? [] : ch.filter((c) => !c.p);
     if (u.p && missing.length) {
       const km = SPACING_KM[missing[0].echelon] || 5;
       const n = missing.length;

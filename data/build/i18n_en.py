@@ -537,8 +537,10 @@ CITIES = {"Moskva": "Moscow", "Warszawa": "Warsaw", "Wien": "Vienna", "Orsja": "
 
 COVERAGE = {
     "Sovjetiske fronter: navnehistorikk og sjefer for 25 frontstaber": "Soviet fronts: name history and commanders for 25 front headquarters",
-    "Sovjetiske armeer, sjokk-, garde-, stridsvogn- og luftarmeer: tilknytning til front og skjematiske spor, avrundet til kjente operasjoner":
-        "Soviet armies, shock, guards, tank and air armies: front assignments and schematic tracks, rounded to known operations",
+    "Sovjetiske armeer, sjokk-, garde-, stridsvogn- og luftarmeer: daterte fronttilknytninger (valka.cz/Feskov) og skjematiske spor":
+        "Soviet armies, shock, guards, tank and air armies: dated front assignments (valka.cz/Feskov) and schematic tracks",
+    "38 sovjetiske stridsvogn- og mekaniserte korpslinjer 1942–45 med gardeomdøping, sjefer og overordnet armé/front (plassering avledet)":
+        "38 Soviet tank and mechanised corps lineages 1942–45 with Guards redesignations, commanders and parent army/front (placement derived)",
     "Sovjetisk slagorden 22.06.1941 ned til divisjon i de vestlige militærdistriktene og Stavkas reservearmeer":
         "Soviet order of battle on 22 June 1941 down to division in the western military districts and the Stavka reserve armies",
     "Navnehistorikk og sjefer": "Name history and commanders",
@@ -549,8 +551,8 @@ COVERAGE = {
     "Demonstrasjon: IR 135 ned til lag (KStN-mal)": "Demonstration: IR 135 down to squad (KStN template)",
     "Faktiske stridsvogntall for 17 panserdivisjoner (22.06.1941); autorisert KStN-oppsett for infanteri- og panserdivisjoner":
         "Actual tank figures for 17 panzer divisions (22 June 1941); authorized KStN establishments for infantry and panzer divisions",
-    "Slag med trefninger under; sjefer, styrker, tap og forløp dag for dag for de store slagene":
-        "Battles with their engagements; commanders, strengths, losses and day-by-day course for the major battles",
+    "Slag med trefninger under; sjefer, styrker, tap og forløp dag for dag for de store slagene; deltakende avdelinger på begge sider":
+        "Battles with their engagements; commanders, strengths, losses and day-by-day course for the major battles; participating units on both sides",
     "Samlet personell på 26 datoer, materiell på 7 datoer og tap per kvartal/år for hele østfronten":
         "Total personnel on 26 dates, equipment on 7 dates and losses per quarter/year for the whole Eastern Front",
     "Luftflåtene i øst med sjefer (skjematisk plassert ved armégruppen de støttet) og flybeholdning 21.06.1941; Luftwaffe i øst per type på 5 datoer og sovjetisk flyvåpen per type på 7 datoer":

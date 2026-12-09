@@ -182,7 +182,10 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
     const tags = []; // SS/LW/VVS-merkelapper tegnes øverst, så de ikke skjules av andre symboler
     const air = (u) => markOf(u) === 'lw' || markOf(u) === 'vvs';
     const fo = (u) => (sideOf(u) === state.focus ? 1 : 0); // siden med fokus tegnes øverst
-    const list = state.units.filter((u) => u.p && (echRank(u.echelon) <= (u.nation === 'SU' ? maxSu : maxR) || u.id === state.selected) && (state.showAir || !air(u)))
+    // valgt slag: deltakerne på begge sider vises uavhengig av zoomnivå og tones ikke ned
+    const det = state.evDetail && state.evDetail.id === state.selEvent ? state.evDetail : null;
+    const part = new Set((det?.participants || []).map((p) => p.unit));
+    const list = state.units.filter((u) => u.p && (echRank(u.echelon) <= (u.nation === 'SU' ? maxSu : maxR) || u.id === state.selected || part.has(u.id)) && (state.showAir || !air(u)))
       .sort((a, b) => fo(a) - fo(b) || echRank(b.echelon) - echRank(a.echelon));
     for (const u of list) {
       const [x, y] = P(u.p.lon, u.p.lat);
@@ -191,8 +194,9 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
       const g = document.createElementNS(NS, 'g');
       const derived = u.p.mode === 'derived' || u.p.mode === 'centroid' || u.p.mode === 'support';
       const mk = markOf(u);
-      const dim = !fo(u);
-      g.setAttribute('class', 'u' + (derived ? ' derived' : '') + (mk ? ' mk-' + mk : '') + (dim ? ' dim' : '') + (state.selected === u.id ? ' sel' : ''));
+      const inEv = part.has(u.id);
+      const dim = !fo(u) && !inEv;
+      g.setAttribute('class', 'u' + (derived ? ' derived' : '') + (mk ? ' mk-' + mk : '') + (dim ? ' dim' : '') + (inEv ? ' part' : '') + (state.selected === u.id ? ' sel' : ''));
       g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`);
       let s = `<circle class="ring" r="${Math.max(d.w, d.h) / 2 + 4}"/>`;
       s += `<use href="#${d.id}" x="${-d.ax}" y="${-d.ay}" width="${d.w}" height="${d.h}"/>`;
@@ -201,7 +205,7 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
       // merkelapp for Waffen-SS og Luftwaffe til venstre for symbolet
       const tw = mk === 'ss' ? 17 : mk === 'lw' ? 19 : 25;
       if (mk) tags.push(`<g class="tag tag-${mk}${dim ? ' dim' : ''}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><g transform="translate(${(-d.ax - tw - 2).toFixed(1)},-5.5)"><rect width="${tw}" height="11" rx="2"/><text x="${tw / 2}" y="8.6">${TAG[mk]}</text></g></g>`);
-      if (labelVisible(u)) s += `<text x="${d.w - d.ax + 3}" y="4">${h(u.short || u.name)}</text>`;
+      if (labelVisible(u) || inEv) s += `<text x="${d.w - d.ax + 3}" y="4">${h(u.short || u.name)}</text>`;
       g.innerHTML = s;
       g.addEventListener('click', (ev) => { ev.stopPropagation(); handlers.unit(u.id); });
       g.addEventListener('mouseenter', (ev) => showTip(ev, u));

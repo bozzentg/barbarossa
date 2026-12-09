@@ -114,6 +114,7 @@ select,input[type=date],input[type=search]{font-size:16px;color:var(--ink);backg
 #map .u{cursor:pointer}
 #map .u text{font:600 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink)}
 #map .u.derived{opacity:.78}#map .u.derived text{font-style:italic}
+#map .u.part .ring{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 2;fill:var(--hi);fill-opacity:.25}
 #map .u.sel .ring{stroke:var(--ink);stroke-width:2;fill:var(--hi);fill-opacity:.55}
 #map .u .ring{fill:none;stroke:none}
 #map .u .enc{fill:none;stroke:var(--su);stroke-width:2;stroke-dasharray:3 2}
@@ -374,3 +375,6 @@ h4.sub{font-size:16px;margin-top:18px}
 .legend .lghead:first-child{margin-top:0}
 .legend .dimmed{opacity:.38}
 .eqgrid.rev > .eqc:first-child{order:2}
+
+/* deltakere i slag, gruppert per side */
+.parts{display:flex;flex-wrap:wrap;gap:4px 10px}.parts .pt{display:inline-flex;align-items:center;gap:4px}.parts .pt svg{flex:none}

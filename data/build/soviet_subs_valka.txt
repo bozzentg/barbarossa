@@ -1,0 +1,728 @@
+# Rå «Nadřízené velitelství / Higher Command» fra valka.cz (speil armedconflicts.com), hentet 2026-12-09.
+# Format: "@ su-id tNNNN" og så linjer "DD.MM.YYYY-DD.MM.YYYY Navn". DD = ukjent dag i kilden.
+@ su-3a t44662
+21.06.1941-05.07.1941 Western Front
+05.07.1941-10.07.1941 Main Command of the Armed Forces
+10.07.1941-01.08.1941 Supreme Command of the Armed Forces
+01.08.1941-25.08.1941 Central Front
+25.08.1941-11.11.1941 Bryansk Front
+11.11.1941-24.12.1941 South-Western Front
+24.12.1941-13.03.1943 Bryansk Front
+13.03.1943-27.03.1943 Central Front
+27.03.1943-28.03.1943 Orel Front
+28.03.1943-08.10.1943 Bryansk Front
+08.10.1943-20.10.1943 Central Front
+20.10.1943-24.02.1944 Byelorussian Front
+24.02.1944-05.04.1944 1st Byelorussian Front
+05.04.1944-16.04.1944 Byelorussian Front
+16.04.1944-05.07.1944 1st Byelorussian Front
+05.07.1944-10.02.1945 2nd Byelorussian Front
+10.02.1945-16.04.1945 3rd Byelorussian Front
+16.04.1945-10.06.1945 1st Byelorussian Front
+@ su-4a t54877
+26.09.1941-18.12.1941 Supreme Main Command of the Armed Forces
+18.12.1941-23.04.1942 Volkhov Front
+23.04.1942-09.06.1942 Volkhov Group of Forces
+09.06.1942-25.11.1943 Volkhov Front
+@ su-5a t44613
+11.10.1941-12.10.1941 Moscow Reserve Front
+12.10.1941-24.04.1944 Western Front
+24.04.1944-20.04.1945 3rd Byelorussian Front
+20.04.1945-DD.05.1945 Supreme Main Command of the Armed Forces
+# su-6a 1. formasjon (t54803) står bare som Sørvestfronten til 10.08.1941; vi beholder overføringen til Sørfronten 25.07.1941
+# (Ponedelin-gruppen, jf. Boevoj sostav 1.8.1941), så den perioden er ikke tatt med her.
+@ su-6a t54804
+25.08.1941-27.09.1941 Southern Front
+27.09.1941-10.06.1942 South-Western Front
+@ su-6a t54805
+07.07.1942-09.07.1942 Supreme Main Command of the Armed Forces
+09.07.1942-19.12.1942 Voronezh Front
+19.12.1942-20.10.1943 South-Western Front
+20.10.1943-18.07.1944 3rd Ukrainian Front
+18.07.1944-10.12.1944 Supreme Main Command of the Armed Forces
+10.12.1944-10.06.1945 1st Ukrainian Front
+@ su-7a t55532
+24.06.1941-27.08.1941 Northern Front
+27.08.1941-01.09.1941 Leningrad Front
+01.09.1941-25.09.1941 Karelian Front
+25.09.1941-24.02.1944 Supreme Main Command of the Armed Forces
+24.02.1944-04.10.1944 Karelian Front
+@ su-8a t22670
+18.06.1941-14.07.1941 North-Western Front
+14.07.1941-26.08.1941 Northern Front
+26.08.1941-23.04.1942 Leningrad Front
+23.04.1942-09.06.1942 Volkhov Group of Forces
+09.06.1942-16.02.1944 Volkhov Front
+16.02.1944-DD.06.1945 Leningrad Front
+@ su-9a t174013
+21.06.1941-04.06.1942 Southern Front
+04.06.1942-12.07.1942 South-Western Front
+12.07.1942-28.07.1942 Southern Front
+28.07.1942-09.08.1942 Don Group of Forces
+15.08.1942-24.01.1943 Northern Group of Forces
+24.01.1943-06.11.1943 North-Caucasian Front
+@ su-10a t55664
+01.11.1941-01.12.1941 Supreme Main Command of the Armed Forces
+01.12.1941-21.02.1944 Western Front
+21.02.1944-24.02.1944 Byelorussian Front
+24.02.1944-05.04.1944 1st Byelorussian Front
+05.04.1944-23.04.1944 Western Front
+@ su-11a t55666
+18.06.1941-10.04.1943 North-Western Front
+10.04.1943-20.04.1943 Supreme Main Command of the Armed Forces
+@ su-11a t257720
+31.03.1943-30.04.1943 North-Western Front
+01.05.1943-31.07.1943 Supreme Main Command of the Armed Forces
+01.08.1943-30.11.1943 Bryansk Front
+01.12.1943-18.12.1943 Byelorussian Front
+@ su-12a t55667
+25.08.1941-28.07.1942 Southern Front
+28.07.1942-19.09.1942 Transcaucasian Front
+@ su-13a t55669
+21.06.1941-24.07.1941 Western Front
+24.07.1941-15.08.1941 Central Front
+15.08.1941-11.11.1941 Bryansk Front
+11.11.1941-24.12.1941 South-Western Front
+24.12.1941-13.03.1943 Bryansk Front
+13.03.1943-06.10.1943 Central Front
+06.10.1943-20.10.1943 Voronezh Front
+20.10.1943-10.06.1945 1st Ukrainian Front
+@ su-14a t179667
+24.06.1941-27.08.1941 Northern Front
+27.08.1941-14.11.1944 Karelian Front
+15.11.1944-15.11.1944 Supreme Main Command of the Armed Forces
+@ su-16a t56245
+10.08.1941-30.04.1943 Western Front
+@ su-16a t36579
+01.05.1943-30.07.1943 Western Front
+30.07.1943-15.10.1943 Bryansk Front
+15.10.1943-20.10.1943 Baltic Front
+20.10.1943-18.11.1943 2nd Baltic Front
+18.11.1943-22.04.1944 1st Baltic Front
+22.04.1944-27.05.1944 Supreme Main Command of the Armed Forces
+27.05.1944-13.02.1945 3rd Byelorussian Front
+13.02.1945-25.02.1945 1st Baltic Front
+25.02.1945-09.07.1945 Samland Group of Forces
+@ su-18a t34361
+21.06.1941-28.07.1942 Southern Front
+28.07.1942-17.08.1942 Primorsky Group of Forces
+03.09.1942-05.02.1943 Black Sea Group of Forces
+05.02.1943-20.11.1943 North Caucasus Front
+20.11.1943-30.11.1943 Supreme Main Command of the Armed Forces
+30.11.1943-05.08.1944 1st Ukrainian Front
+05.08.1944-10.06.1945 4th Ukrainian Front
+@ su-19a t54667
+04.04.1942-15.11.1944 Karelian Front
+15.11.1944-29.01.1945 Supreme Main Command of the Armed Forces
+29.01.1945-25.07.1945 2nd Byelorussian Front
+@ su-20a t163937
+20.11.1941-30.11.1941 Supreme Main Command of the Armed Forces
+30.11.1941-22.07.1943 Western Front
+23.07.1943-08.08.1943 Supreme Main Command of the Armed Forces
+09.08.1943-31.08.1943 Kalinin Front
+01.09.1943-14.10.1943 Supreme Main Command of the Armed Forces
+15.10.1943-20.10.1943 Baltic Front
+20.10.1943-04.11.1943 2nd Baltic Front
+04.11.1943-10.04.1944 Supreme Main Command of the Armed Forces
+10.04.1944-18.04.1944 Leningrad Front
+@ su-21a t163934
+23.06.1941-02.07.1941 Main Command of the Armed Forces
+02.07.1941-26.07.1941 Western Front
+26.07.1941-25.08.1941 Central Front
+25.08.1941-06.09.1941 Bryansk Front
+06.09.1941-01.10.1941 South-Western Front
+@ su-21a t257351
+01.10.1941-12.07.1942 South-Western Front
+12.07.1942-30.09.1942 Stalingrad Front
+30.09.1942-22.10.1942 Don Front
+22.10.1942-28.11.1942 South-Western Front
+28.11.1942-03.02.1943 Don Front
+03.02.1943-15.02.1943 Supreme Main Command of the Armed Forces
+15.02.1943-14.03.1943 Central Front
+14.03.1943-16.04.1943 Voronezh Front
+@ su-21a t36576
+01.05.1943-30.09.1943 Voronezh Front
+30.09.1943-15.10.1943 Supreme Main Command of the Armed Forces
+15.10.1943-19.10.1943 Baltic Front
+20.10.1943-30.05.1944 2nd Baltic Front
+30.05.1944-08.02.1945 1st Baltic Front
+09.02.1945-01.04.1945 2nd Baltic Front
+01.04.1945-29.05.1945 Courland Group of Forces
+@ su-22a t59732
+23.06.1941-02.07.1941 Main Command of the Armed Forces
+02.07.1941-19.10.1941 Western Front
+19.10.1941-10.03.1943 Kalinin Front
+@ su-22a t257363
+10.03.1943-13.10.1943 North-Western Front
+13.10.1943-20.10.1943 Baltic Front
+20.10.1943-01.04.1945 2nd Baltic Front
+01.04.1945-23.04.1945 Leningrad Front
+23.04.1945-DD.05.1945 Supreme Main Command of the Armed Forces
+@ su-23a t163933
+24.06.1941-26.08.1941 Northern Front
+26.08.1941-23.04.1942 Leningrad Front
+23.04.1942-09.06.1942 Leningrad Group of Forces
+09.06.1942-09.07.1945 Leningrad Front
+@ su-24a t34437
+27.06.1941-10.07.1941 Main Command of the Armed Forces
+10.07.1941-14.07.1941 Supreme Command of the Armed Forces
+15.07.1941-29.07.1941 Front of Reserve Armies
+29.07.1941-10.10.1941 Reserve Front
+@ su-24a t163928
+01.09.1942-28.09.1942 Stalingrad Front
+28.09.1942-31.01.1943 Don Front
+31.01.1943-11.03.1943 Supreme Main Command of the Armed Forces
+11.03.1943-19.03.1943 Reserve Front
+19.03.1943-06.04.1943 Supreme Main Command of the Armed Forces
+06.04.1943-13.04.1943 Reserve Front
+13.04.1943-16.04.1943 Steppe Military District
+@ su-24a t36182
+05.05.1943-09.07.1943 Steppe Military District
+09.07.1943-23.07.1943 Steppe Front
+23.07.1943-13.08.1943 Supreme Main Command of the Armed Forces
+13.08.1943-02.09.1943 Voronezh Front
+02.09.1943-20.10.1943 Steppe Front
+20.10.1943-05.09.1944 2nd Ukrainian Front
+05.09.1944-03.11.1944 Supreme Main Command of the Armed Forces
+03.11.1944-03.06.1945 3rd Ukrainian Front
+@ su-26a t54671
+04.04.1942-14.11.1944 Karelian Front
+15.11.1944-16.01.1945 Supreme Main Command of the Armed Forces
+@ su-27a t36210
+25.12.1941-21.01.1942 North-Western Front
+21.01.1942-16.10.1943 Kalinin Front
+16.10.1943-04.07.1944 1st Baltic Front
+04.07.1944-08.08.1944 2nd Baltic Front
+08.08.1944-06.02.1945 1st Baltic Front
+06.02.1945-29.03.1945 2nd Baltic Front
+29.03.1945-DD.06.1945 Courland Group of Forces
+@ su-27a2 t80941
+01.06.1942-DD.03.1943 North-Western Front
+@ su-27a2 t257726
+31.03.1943-24.05.1943 Supreme Main Command of the Armed Forces
+25.05.1943-09.07.1943 Steppe Military District
+09.07.1943-18.07.1943 Steppe Front
+18.07.1943-16.10.1943 Voronezh Front
+16.10.1943-12.02.1944 1st Ukrainian Front
+12.02.1944-17.02.1945 2nd Ukrainian Front
+17.02.1945-15.06.1945 3rd Ukrainian Front
+@ su-28a t79882
+15.11.1941-01.04.1942 Supreme Main Command of the Armed Forces
+@ su-28a t257745
+01.04.1942-10.04.1942 Supreme Main Command of the Armed Forces
+10.04.1942-12.07.1942 South-Western Front
+12.07.1942-22.07.1942 Southern Front
+@ su-28a t257750
+31.08.1942-10.09.1942 Stalingrad Military District
+10.09.1942-28.09.1942 South-Eastern Front
+28.09.1942-30.12.1942 Stalingrad Front
+30.12.1942-13.05.1943 Southern Front
+@ su-28a t257753
+20.05.1943-16.10.1943 Southern Front
+16.10.1943-07.02.1944 4th Ukrainian Front
+# su-28a t57970 (fra 23.02.1944) har bare månedsdatoer og står som Stavka-reserve hele sommeren 1944,
+# mens armeen kjempet i 1. hviterussiske front under Bagration; vi beholder egne datoer for 1944–45.
+@ su-29a t34699
+12.07.1941-20.07.1941 Front of Reserve Armies
+20.07.1941-17.10.1941 Western Front
+17.10.1941-31.08.1942 Kalinin Front
+01.09.1942-30.01.1943 Western Front
+# 42. og 38. armé: valka.cz; dager kilden bare har som måned (DD) er hentet fra russisk Wikipedia-artikkel om armeen.
+@ su-42a t35984
+03.08.1941-23.04.1942 Leningrad Front
+23.04.1942-09.06.1942 Leningrad Group of Forces
+09.06.1942-21.04.1944 Leningrad Front
+21.04.1944-28.07.1944 3rd Baltic Front
+28.07.1944-10.08.1944 Supreme Main Command of the Armed Forces
+10.08.1944-01.04.1945 2nd Baltic Front
+01.04.1945-10.06.1945 Leningrad Front
+@ su-38a t45009
+04.08.1941-12.07.1942 South-Western Front
+12.07.1942-17.07.1942 Southern Front
+17.07.1942-23.07.1942 Stalingrad Front
+@ su-38a t45010
+03.08.1942-02.09.1942 Bryansk Front
+02.09.1942-23.03.1943 Voronezh Front
+23.03.1943-27.03.1943 Kursk Front
+27.03.1943-20.10.1943 Voronezh Front
+20.10.1943-30.11.1944 1st Ukrainian Front
+30.11.1944-09.07.1945 4th Ukrainian Front
+@ su-30a t31857
+13.07.1941-20.07.1941 Front of Reserve Armies
+20.07.1941-17.10.1941 Western Front
+17.10.1941-18.11.1941 Kalinin Front
+18.11.1941-16.12.1941 Western Front
+16.12.1941-31.08.1942 Kalinin Front
+31.08.1942-16.04.1943 Western Front
+@ su-30a t31859
+16.04.1943-09.12.1943 Western Front
+09.12.1943-01.04.1945 2nd Baltic Front
+01.04.1945-29.05.1945 Courland Group of Forces
+@ su-31a t45732
+21.10.1941-22.07.1942 Kalinin Front
+22.07.1942-19.04.1944 Western Front
+19.04.1944-01.04.1945 3rd Byelorussian Front
+01.04.1945-21.04.1945 Supreme Main Command of the Armed Forces
+21.04.1945-10.06.1945 1st Ukrainian Front
+@ su-32a t44845
+02.03.1942-15.11.1944 Karelian Front
+15.11.1944-30.08.1945 Supreme Main Command of the Armed Forces
+@ su-33a t45735
+DD.07.1941-DD.07.1941 Front of Mozhaisk Defense Line
+30.07.1941-10.10.1941 Reserve Front
+10.10.1941-19.04.1944 Western Front
+19.04.1944-24.04.1944 3rd Byelorussian Front
+24.04.1944-04.07.1944 2nd Byelorussian Front
+05.07.1944-09.09.1944 3rd Byelorussian Front
+09.09.1944-19.10.1944 Supreme Main Command of the Armed Forces
+19.10.1944-10.06.1945 1st Byelorussian Front
+@ su-34a t37066
+16.07.1941-DD.07.1941 Front of Mozhaisk Defense Line
+DD.07.1941-30.07.1941 Reserve Front
+30.07.1941-03.03.1943 North-Western Front
+@ su-37a t79823
+15.11.1941-DD.07.1942 Southern Front
+DD.07.1942-DD.08.1942 Don Group of Forces
+DD.08.1942-DD.01.1943 Northern Group of Forces
+DD.01.1943-26.07.1943 North-Caucasian Front
+26.07.1943-06.09.1943 Supreme Main Command of the Armed Forces
+07.09.1943-16.10.1943 Steppe Front
+16.10.1943-14.01.1944 2nd Ukrainian Front
+14.01.1944-14.12.1944 3rd Ukrainian Front
+14.12.1944-15.06.1945 Supreme Main Command of the Armed Forces
+@ su-39a t37083
+22.10.1941-22.12.1941 Supreme Main Command of the Armed Forces
+22.12.1941-07.08.1942 Kalinin Front
+@ su-39a t79185
+08.08.1942-20.10.1943 Kalinin Front
+20.10.1943-20.01.1944 1st Baltic Front
+20.01.1944-24.04.1944 Western Front
+24.04.1944-03.07.1944 3rd Byelorussian Front
+03.07.1944-16.07.1944 1st Baltic Front
+16.07.1944-06.02.1945 3rd Byelorussian Front
+06.02.1945-25.02.1945 1st Baltic Front
+25.02.1945-01.05.1945 Samland Group of Forces
+@ su-40a t22715
+26.08.1941-DD.04.1942 South-Western Front
+DD.04.1942-09.07.1942 Bryansk Front
+09.07.1942-20.10.1943 Voronezh Front
+20.10.1943-01.02.1944 1st Ukrainian Front
+01.02.1944-10.06.1945 2nd Ukrainian Front
+@ su-41a t37130
+16.05.1942-27.03.1943 Kalinin Front
+27.03.1943-06.04.1943 Supreme Main Command of the Armed Forces
+@ su-43a t258051
+31.08.1942-DD.09.1942 Western Front
+DD.09.1942-DD.10.1942 Supreme Main Command of the Armed Forces
+DD.10.1942-DD.10.1943 Kalinin Front
+DD.10.1943-DD.01.1945 1st Baltic Front
+DD.01.1945-DD.02.1945 3rd Byelorussian Front
+DD.02.1945-DD.02.1945 1st Baltic Front
+DD.02.1945-DD.05.1945 Samland Group of Forces
+@ su-44a t258073
+20.05.1942-DD.06.1942 North-Caucasian Front
+DD.06.1942-DD.08.1942 Transcaucasian Front
+DD.08.1942-DD.01.1943 Northern Group of Forces
+DD.01.1943-DD.02.1943 North-Caucasian Front
+DD.02.1943-16.10.1943 Southern Front
+16.10.1943-09.11.1943 4th Ukrainian Front
+@ su-46a t37235
+15.05.1942-DD.11.1942 Transcaucasian Front
+DD.11.1942-DD.02.1943 Black Sea Group of Forces
+DD.02.1943-03.03.1943 North-Caucasian Front
+03.03.1943-29.03.1943 Supreme Main Command of the Armed Forces
+@ su-46a t258099
+29.03.1943-06.04.1943 Supreme Main Command of the Armed Forces
+06.04.1943-13.04.1943 Reserve Front
+13.04.1943-01.06.1943 Steppe Military District
+01.06.1943-23.07.1943 South-Western Front
+23.07.1943-08.08.1943 Supreme Main Command of the Armed Forces
+08.08.1943-20.10.1943 South-Western Front
+20.10.1943-20.09.1944 3rd Ukrainian Front
+20.09.1944-13.12.1944 2nd Ukrainian Front
+13.12.1944-20.02.1945 3rd Ukrainian Front
+20.02.1945-29.05.1945 2nd Ukrainian Front
+@ su-47a t31746
+23.08.1941-30.12.1941 Transcaucasian Front
+DD.12.1941-DD.01.1942 Caucasian Front
+DD.01.1942-DD.05.1942 Crimean Front
+DD.05.1942-DD.09.1942 North-Caucasian Front
+DD.09.1942-DD.01.1943 Black Sea Group of Forces
+05.02.1943-15.03.1943 North-Caucasian Front
+06.04.1943-13.04.1943 Reserve Front
+DD.04.1943-DD.07.1943 Steppe Military District
+DD.06.1943-DD.08.1943 Steppe Front
+DD.08.1943-DD.10.1943 Voronezh Front
+16.10.1943-31.10.1943 1st Ukrainian Front
+31.10.1943-19.01.1944 Supreme Main Command of the Armed Forces
+19.01.1944-20.02.1944 1st Ukrainian Front
+20.02.1944-02.04.1944 2nd Byelorussian Front
+02.04.1944-12.04.1944 Byelorussian Front
+12.04.1944-10.06.1945 1st Byelorussian Front
+@ su-48a t79184
+20.04.1942-DD.03.1943 Bryansk Front
+DD.03.1943-DD.10.1943 Central Front
+DD.10.1943-DD.02.1944 Byelorussian Front
+DD.02.1944-DD.04.1944 1st Byelorussian Front
+DD.04.1944-DD.04.1944 Byelorussian Front
+DD.04.1944-DD.09.1944 1st Byelorussian Front
+DD.09.1944-DD.02.1945 2nd Byelorussian Front
+DD.02.1945-DD.07.1945 3rd Byelorussian Front
+@ su-49a t38830
+30.07.1941-07.08.1941 Moscow Military District
+07.08.1941-01.10.1941 Reserve Front
+01.10.1941-19.04.1944 Western Front
+19.04.1944-02.06.1945 2nd Byelorussian Front
+@ su-50a t36656
+DD.08.1941-DD.10.1941 Bryansk Front
+DD.10.1941-DD.08.1943 Western Front
+DD.08.1943-DD.10.1943 Bryansk Front
+DD.10.1943-DD.10.1943 Central Front
+DD.10.1943-DD.02.1944 Byelorussian Front
+DD.02.1944-DD.04.1944 2nd Byelorussian Front
+DD.04.1944-DD.04.1944 Western Front
+DD.04.1944-DD.02.1945 2nd Byelorussian Front
+DD.02.1945-DD.07.1945 3rd Byelorussian Front
+@ su-51a t35968
+20.08.1941-DD.10.1941 Main Command of the South-Western Theatre
+01.10.1941-22.11.1941 Southern Front
+22.11.1941-30.12.1941 Transcaucasian Front
+30.12.1941-28.01.1942 Caucasian Front
+28.01.1942-20.05.1942 Crimean Front
+20.05.1942-25.07.1942 North-Caucasian Front
+25.07.1942-29.07.1942 Southern Front
+29.07.1942-01.08.1942 North-Caucasian Front
+01.08.1942-06.08.1942 Stalingrad Front
+06.08.1942-28.09.1942 South-Eastern Front
+28.09.1942-01.01.1943 Stalingrad Front
+01.01.1943-20.10.1943 Southern Front
+20.10.1943-16.05.1944 4th Ukrainian Front
+16.05.1944-01.07.1944 Supreme Main Command of the Armed Forces
+01.07.1944-08.02.1945 1st Baltic Front
+08.02.1945-29.03.1945 2nd Baltic Front
+01.04.1945-09.07.1945 Leningrad Front
+@ su-52a t79175
+23.08.1941-17.12.1941 Main Command of the Armed Forces
+17.12.1941-23.04.1942 Volkhov Front
+23.04.1942-09.06.1942 Volkhov Group of Forces
+09.06.1942-06.05.1943 Volkhov Front
+@ su-52a t258230
+08.05.1943-25.08.1943 Main Command of the Armed Forces
+25.08.1943-03.10.1943 Voronezh Front
+03.10.1943-20.10.1943 Steppe Front
+20.10.1943-05.09.1944 2nd Ukrainian Front
+05.09.1944-30.10.1944 Main Command of the Armed Forces
+30.10.1944-10.06.1945 1st Ukrainian Front
+@ su-53a t31115
+01.05.1942-26.03.1943 North-Western Front
+@ su-53a t258261
+26.03.1943-06.04.1943 Supreme Main Command of the Armed Forces
+06.04.1943-13.04.1943 Reserve Front
+13.04.1943-09.07.1943 Steppe Military District
+09.07.1943-16.10.1943 Steppe Front
+16.10.1943-09.07.1945 2nd Ukrainian Front
+@ su-54a t35980
+02.09.1941-25.09.1941 Supreme Main Command of the Armed Forces
+25.09.1941-23.04.1942 Leningrad Front
+23.04.1942-09.06.1942 Volkhov Group of Forces
+09.06.1942-13.02.1944 Volkhov Front
+13.02.1944-18.04.1944 Leningrad Front
+18.04.1944-16.10.1944 3rd Baltic Front
+16.10.1944-13.12.1944 Supreme Main Command of the Armed Forces
+@ su-55a t35983
+01.09.1941-23.04.1942 Leningrad Front
+23.04.1942-09.06.1942 Leningrad Group of Forces
+09.06.1942-15.12.1943 Leningrad Front
+@ su-56a t35978
+15.10.1941-24.11.1941 Supreme Main Command of the Armed Forces
+24.11.1941-28.11.1941 Transcaucasian Front
+28.11.1941-28.07.1942 Southern Front
+28.07.1942-06.09.1942 North-Caucasian Front
+06.09.1942-05.02.1943 Black Sea Group of Forces
+05.02.1943-15.11.1943 North-Caucasian Front
+@ su-56a t178410
+15.11.1943-16.04.1944 Supreme Main Command of the Armed Forces
+16.04.1944-19.05.1944 4th Ukrainian Front
+19.05.1944-09.07.1945 Supreme Main Command of the Armed Forces
+@ su-57a t78990
+12.10.1941-10.12.1941 Supreme Main Command of the Armed Forces
+10.12.1941-21.01.1942 Main Command of the South-Western Theatre
+21.01.1942-20.05.1942 Southern Front
+20.05.1942-12.07.1942 South-Western Front
+12.07.1942-04.08.1942 Stalingrad Front
+04.08.1942-30.09.1942 South-Eastern Front
+30.09.1942-30.12.1942 Stalingrad Front
+30.12.1942-31.01.1943 Don Front
+01.02.1943-03.02.1943 Supreme Main Command of the Armed Forces
+@ su-57a t35969
+27.04.1943-09.08.1943 South-Western Front
+09.08.1943-16.10.1943 Steppe Front
+16.10.1943-21.02.1944 2nd Ukrainian Front
+21.02.1944-29.05.1945 3rd Ukrainian Front
+@ su-59a t35981
+02.11.1941-17.12.1941 Supreme Main Command of the Armed Forces
+17.12.1941-21.04.1942 Volkhov Front
+21.04.1942-23.04.1942 Leningrad Front
+23.04.1942-09.06.1942 Volkhov Group of Forces
+09.06.1942-13.02.1944 Volkhov Front
+13.02.1944-01.12.1944 Leningrad Front
+01.12.1944-20.12.1944 Supreme Main Command of the Armed Forces
+20.12.1944-10.06.1945 1st Ukrainian Front
+@ su-60a t45686
+07.07.1942-09.07.1942 Volga Military District
+09.07.1942-19.03.1943 Voronezh Front
+19.03.1943-24.03.1943 Kursk Front
+24.03.1943-01.10.1943 Central Front
+01.10.1943-16.10.1943 Voronezh Front
+16.10.1943-05.04.1945 1st Ukrainian Front
+05.04.1945-DD.06.1945 4th Ukrainian Front
+@ su-61a t45687
+02.11.1941-24.12.1941 Supreme Main Command of the Armed Forces
+24.12.1941-13.01.1942 Bryansk Front
+13.01.1942-03.04.1942 Western Front
+03.04.1942-28.05.1942 Bryansk Front
+28.05.1942-07.02.1943 Western Front
+07.02.1943-11.03.1943 Bryansk Front
+11.03.1943-28.03.1943 Western Front
+28.03.1943-15.08.1943 Bryansk Front
+15.08.1943-07.09.1943 Supreme Main Command of the Armed Forces
+07.09.1943-16.10.1943 Central Front
+16.10.1943-17.02.1944 Byelorussian Front
+17.02.1944-02.04.1944 2nd Byelorussian Front
+02.04.1944-12.04.1944 Byelorussian Front
+12.04.1944-30.07.1944 1st Byelorussian Front
+30.07.1944-13.09.1944 Supreme Main Command of the Armed Forces
+13.09.1944-16.10.1944 3rd Baltic Front
+16.10.1944-20.12.1944 1st Baltic Front
+20.12.1944-25.12.1944 Supreme Main Command of the Armed Forces
+25.12.1944-29.05.1945 1st Byelorussian Front
+@ su-62a t28765
+09.07.1942-12.07.1942 Supreme Main Command of the Armed Forces
+12.07.1942-29.08.1942 Stalingrad Front
+29.08.1942-28.09.1942 South-Eastern Front
+28.09.1942-30.12.1942 Stalingrad Front
+30.12.1942-05.02.1943 Don Front
+06.02.1943-27.02.1943 Group of Forces under Lt. Gen. K. P. Trubnikov
+28.02.1943-28.03.1943 Stalingrad Group of Forces
+28.03.1943-16.04.1943 Supreme Main Command of the Armed Forces
+@ su-62a t36577
+16.04.1943-19.10.1943 South-Western Front
+20.10.1943-07.06.1944 3rd Ukrainian Front
+08.06.1944-15.06.1944 Supreme Main Command of the Armed Forces
+15.06.1944-10.06.1945 1st Byelorussian Front
+# 63. armé -> 1. gardearmé (05.11.1942) -> 3. gardearmé (08.12.1942)
+@ su-63a t45689
+09.07.1942-12.07.1942 Supreme Main Command of the Armed Forces
+12.07.1942-28.09.1942 Stalingrad Front
+28.09.1942-28.10.1942 Don Front
+28.10.1942-01.11.1942 South-Western Front
+@ su-63a t45576
+05.11.1942-08.12.1942 South-Western Front
+@ su-63a t36573
+08.12.1942-18.10.1943 South-Western Front
+18.10.1943-20.10.1943 Southern Front
+20.10.1943-13.02.1944 4th Ukrainian Front
+13.02.1944-18.04.1944 Supreme Main Command of the Armed Forces
+18.04.1944-DD.05.1945 1st Ukrainian Front
+# 1. gardearmé, 2. formasjon (fra 4. reservearmé)
+@ su-1ga t45577
+08.12.1942-20.10.1943 South-Western Front
+20.10.1943-25.10.1943 3rd Ukrainian Front
+25.10.1943-12.11.1943 Supreme Main Command of the Armed Forces
+12.11.1943-05.08.1944 1st Ukrainian Front
+05.08.1944-11.05.1945 4th Ukrainian Front
+@ su-64a t35967
+09.07.1942-12.07.1942 Supreme Main Command of the Armed Forces
+12.07.1942-04.08.1942 Stalingrad Front
+04.08.1942-28.09.1942 South-Eastern Front
+28.09.1942-05.02.1943 Stalingrad Front
+06.02.1943-27.02.1943 Group of Forces under Lt. Gen. K. P. Trubnikov
+28.02.1943-01.03.1943 Stalingrad Group of Forces
+01.03.1943-16.04.1943 Voronezh Front
+@ su-64a t36181
+16.04.1943-18.07.1943 Voronezh Front
+18.07.1943-20.10.1943 Steppe Front
+20.10.1943-10.06.1945 2nd Ukrainian Front
+@ su-65a t45693
+22.10.1942-15.02.1943 Don Front
+15.02.1943-16.10.1943 Central Front
+16.10.1943-17.02.1944 Byelorussian Front
+17.02.1944-02.04.1944 1st Byelorussian Front
+02.04.1944-12.04.1944 Byelorussian Front
+12.04.1944-12.11.1944 1st Byelorussian Front
+12.11.1944-10.06.1945 2nd Byelorussian Front
+@ su-66a t36178
+24.08.1942-28.09.1942 Stalingrad Front
+28.09.1942-05.02.1943 Don Front
+06.02.1943-27.02.1943 Group of Forces under Lt. Gen. K. P. Trubnikov
+28.02.1943-13.03.1943 Stalingrad Group of Forces
+13.03.1943-05.04.1943 Supreme Main Command of the Armed Forces
+06.04.1943-13.04.1943 Reserve Front
+13.04.1943-16.04.1943 Steppe Military District
+@ su-66a t36180
+16.04.1943-10.07.1943 Steppe Military District
+10.07.1943-07.09.1943 Voronezh Front
+07.09.1943-20.10.1943 Steppe Front
+20.10.1943-26.06.1944 2nd Ukrainian Front
+26.06.1944-13.07.1944 Supreme Main Command of the Armed Forces
+13.07.1944-10.06.1945 1st Ukrainian Front
+@ su-67a t45695
+09.10.1942-15.12.1943 Leningrad Front
+@ su-67a t45696
+15.12.1943-18.04.1944 Leningrad Front
+18.04.1944-16.10.1944 3rd Baltic Front
+16.10.1944-13.07.1945 Leningrad Front
+@ su-68a t45697
+03.02.1943-07.05.1943 North-Western Front
+@ su-69a t37087
+01.02.1943-18.07.1943 Voronezh Front
+18.07.1943-29.09.1943 Steppe Front
+29.09.1943-05.04.1944 Supreme Main Command of the Armed Forces
+05.04.1944-12.04.1944 Byelorussian Front
+12.04.1944-10.06.1945 1st Byelorussian Front
+@ su-70a t34074
+05.02.1943-15.02.1943 Supreme Main Command of the Armed Forces
+15.02.1943-31.08.1943 Central Front
+31.08.1943-17.02.1944 Supreme Main Command of the Armed Forces
+17.02.1944-02.04.1944 2nd Byelorussian Front
+02.04.1944-12.04.1944 Byelorussian Front
+12.04.1944-12.11.1944 1st Byelorussian Front
+12.11.1944-10.06.1945 2nd Byelorussian Front
+@ su-1sh t45739
+25.11.1941-29.11.1941 Supreme Main Command of the Armed Forces
+29.11.1941-21.01.1942 Western Front
+21.01.1942-02.02.1942 Supreme Main Command of the Armed Forces
+02.02.1942-20.11.1943 North-Western Front
+20.11.1943-02.02.1944 2nd Baltic Front
+02.02.1944-16.02.1944 Volkhov Front
+16.02.1944-07.07.1944 2nd Baltic Front
+07.07.1944-16.10.1944 3rd Baltic Front
+16.10.1944-01.04.1945 2nd Baltic Front
+01.04.1945-DD.05.1945 Leningrad Front
+@ su-2sh t35982
+25.12.1941-23.04.1942 Volkhov Front
+23.04.1942-09.06.1942 Volkhov Group of Forces
+09.06.1942-01.07.1942 Volkhov Front
+# Kilden oppgir overlapp (Volkhov til 17.04.1943, Leningrad fra 28.02.1943); vi bruker 17.04.1943 som skifte.
+@ su-2sh t258521
+15.07.1942-17.04.1943 Volkhov Front
+17.04.1943-30.09.1944 Leningrad Front
+30.09.1944-16.10.1944 Supreme Main Command of the Armed Forces
+16.10.1944-10.06.1945 2nd Byelorussian Front
+@ su-3sh t36203
+25.12.1941-27.12.1941 Moscow Defence Zone
+27.12.1941-21.01.1942 North-Western Front
+21.01.1942-13.10.1943 Kalinin Front
+13.10.1943-20.10.1943 Baltic Front
+20.10.1943-15.12.1944 2nd Baltic Front
+15.12.1944-31.12.1944 Supreme Main Command of the Armed Forces
+31.12.1944-10.06.1945 1st Byelorussian Front
+@ su-5sh t33480
+08.12.1942-10.12.1942 Supreme Main Command of the Armed Forces
+10.12.1942-26.12.1942 Stalingrad Front
+26.12.1942-02.01.1943 South-Western Front
+02.01.1943-16.10.1943 Southern Front
+20.10.1943-27.02.1944 4th Ukrainian Front
+27.02.1944-05.09.1944 3rd Ukrainian Front
+05.09.1944-30.10.1944 Supreme Main Command of the Armed Forces
+30.10.1944-10.06.1945 1st Byelorussian Front
+# Kilden skriver 1943 for 4UF-slutt/Stavka-start; rettet til 1944 (Krim-operasjonen endte mai 1944).
+@ su-2ga t36179
+02.11.1942-15.12.1942 Supreme Main Command of the Armed Forces
+15.12.1942-01.01.1943 Stalingrad Front
+01.01.1943-20.10.1943 Southern Front
+20.10.1943-20.05.1944 4th Ukrainian Front
+20.05.1944-08.07.1944 Supreme Main Command of the Armed Forces
+08.07.1944-20.12.1944 1st Baltic Front
+20.12.1944-DD.05.1945 3rd Byelorussian Front
+@ su-9ga t36578
+15.02.1945-27.02.1945 Supreme Main Command of the Armed Forces
+27.02.1945-09.03.1945 2nd Ukrainian Front
+09.03.1945-07.05.1945 3rd Ukrainian Front
+07.05.1945-10.06.1945 2nd Ukrainian Front
+@ su-5ta t77614
+05.06.1942-16.06.1942 Supreme Main Command of the Armed Forces
+16.06.1942-17.07.1942 Bryansk Front
+@ su-5ta t60940
+03.09.1942-22.09.1942 Supreme Main Command of the Armed Forces
+22.09.1942-29.10.1942 Bryansk Front
+29.10.1942-20.04.1943 South-Western Front
+@ su-3ta t33984
+25.05.1942-22.08.1942 Supreme Main Command of the Armed Forces
+22.08.1942-19.09.1942 Western Front
+19.09.1942-01.01.1943 Supreme Main Command of the Armed Forces
+01.01.1943-28.02.1943 Voronezh Front
+28.02.1943-26.04.1943 South-Western Front
+@ su-3ta t34005
+14.05.1943-14.07.1943 Supreme Main Command of the Armed Forces
+14.07.1943-27.07.1943 Bryansk Front
+27.07.1943-15.08.1943 Central Front
+15.08.1943-10.09.1943 Supreme Main Command of the Armed Forces
+10.09.1943-20.10.1943 Voronezh Front
+20.10.1943-07.09.1944 1st Ukrainian Front
+07.09.1944-28.10.1944 Supreme Main Command of the Armed Forces
+28.10.1944-10.06.1945 1st Ukrainian Front
+@ su-1ta t44645
+30.01.1943-07.02.1943 Supreme Main Command of the Armed Forces
+07.02.1943-10.02.1943 Special Group of Forces of Col. Gen. Khozin
+15.02.1943-12.03.1943 North-Western Front
+12.03.1943-28.04.1943 Supreme Main Command of the Armed Forces
+28.04.1943-10.09.1943 Voronezh Front
+10.09.1943-10.11.1943 Supreme Main Command of the Armed Forces
+10.11.1943-25.04.1944 1st Ukrainian Front
+@ su-1ta t34003
+25.04.1944-07.09.1944 1st Ukrainian Front
+07.09.1944-22.11.1944 Supreme Main Command of the Armed Forces
+22.11.1944-08.03.1945 1st Byelorussian Front
+08.03.1945-27.03.1945 2nd Byelorussian Front
+28.03.1945-10.06.1945 1st Byelorussian Front
+@ su-2ta t33983
+15.01.1943-15.02.1943 Supreme Main Command of the Armed Forces
+15.02.1943-02.09.1943 Central Front
+03.09.1943-18.01.1944 Supreme Main Command of the Armed Forces
+18.01.1944-21.02.1944 1st Ukrainian Front
+22.02.1944-13.06.1944 2nd Ukrainian Front
+13.06.1944-15.06.1944 Supreme Main Command of the Armed Forces
+15.06.1944-06.09.1944 1st Byelorussian Front
+06.09.1944-30.10.1944 Supreme Main Command of the Armed Forces
+30.10.1944-20.11.1944 1st Byelorussian Front
+@ su-4ta t44673
+01.07.1943-20.07.1943 Supreme Main Command of the Armed Forces
+20.07.1943-30.07.1943 Western Front
+30.07.1943-20.09.1943 Bryansk Front
+20.09.1943-27.02.1944 Supreme Main Command of the Armed Forces
+27.02.1944-17.03.1945 1st Ukrainian Front
+# Kilden skriver «2nd Baltic» for januar 1945; armeen kjempet i 2. hviterussiske front (Elbing). Rettet.
+@ su-5gta t34007
+25.02.1943-06.04.1943 Supreme Main Command of the Armed Forces
+06.04.1943-15.04.1943 Reserve Front
+15.04.1943-09.07.1943 Steppe Military District
+09.07.1943-09.08.1943 Voronezh Front
+09.08.1943-10.09.1943 Steppe Front
+10.09.1943-07.10.1943 Supreme Main Command of the Armed Forces
+07.10.1943-20.10.1943 Steppe Front
+20.10.1943-31.05.1944 2nd Ukrainian Front
+31.05.1944-23.06.1944 Supreme Main Command of the Armed Forces
+23.06.1944-17.08.1944 3rd Byelorussian Front
+17.08.1944-20.10.1944 1st Baltic Front
+20.10.1944-08.01.1945 Supreme Main Command of the Armed Forces
+08.01.1945-11.02.1945 2nd Byelorussian Front
+11.02.1945-09.07.1945 3rd Byelorussian Front
+@ su-6ta t33998
+25.01.1944-22.02.1944 1st Ukrainian Front
+22.02.1944-12.09.1944 2nd Ukrainian Front
+@ su-coast t179845
+15.07.1941-19.08.1941 Southern Front
+19.08.1941-24.10.1941 Supreme Main Command of the Armed Forces
+24.10.1941-15.11.1941 Crimean Troops
+15.11.1941-30.12.1941 Supreme Main Command of the Armed Forces
+30.12.1941-28.01.1942 Caucasian Front
+28.01.1942-24.04.1942 Crimean Front
+24.04.1942-20.05.1942 Main Command of the North-Caucasian Theatre
+20.05.1942-07.07.1942 North-Caucasian Front
+@ su-26a t257702
+16.01.1945-28.01.1945 Supreme Main Command of the Armed Forces
+28.01.1945-29.05.1945 3rd Ukrainian Front
+@ su-43a t37112
+30.07.1941-15.10.1941 Reserve Front
+15.10.1941-28.08.1942 Western Front

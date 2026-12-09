@@ -37,7 +37,7 @@ async def lifespan(_app):
     db.close()
 
 
-app = FastAPI(title="Barbarossa API", version="0.7.0", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
+app = FastAPI(title="Barbarossa API", version="0.8.0", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
               description="Østfronten 1941–45 dag for dag: tidsavhengig slagorden, posisjoner, hendelser og kilder.")
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 _cors = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
@@ -220,10 +220,11 @@ def event_detail(eid: str = PathParam(..., max_length=100)):
         e["participants"] = c.execute("""SELECT p.unit_id, p.side, p.role, u.echelon, u.unit_type, u.nation,
                     coalesce((SELECT n.name FROM unit_name n WHERE n.unit_id=p.unit_id AND n.valid @> %s::date LIMIT 1),
                              (SELECT n.name FROM unit_name n WHERE n.unit_id=p.unit_id ORDER BY lower(n.valid) LIMIT 1)) AS name,
-                    (SELECT n.name_en FROM unit_name n WHERE n.unit_id=p.unit_id ORDER BY lower(n.valid) LIMIT 1) AS name_en
+                    coalesce((SELECT n.name_en FROM unit_name n WHERE n.unit_id=p.unit_id AND n.valid @> %s::date LIMIT 1),
+                             (SELECT n.name_en FROM unit_name n WHERE n.unit_id=p.unit_id ORDER BY lower(n.valid) LIMIT 1)) AS name_en
                  FROM event_participant p JOIN unit u ON u.id=p.unit_id WHERE p.event_id=%s
-                 ORDER BY array_position(ARRAY['command','army_group','army','corps','division','brigade','regiment'], u.echelon)""",
-                                      (e["start_day"], eid)).fetchall()
+                 ORDER BY p.side, array_position(ARRAY['command','army_group','army','corps','division','brigade','regiment'], u.echelon), p.unit_id""",
+                                      (e["start_day"], e["start_day"], eid)).fetchall()
         e["sources"] = c.execute("SELECT s.* FROM source s JOIN event_source es ON es.source_id=s.id WHERE es.event_id=%s", (eid,)).fetchall()
         # drill-down: overordnede (fra toppen), underordnede, sjefer, tall og forløp
         e["ancestors"] = c.execute("""WITH RECURSIVE up AS (

@@ -198,21 +198,21 @@ ARMIES = [
             "1945-03-06 18.3,46.9 d; 1945-04-15 16.4,46.9 a; 1945-05-08 Graz a",
       fate=("Ny 27. armé (2. formasjon): Demjansk, Akhtyrka, Korsun, Romania og Ungarn; endte i Steiermark.",
             "The new 27th Army (2nd formation): Demyansk, Akhtyrka, Korsun, Romania and Hungary; ended in Styria.")),
-    A(id="su-28a", kind="a", n=28, life="1941-06-22:1941-08-10, 1942-03-01:1945-05-09",
+    A(id="su-28a", kind="a", n=28, life="1941-06-22:1941-08-10, 1942-04-10:1942-07-22, 1942-09-10:1945-05-09",
       fronts="1941-06-22 stavka; 1941-07-20 f-west; 1942-03-01 f-sw; 1942-08-07 f-se; 1944-04-25 stavka; 1944-06-15 f-sw; 1944-09-25 f-west; 1945-04-10 f-vor",
-      track="1941-06-22 Bryansk R; 1941-07-20 Roslavl d; 1941-08-04 Roslavl e; 1941-08-10 32.6,53.9 x; 1942-03-01 37.0,50.2 d; 1942-05-12 36.8,50.2 a; "
-            "1942-06-27 37.2,50.4 d; 1942-08-25 46.3,46.4 d; 1942-12-31 Elista a; 1943-01-31 41.5,47.1 a; 1943-03-25 Mius d; 1943-09-30 Melitopol a; "
+      track="1941-06-22 Bryansk R; 1941-07-20 Roslavl d; 1941-08-04 Roslavl e; 1941-08-10 32.6,53.9 x; 1942-04-10 37.0,50.2 d; 1942-05-12 36.8,50.2 a; "
+            "1942-06-27 37.2,50.4 d; 1942-07-20 39.6,49.9 r; 1942-09-10 46.3,46.4 d; 1942-12-31 Elista a; 1943-01-31 41.5,47.1 a; 1943-03-25 Mius d; 1943-09-30 Melitopol a; "
             "1943-12-31 33.5,46.8 d; 1944-04-25 33.5,46.8 R; 1944-06-21 27.0,52.3 a; 1944-07-20 Brest a; 1944-08-31 22.0,52.6 d; "
             "1944-10-16 Gumbinnen a; 1944-12-31 22.3,54.55 d; 1945-02-15 21.0,54.5 a; 1945-04-15 14.7,51.8 a; 1945-05-08 13.6,52.3 a",
       cmds="1941-06-22:1941-08-04 Gen.ltn. V. J. Katsjalov",
-      fate=("Gruppe Katsjalov ble omringet ved Roslavl i august 1941 (Katsjalov falt). Ny 28. armé ved Kharkov, Astrakhan, Melitopol, i Bagration og ved Berlin.",
-            "Group Kachalov was encircled at Roslavl in August 1941 (Kachalov killed). A new 28th Army at Kharkov, Astrakhan, Melitopol, in Bagration and at Berlin.")),
-    A(id="su-29a", kind="a", n=29, life="1941-07-15:1943-04-15",
+      fate=("Gruppe Katsjalov ble omringet ved Roslavl i august 1941 (Katsjalov falt). Andre formasjon ved Kharkov våren 1942 (staben ble 4. stridsvognarmé 22.07.1942); tredje formasjon fra Astrakhan, Melitopol, i Bagration og ved Berlin.",
+            "Group Kachalov was encircled at Roslavl in August 1941 (Kachalov killed). A second formation at Kharkov in spring 1942 (its headquarters became 4th Tank Army on 22 Jul 1942); a third formation from Astrakhan, at Melitopol, in Bagration and at Berlin.")),
+    A(id="su-29a", kind="a", n=29, life="1941-07-15:1943-01-30",
       fronts="1941-07-15 f-west; 1941-10-19 f-kal; 1942-08-01 f-west",
       track="1941-07-15 Toropets d; 1941-08-05 31.4,55.9 d; 1941-10-10 Rzhev r; 1941-11-15 Kalinin d; 1941-12-05 Kalinin a; 1942-01-31 33.8,56.3 e; "
-            "1942-06-27 34.6,56.2 d; 1942-08-25 34.3,56.2 a; 1943-03-25 Rzhev a",
-      fate=("Kalinin og Rzjev 1941–43; omringet vest for Rzjev i februar 1942. Oppløst etter at Rzjev-utspringet ble rømt i 1943.",
-            "Kalinin and Rzhev 1941–43; encircled west of Rzhev in February 1942. Disbanded after the Rzhev salient was evacuated in 1943.")),
+            "1942-06-27 34.6,56.2 d; 1942-08-25 34.3,56.2 a; 1943-01-30 34.3,56.2 d",
+      fate=("Kalinin og Rzjev 1941–43; omringet vest for Rzjev i februar 1942. Staben ble 1. stridsvognarmé 30.01.1943.",
+            "Kalinin and Rzhev 1941–43; encircled west of Rzhev in February 1942. The headquarters became the 1st Tank Army on 30 Jan 1943.")),
     A(id="su-30a", kind="a", n=30, life="1941-07-13:1945-05-09", rename="1943-04-16 ga 10",
       fronts="1941-07-13 f-west; 1941-10-19 f-kal; 1941-11-17 f-west; 1942-01-07 f-kal; 1943-04-16 f-west; 1943-11-15 f-bry; 1945-04-01 f-len",
       track="1941-07-13 Bely d; 1941-08-05 Dukhovshchina a; 1941-09-16 32.7,55.45 d; 1941-10-10 Rzhev r; 1941-11-15 Klin d; 1941-12-05 36.7,56.5 a; "
@@ -279,9 +279,9 @@ ARMIES = [
             "1944-08-31 26.3,46.7 a; 1944-12-31 21.6,48.4 a; 1945-02-15 19.8,48.4 a; 1945-04-15 18.0,48.9 a; 1945-05-08 Olomouc a",
       fate=("Konotop 1941, Voronesj 1942, Kursk-buens sørside 1943; senere Romania, Slovakia og Mähren.",
             "Konotop 1941, Voronezh 1942, the southern face of the Kursk salient 1943; later Romania, Slovakia and Moravia.")),
-    A(id="su-41a", kind="a", n=41, life="1942-05-15:1943-04-10",
+    A(id="su-41a", kind="a", n=41, life="1942-05-15:1943-04-06",
       fronts="1942-05-15 f-kal",
-      track="1942-05-15 Bely d; 1942-11-25 Bely a; 1943-03-25 Bely a",
+      track="1942-05-15 Bely d; 1942-11-25 Bely a; 1943-03-25 Bely a; 1943-04-06 Bely R",
       fate=("Ved Belyj i Rzjev-utspringet; angrep i operasjon Mars november 1942. Staben ble Reservefronten i april 1943.",
             "At Bely in the Rzhev salient; attacked in Operation Mars in November 1942. The headquarters became the Reserve Front in April 1943.")),
     A(id="su-42a", kind="a", n=42, life="1941-08-05:1945-05-09",
@@ -421,13 +421,15 @@ ARMIES = [
       cmds="1942-09-12:1945-05-09 Gen.ltn./gen.oberst V. I. Tsjujkov",
       fate=("Forsvarte selve Stalingrad høsten 1942; ble 8. gardearmé 16.04.1943. Odessa, Magnuszew, Poznań, Seelow og Berlin, der Weidling kapitulerte til Tsjujkov.",
             "Defended Stalingrad itself in autumn 1942; became 8th Guards Army on 16 April 1943. Odessa, Magnuszew, Poznań, Seelow and Berlin, where Weidling surrendered to Chuikov.")),
-    A(id="su-63a", kind="a", n=63, life="1942-07-12:1945-05-09", rename="1942-11-04 ga 1",
-      fronts="1942-07-12 f-sw; 1942-11-04 f-sw2; 1943-11-15 f-vor; 1944-08-05 f-4uf",
-      track="1942-07-12 41.0,49.9 d; 1942-08-25 Serafimovich d; 1942-11-18 41.8,49.8 d; 1942-12-16 41.0,49.9 a; 1943-01-31 Starobelsk a; 1943-03-25 38.0,49.0 d; "
-            "1943-09-30 Dnepropetrovsk a; 1943-11-20 29.5,50.0 d; 1943-12-31 Berdichev a; 1944-04-30 25.0,48.6 d; 1944-08-31 Stryi a; 1944-10-15 Uzhgorod a; "
-            "1944-12-31 21.2,49.2 d; 1945-02-15 19.6,49.6 a; 1945-04-15 Ostrava a; 1945-05-08 Olomouc a",
-      fate=("63. armé på Don sommeren 1942; ble 1. gardearmé i november 1942. Lille Saturn, Donbas, Kiev-buen og Karpatene.",
-            "63rd Army on the Don in summer 1942; became 1st Guards Army in November 1942. Little Saturn, the Donbas, the Kiev bulge and the Carpathians.")),
+    A(id="su-63a", kind="a", n=63, life="1942-07-12:1945-05-09", rename="1942-11-05 ga 1; 1942-12-08 ga 3",
+      fronts="1942-07-12 f-sw; 1942-11-05 f-sw2; 1943-11-01 f-se; 1944-05-15 stavka; 1944-06-15 f-vor",
+      track="1942-07-12 41.0,49.9 d; 1942-08-25 Serafimovich d; 1942-11-18 41.8,49.8 d; 1942-12-16 41.5,49.0 a; 1943-01-31 Voroshilovgrad a; "
+            "1943-03-25 38.8,48.9 d; 1943-09-30 Zaporozhye a; 1943-12-31 34.4,47.65 a; 1944-02-15 Nikopol a; "
+            "1944-05-15 34.4,47.6 R; 1944-07-20 24.6,50.4 a; 1944-08-31 Sandomierz d; 1944-12-31 Sandomierz d; 1945-02-15 16.3,51.6 a; 1945-04-15 Cottbus a; "
+            "1945-05-08 13.9,52.0 a",
+      cmds="1942-07-12:1942-12-08 Gen.ltn. V. I. Kuznetsov; 1942-12-08:1943-10-20 Gen.ltn. D. D. Leljusjenko",
+      fate=("63. armé på Don sommeren 1942; 1. gardearmé 5.11.1942 og 3. gardearmé 8.12.1942. Lille Saturn, Donbas, Zaporozje og Nikopol; Sandomierz, Schlesien og Cottbus.",
+            "63rd Army on the Don in summer 1942; 1st Guards Army on 5 Nov 1942 and 3rd Guards Army on 8 Dec 1942. Little Saturn, the Donbas, Zaporozhye and Nikopol; Sandomierz, Silesia and Cottbus.")),
     A(id="su-64a", kind="a", n=64, life="1942-07-10:1945-05-09", rename="1943-04-16 ga 7",
       fronts="1942-07-12 f-sw; 1942-08-07 f-se; 1943-01-01 f-sw; 1943-02-15 stavka; 1943-04-20 f-vor; 1943-07-18 f-steppe",
       track="1942-07-12 43.2,48.3 d; 1942-08-25 44.2,48.4 d; 1942-09-15 44.55,48.6 d; 1942-11-18 44.5,48.55 d; 1943-01-31 44.45,48.68 a; "
@@ -469,7 +471,7 @@ ARMIES = [
             "1944-07-20 Pulawy a; 1944-08-31 Pulawy d; 1944-12-31 Pulawy d; 1945-02-15 15.4,52.3 a; 1945-04-15 Frankfurt a; 1945-05-08 13.6,52.2 a",
       fate=("Kharkov februar 1943, Belgorod ved Kursk; Puławy-brohodet 1944 og Frankfurt an der Oder 1945.",
             "Kharkov in February 1943, Belgorod at Kursk; the Puławy bridgehead 1944 and Frankfurt an der Oder 1945.")),
-    A(id="su-70a", kind="a", n=70, life="1943-02-01:1945-05-09",
+    A(id="su-70a", kind="a", n=70, life="1943-02-05:1945-05-09",
       fronts="1943-02-01 f-sw; 1944-11-15 f-2bf",
       track="1943-03-25 35.5,52.2 a; 1943-07-04 36.0,52.2 d; 1943-08-05 35.6,52.5 a; 1943-12-31 29.5,52.1 a; 1944-04-30 Kovel d; 1944-07-20 Brest a; "
             "1944-08-31 21.6,52.4 d; 1944-12-31 21.0,52.6 d; 1945-02-15 18.4,53.3 a; 1945-03-28 Danzig a; 1945-04-15 Stettin a; 1945-05-08 Stralsund a",
@@ -514,25 +516,25 @@ ARMIES = [
       cmds="1942-10-23:1943-02-02 Gen.ltn. R. J. Malinovskij",
       fate=("Stanset Mansteins undsetningsforsøk ved Mysjkova i desember 1942; Rostov, Mius, Krim, Litauen og Samland.",
             "Stopped Manstein's relief attempt on the Myshkova in December 1942; Rostov, the Mius, the Crimea, Lithuania and Samland.")),
-    A(id="su-3ga", kind="ga", n=3, life="1942-12-05:1945-05-09",
-      fronts="1942-12-05 f-sw2; 1943-11-01 f-se; 1944-05-15 stavka; 1944-06-15 f-vor",
-      track="1942-12-16 41.5,49.0 a; 1943-01-31 Voroshilovgrad a; 1943-03-25 38.8,48.9 d; 1943-09-30 Zaporozhye a; 1943-12-31 34.4,47.65 a; 1944-02-15 Nikopol a; "
-            "1944-05-15 34.4,47.6 R; 1944-07-20 24.6,50.4 a; 1944-08-31 Sandomierz d; 1944-12-31 Sandomierz d; 1945-02-15 16.3,51.6 a; 1945-04-15 Cottbus a; "
-            "1945-05-08 13.9,52.0 a",
-      fate=("Lille Saturn, Donbas, Zaporozje og Nikopol; Sandomierz, Schlesien og Cottbus.",
-            "Little Saturn, the Donbas, Zaporozhye and Nikopol; Sandomierz, Silesia and Cottbus.")),
+    A(id="su-1ga", kind="ga", n=1, life="1942-12-08:1945-05-09",
+      fronts="1942-12-08 f-sw2; 1943-11-15 f-vor; 1944-08-05 f-4uf",
+      track="1942-12-16 41.0,49.9 a; 1943-01-31 Starobelsk a; 1943-03-25 38.0,49.0 d; "
+            "1943-09-30 Dnepropetrovsk a; 1943-11-20 29.5,50.0 d; 1943-12-31 Berdichev a; 1944-04-30 25.0,48.6 d; 1944-08-31 Stryi a; 1944-10-15 Uzhgorod a; "
+            "1944-12-31 21.2,49.2 d; 1945-02-15 19.6,49.6 a; 1945-04-15 Ostrava a; 1945-05-08 Olomouc a",
+      fate=("Ny 1. gardearmé, dannet 8.12.1942 av 4. reservearmé: Lille Saturn, Donbas, Kiev-buen og Karpatene.",
+            "A new 1st Guards Army, formed on 8 Dec 1942 from the 4th Reserve Army: Little Saturn, the Donbas, the Kiev bulge and the Carpathians.")),
     A(id="su-9ga", kind="ga", n=9, life="1945-03-01:1945-05-09",
       fronts="1945-03-01 f-sw2; 1945-04-20 f-steppe",
       track="1945-03-06 18.5,47.3 R; 1945-03-16 Szekesfehervar a; 1945-04-15 Vienna a; 1945-05-08 15.4,48.4 a",
       fate=("Dannet av 7. armés stab og luftbårne divisjoner; motangrepet ved Balaton i mars 1945 og Wien.",
             "Formed from 7th Army's staff and airborne divisions; the counterattack at Lake Balaton in March 1945 and Vienna.")),
     # ------------------------------------------------------------ stridsvognarmeer
-    A(id="su-5ta", kind="ta", n=5, life="1942-06-05:1943-11-10", rename="1943-04-20 a 12",
+    A(id="su-5ta", kind="ta", n=5, life="1942-06-05:1942-07-15, 1942-09-03:1943-11-10", rename="1943-04-20 a 12",
       fronts="1942-06-05 f-bry; 1942-08-15 stavka; 1942-10-25 f-sw2",
-      track="1942-07-06 38.6,52.0 a; 1942-07-20 38.7,51.9 d; 1942-08-15 41.0,51.0 R; 1942-11-19 Serafimovich a; 1942-12-16 Chir a; 1943-01-31 40.5,48.6 a; "
+      track="1942-07-06 38.6,52.0 a; 1942-07-15 38.7,51.9 d; 1942-09-03 41.0,51.0 R; 1942-11-19 Serafimovich a; 1942-12-16 Chir a; 1943-01-31 40.5,48.6 a; "
             "1943-03-25 39.5,48.5 d; 1943-04-20 37.3,49.0 d; 1943-09-30 Zaporozhye a; 1943-11-10 Zaporozhye d",
-      fate=("Motangrep vest for Voronesj i juli 1942; brøt gjennom ved Serafimovitsj i operasjon Uranus. Ble 12. armé i april 1943; oppløst november 1943.",
-            "Counterattacked west of Voronezh in July 1942; broke through at Serafimovich in Operation Uranus. Became 12th Army in April 1943; disbanded November 1943.")),
+      fate=("Motangrep vest for Voronesj i juli 1942 og oppløst 15.07.1942; ny 5. stridsvognarmé fra september 1942 brøt gjennom ved Serafimovitsj i operasjon Uranus. Ble 12. armé i april 1943; oppløst november 1943.",
+            "Counterattacked west of Voronezh in July 1942 and disbanded on 15 Jul 1942; a new 5th Tank Army from September 1942 broke through at Serafimovich in Operation Uranus. Became 12th Army in April 1943; disbanded November 1943.")),
     A(id="su-3ta", kind="ta", n=3, life="1942-05-25:1945-05-09", rename="1943-05-14 gta 3",
       fronts="1942-05-25 stavka; 1942-08-20 f-west; 1942-10-01 stavka; 1943-01-10 f-vor; 1943-03-20 stavka; 1943-07-14 f-bry; 1943-08-10 stavka; 1943-09-20 f-vor",
       track="1942-05-25 Tula R; 1942-08-22 35.6,54.0 a; 1942-10-01 Tula R; 1943-01-14 Rossosh a; 1943-01-31 Valuyki a; 1943-02-16 Kharkov a; 1943-03-05 36.4,49.5 e; "

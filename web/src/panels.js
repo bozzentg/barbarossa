@@ -134,7 +134,7 @@ function sideHTML(e, side, srcBy) {
     ${los ? `<h5>${h(t('lossesH'))}</h5><ul class="fig">${los}</ul>` : ''}</section>`;
 }
 
-export function eventHTML(e, activePhase, day) {
+export function eventHTML(e, activePhase, day, focus = 'de') {
   const theatre = L(e, 'theatre');
   const srcBy = new Map((e.sources || []).map((s) => [s.id, s]));
   const kids = e.children || [];
@@ -158,8 +158,18 @@ export function eventHTML(e, activePhase, day) {
     <p class="note">${h(t('showChildren'))}</p>` : ''}
   ${chron ? `<h3>${h(t('chronology'))}</h3><ol class="chron">${chron}</ol><p class="note">${h(t('chronNote'))}</p>` : ''}
   ${e.phases?.length ? `<h3>${h(t('phases'))}</h3><ol class="phases">${e.phases.map((p, i) => `<li data-phase="${i}" class="${i === activePhase ? 'on' : ''}"><b>${h(longDate(p.date))}: ${h(L(p, 'title'))}</b><br>${h(L(p, 'text') || '')}</li>`).join('')}</ol><p class="note">${h(t('phasesNote'))}</p>` : ''}
-  ${e.participants?.length ? `<h3>${h(t('participants'))}</h3><p>${e.participants.map((p) => lnkUnit(p.unit, L(p, 'name'))).join(', ')}</p>` : ''}
+  ${participantsHTML(e.participants || [], focus)}
   <h3>${h(t('sources'))}</h3>${(e.sources || []).map(srcHTML).join('')}`;
+}
+
+/** Deltakere i slaget, gruppert per side; siden med fokus først. */
+function participantsHTML(list, focus) {
+  const grp = (side, key) => {
+    const ps = list.filter((p) => (p.side || (p.nation === 'SU' ? 'soviet' : 'axis')) === side);
+    return ps.length ? `<h3>${h(t(key))}</h3><p class="parts">${ps.map((p) => `<span class="pt">${iconSVG({ echelon: p.echelon, type: p.type, nation: p.nation }, 13)}${lnkUnit(p.unit, L(p, 'name'))}</span>`).join(' ')}</p>` : '';
+  };
+  const de = grp('axis', 'participants'), su = grp('soviet', 'participantsSu');
+  return (focus === 'su' ? su + de : de + su) + (list.length ? `<p class="note">${h(t('participantsNote'))}</p>` : '');
 }
 
 export function legendHTML(focus = 'de') {
@@ -167,7 +177,8 @@ export function legendHTML(focus = 'de') {
     ['lgInfDiv', { echelon: 'division', type: 'infantry', nation: 'DE' }], ['lgRoDiv', { echelon: 'division', type: 'infantry', nation: 'RO' }],
     ['lgLw', { echelon: 'army', type: 'air', nation: 'DE', branch: 'Luftwaffe' }], ['lgSs', { echelon: 'division', type: 'motorized', nation: 'DE', branch: 'Waffen-SS' }]];
   const su = [['lgSuFront', { echelon: 'army_group', type: 'hq', nation: 'SU' }], ['lgSuArmy', { echelon: 'army', type: 'infantry', nation: 'SU' }],
-    ['lgSuTank', { echelon: 'army', type: 'armour', nation: 'SU' }], ['lgSuDiv', { echelon: 'division', type: 'infantry', nation: 'SU' }],
+    ['lgSuTank', { echelon: 'army', type: 'armour', nation: 'SU' }],
+    ['lgSuTankCorps', { echelon: 'corps', type: 'armour', nation: 'SU' }], ['lgSuDiv', { echelon: 'division', type: 'infantry', nation: 'SU' }],
     ['lgVvs', { echelon: 'army', type: 'air', nation: 'SU', branch: 'VVS' }]];
   const grp = (head, ex) => `<div class="lghead">${h(t(head))}</div>` + ex.map(([k, u]) => `<div class="row">${iconSVG(u, 15)}<span>${h(t(k))}</span></div>`).join('');
   const sides = focus === 'su' ? [grp('lgSuHead', su), grp('lgDeHead', de)] : [grp('lgDeHead', de), grp('lgSuHead', su)];

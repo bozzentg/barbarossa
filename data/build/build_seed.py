@@ -26,10 +26,13 @@ import oob_1941 as OOB  # noqa: E402
 import soviet as SV  # noqa: E402
 import soviet_armies as SA  # noqa: E402
 import soviet_oob as SO  # noqa: E402
+import soviet_subs as SS  # noqa: E402
+import soviet_corps as SC  # noqa: E402
+import soviet_battles as SB  # noqa: E402
 import regiments as RG  # noqa: E402
 from sources import SOURCES as BASE_SOURCES  # noqa: E402
 
-SOURCES = BASE_SOURCES + EQ.SOURCES + EG.SOURCES + FS.SOURCES + AS.SOURCES + SV.SOURCES
+SOURCES = BASE_SOURCES + EQ.SOURCES + EG.SOURCES + FS.SOURCES + AS.SOURCES + SV.SOURCES + [SS.SOURCE, SC.SOURCE]
 
 D0 = "1941-06-22"
 END = "1945-05-09"
@@ -154,16 +157,20 @@ def su_army(a, branch="RKKA"):
             for c in (x.strip() for x in a.get("cmds", "").split(";")) if c]
     fate = a.get("fate")
     add_unit(a["id"], echelon="army", type=max(dur, key=dur.get), nation="SU", branch=branch, names=names, commanders=cmds,
-             archive_ref="TsAMO", fate=fate[0] if fate else None, confidence="medium", sources=["wiki-soviet-armies", "tsamo"])
+             archive_ref="TsAMO", fate=fate[0] if fate else None, confidence="medium",
+             sources=["wiki-soviet-armies", "tsamo"] + (["valka-armies"] if a["id"] in SS.RAWDATA else []))
     if fate:
         units[a["id"]]["_fate_en"] = fate[1]
-    fr = sorted((x.split()[0], x.split()[1]) for x in a["fronts"].split(";") if x.strip())
+    if branch == "VVS":
+        fr = sorted((x.split()[0], x.split()[1], False) for x in a["fronts"].split(";") if x.strip())
+    else:
+        fr = SS.fronts_for(a)                      # daterte tilknytninger (valka.cz) der kilden dekker, ellers egne
     for lo, hi in life:
-        for i, (fd, fid) in enumerate(fr):
+        for i, (fd, fid, sourced) in enumerate(fr):
             nxt = fr[i + 1][0] if i + 1 < len(fr) else "9999-12-31"
             x, y = max(fd, lo), min(nxt, hi)
             if x < y:
-                add_sub(a["id"], fid, x, y, conf="medium", src="wiki-soviet-armies")
+                add_sub(a["id"], fid, x, y, conf="high" if sourced else "medium", src="valka-armies" if sourced else "wiki-soviet-armies")
     if a.get("track"):
         add_track(a["id"], SV.track(a["track"]), src="wiki-soviet-armies")
 
@@ -205,6 +212,12 @@ for parent, nodes in SO.OOB.items():
         su_node(node, parent)
 for uid, node in SO.EXTRA:
     su_node(node, None, SO.PERIODS[uid])
+# stridsvogn- og mekaniserte korps 1942–45 (plassering avledes fra overordnet armé/front)
+for uid, c in SC.CORPS.items():
+    add_unit(uid, echelon="corps", type="armour", nation="SU", branch="RKKA", names=c["names"], commanders=c["cmds"],
+             archive_ref="TsAMO", confidence="medium", sources=["valka-corps", "tsamo"])
+    for a, b, p, sourced in c["periods"]:
+        add_sub(uid, p, a, b, conf="medium" if sourced else "low", src="valka-corps")
 for u in units.values():
     if u["nation"] == "SU":
         for c in u["commanders"]:
@@ -346,12 +359,28 @@ for kn, nm in ((13, "13. (Infanteriegeschütz-)Kompanie"), (14, "14. (Panzerabwe
 
 # ---------------------------------------------------------------- hendelser
 events = []
+
+
+def su_participants(e):
+    """Sovjetiske deltakere (soviet_battles.py); advarer om ukjente enheter og enheter uten navn i slagets periode."""
+    out = []
+    for u in SB.SOVIET.get(e["id"], []):
+        if u not in units:
+            warnings.append(f"hendelse {e['id']}: ukjent sovjetisk enhet {u}")
+            continue
+        end = e.get("end") or e["start"]
+        if not any(n["valid_from"] <= end and e["start"] < n["valid_to"] for n in units[u]["names"]):
+            warnings.append(f"hendelse {e['id']}: {u} finnes ikke i perioden {e['start']}–{end}")
+        out.append(dict(unit=u, side="soviet", role="deltaker"))
+    return out
+
+
 for e in EV.EVENTS:
     bad = [u for u in e["german"] if u not in units]
     if bad:
         warnings.append(f"hendelse {e['id']}: ukjente enheter {bad}")
     ev = {k: v for k, v in e.items() if k != "german"}
-    ev["participants"] = [dict(unit=u, side="axis", role="deltaker") for u in e["german"] if u in units]
+    ev["participants"] = [dict(unit=u, side="axis", role="deltaker") for u in e["german"] if u in units] + su_participants(e)
     ev.setdefault("losses", None)
     ev.setdefault("phases", [])
     for ph in ev["phases"]:
@@ -517,7 +546,7 @@ for g in EG.ENGAGEMENTS:
               opponent=two("opponent")[0], opponent_en=two("opponent")[1], summary=two("summary")[0], summary_en=two("summary")[1],
               description=two("description")[0], description_en=two("description")[1], outcome=two("outcome")[0], outcome_en=two("outcome")[1],
               losses=two("losses")[0], losses_en=two("losses")[1], sources=list(g["sources"]), phases=[],
-              participants=[dict(unit=u, side="axis", role="deltaker") for u in g["german"] if u in units])
+              participants=[dict(unit=u, side="axis", role="deltaker") for u in g["german"] if u in units] + su_participants(g))
     events.append(ev)
     ev_by[ev["id"]] = ev
 for eid, det in BD.DETAILS.items():
@@ -616,8 +645,8 @@ for s_ in SOURCES:
     assert not s_.get("note") or s_["note_en"], ("source note", s_["id"])
 
 seed = dict(
-    meta=dict(name="Barbarossa – østfronten dag for dag", name_en="Barbarossa – the Eastern Front day by day", version="0.7.0", period=dict(start=D0, end="1945-05-08"),
-              perspective="Begge sider: tysk side (inkl. aksemaktenes armeer) og sovjetisk side (fronter og armeer 1941–45, slagorden 22.06.1941)",
+    meta=dict(name="Barbarossa – østfronten dag for dag", name_en="Barbarossa – the Eastern Front day by day", version="0.8.0", period=dict(start=D0, end="1945-05-08"),
+              perspective="Begge sider: tysk side (inkl. aksemaktenes armeer) og sovjetisk side (fronter og armeer med daterte tilknytninger 1941–45, stridsvogn- og mekaniserte korps 1942–45, slagorden 22.06.1941)",
               coverage=[
                   dict(level="army_group", from_="1941-06-22", to="1945-05-08", note="Navnehistorikk og sjefer"),
                   dict(level="army", from_="1941-06-22", to="1945-05-08", note="Tilknytning, sjefer og skjematiske spor"),
@@ -626,11 +655,12 @@ seed = dict(
                   dict(level="regiment", from_="1941-06-22", to="1941-07-31", note="Regimentsnumre for 36 divisjoner + 7. PD"),
                   dict(level="company", from_="1941-06-22", to="1941-07-31", note="Demonstrasjon: IR 135 ned til lag (KStN-mal)"),
                   dict(level="equipment", from_="1941-06-22", to="1941-12-31", note="Faktiske stridsvogntall for 17 panserdivisjoner (22.06.1941); autorisert KStN-oppsett for infanteri- og panserdivisjoner"),
-                  dict(level="battle", from_="1941-06-22", to="1945-05-08", note="Slag med trefninger under; sjefer, styrker, tap og forløp dag for dag for de store slagene"),
+                  dict(level="battle", from_="1941-06-22", to="1945-05-08", note="Slag med trefninger under; sjefer, styrker, tap og forløp dag for dag for de store slagene; deltakende avdelinger på begge sider"),
                   dict(level="stats", from_="1941-06-22", to="1945-05-08", note="Samlet personell på 26 datoer, materiell på 7 datoer og tap per kvartal/år for hele østfronten"),
                   dict(level="air", from_="1941-06-22", to="1945-05-08", note="Luftflåtene i øst med sjefer (skjematisk plassert ved armégruppen de støttet) og flybeholdning 21.06.1941; Luftwaffe i øst per type på 5 datoer og sovjetisk flyvåpen per type på 7 datoer"),
                   dict(level="su_front", from_="1941-06-22", to="1945-05-08", note="Sovjetiske fronter: navnehistorikk og sjefer for 25 frontstaber"),
-                  dict(level="su_army", from_="1941-06-22", to="1945-05-08", note="Sovjetiske armeer, sjokk-, garde-, stridsvogn- og luftarmeer: tilknytning til front og skjematiske spor, avrundet til kjente operasjoner"),
+                  dict(level="su_army", from_="1941-06-22", to="1945-05-08", note="Sovjetiske armeer, sjokk-, garde-, stridsvogn- og luftarmeer: daterte fronttilknytninger (valka.cz/Feskov) og skjematiske spor"),
+                  dict(level="su_corps", from_="1942-04-01", to="1945-05-08", note="38 sovjetiske stridsvogn- og mekaniserte korpslinjer 1942–45 med gardeomdøping, sjefer og overordnet armé/front (plassering avledet)"),
                   dict(level="su_oob", from_="1941-06-22", to="1941-07-15", note="Sovjetisk slagorden 22.06.1941 ned til divisjon i de vestlige militærdistriktene og Stavkas reservearmeer"),
                   dict(level="armour", from_="1941-06-22", to="1945-05-08", note="Tyske stridsvogner og stormkanoner per type på 6 datoer; sovjetiske per klasse på 7 datoer; våpenkatalog med 124 typer og lenker"),
               ]),

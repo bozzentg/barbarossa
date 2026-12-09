@@ -70,7 +70,7 @@ infra/nginx/    Reverse proxy for web + /api
 docs/           Arkitektur, datamodell, kilder, import, sikkerhet, veikart
 ```
 
-## Datastatus (v0.7.0)
+## Datastatus (v0.8.0)
 
 | Nivå | Dekning |
 |---|---|
@@ -79,13 +79,15 @@ docs/           Arkitektur, datamodell, kilder, import, sikkerhet, veikart
 | Divisjoner | Full slagorden 22.06.1941 (139 divisjoner, også rumenske; 144 med senere allierte kontingenter); utvalgte panserdivisjoner til høsten 1941 |
 | Regimenter | Regimentsnumre for 36 divisjoner + 7. Panzer-Division |
 | Kompani → lag | Demonstrert for IR 135 (45. ID, Brest) som KStN-mal |
-| Hendelser | 59 slag og operasjoner 1941–45 med beskrivelse, utfall og deltakere; 42 faseskisser fordelt på 28 av dem. 35 trefninger lagt under sine slag. 19 store slag har sjefer, styrker og tap per side (med kilde per tall) og forløp dag for dag |
+| Hendelser | 59 slag og operasjoner 1941–45 med beskrivelse, utfall og deltakere på begge sider; 42 faseskisser fordelt på 28 av dem. 35 trefninger lagt under sine slag. 19 store slag har sjefer, styrker og tap per side (med kilde per tall) og forløp dag for dag |
 | Frontlinjer | 32 nøkkeldatoer, skjematiske og interpolert dag for dag |
 | Våpen og materiell | **Faktisk:** stridsvogner etter type, panserbiler og selvdrevet skyts for 17 panserdivisjoner 22.06.1941. **Autorisert (KStN):** personell, artilleri, infanteriskyts, panservern, bombekastere, MG, kjøretøy og hestespann for infanteri- og panserdivisjoner, med avvik per divisjon. Summeres automatisk for korps, armeer og armégrupper |
 | Samlet statistikk | Personell per side på 26 datoer 1941–45 (Glantz & House, tabell C). Stridsvogner/stormkanoner, kanoner/bombekastere og kampfly for aksemaktene og Sovjetunionen på 7 datoer (Meltjukhov; Store sovjetiske encyclopedi). Sovjetiske tap per kvartal (Krivosjejev) og tyske døde per år (Overmans) |
 | Panser og fly | Tysk panser i øst per type på 6 datoer (Jentz; Generalinspekteur der Panzertruppen RH 10/62; Panzerlage 1944–45) og sovjetisk panser per klasse på 7 datoer. Luftwaffe i øst per type på 5 datoer (Price, Luftwaffe Data Book) og sovjetisk flyvåpen ved fronten per type på 7 datoer (Dejstvujusjtsjaja armija). Flybeholdning per luftflåte 21.06.1941 (Price, Generalquartiermeister). Luftflåtene 1, 2, 4 og 6 og Luftwaffenkommando Ost med navn, sjefer og hvilken armégruppe de støttet |
 | Sovjetiske fronter | Alle 25 frontstaber 1941–45 med navnehistorikk og sjefer (Wikipedia; russisk frontliste) |
-| Sovjetiske armeer | 77 armélinjer (armeer, sjokk-, garde- og stridsvognarmeer, Kystarmeen) og 13 luftarmeer: levetid, omdøping, tilknytning til front og skjematiske spor, avrundet til kjente operasjoner (±2–4 uker); utvalgte sjefer |
+| Sovjetiske armeer | 77 armélinjer (armeer, sjokk-, garde- og stridsvognarmeer, Kystarmeen) og 13 luftarmeer: levetid, omdøping, skjematiske spor og utvalgte sjefer. Fronttilknytningen er datert dag for dag fra valka.cz (Feskov; Kolťukov), med rådata i `data/build/soviet_subs_valka.txt` |
+| Sovjetiske stridsvognkorps | 38 korpslinjer 1942–45 (stridsvogn-, mekaniserte og gardekorps) med opprettelse, gardeomdøping, sjefer og overordnet armé/front over tid (valka.cz; Feskov; Drogovoz). Plasseringen avledes fra overordnet; perioder uten kjent overordnet vises ikke |
+| Deltakere i slag | Begge sider for alle 59 slag og 35 trefninger: tyske/allierte og sovjetiske fronter, armeer og korps, markert på kartet når slaget er valgt |
 | Sovjetisk slagorden 1941 | 22.06.1941: 74 korps og 222 divisjoner/brigader i de vestlige militærdistriktene og Stavkas reservearmeer |
 | Våpenkatalog | 124 typer (81 tyske, 43 sovjetiske; 46 fly) med kaliber, første år i tjeneste og lenke |
 | Språk | Alle tekster i grensesnittet og datainnholdet (slag, faser, skjebner, materiell, kilder, bynavn) finnes på engelsk og norsk |

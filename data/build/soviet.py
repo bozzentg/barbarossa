@@ -349,7 +349,7 @@ _NAMES = {"Jerjomenko": "Yeryomenko", "Zjukov": "Zhukov", "Bagramjan": "Bagramya
           "Khatskilevitsj": "Khatskilevich", "Tsjernjavskij": "Chernyavsky", "Kiritsjenko": "Kirichenko", "Sjestopalov": "Shestopalov",
           "Akhljustin": "Akhlyustin", "Krivosjein": "Krivoshein", "Jusjkevitsj": "Yushkevich", "Sjumilov": "Shumilov",
           "Tsjerevitsjenko": "Cherevichenko", "Tsjernjakhovskij": "Chernyakhovsky", "Sokolovskij": "Sokolovsky", "Vasilevskij": "Vasilevsky",
-          "Vorosjilov": "Voroshilov", "Timosjenko": "Timoshenko", "Budjonnyj": "Budyonny"}
+          "Vorosjilov": "Voroshilov", "Timosjenko": "Timoshenko", "Budjonnyj": "Budyonny", "Leljusjenko": "Lelyushenko"}
 _RANKS = [("marsjalk av panservåpenet", "Marshal of Armoured Troops"), ("Armégeneral", "Army Gen."), ("armégeneral", "Army Gen."),
           ("Marsjalk", "Marshal"), ("marsjalk", "Marshal"), ("Gen.ltn.", "Lt.-Gen."), ("gen.ltn.", "Lt.-Gen."),
           ("Gen.oberst", "Col.-Gen."), ("gen.oberst", "Col.-Gen."), ("Gen.major", "Maj.-Gen.")]
