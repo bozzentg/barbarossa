@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eastern Front 1941–45</title>
-<meta name="claude:search" content="Interactive situation map of the Eastern Front from Operation Barbarossa on 22 June 1941 to Germany's surrender on 8 May 1945, seen from the German side. The user scrubs day by day along a timeline and sees front lines, armies and corps as NATO symbols, battles with phase sketches, and divisions' weapons and tanks, and drills down the order of battle from army group to company. English by default with a Norwegian option. Looks like a general staff Lagekarte with a source list and precision labels.">
+<meta name="claude:search" content="Interactive situation map of the Eastern Front from Operation Barbarossa on 22 June 1941 to Germany's surrender on 8 May 1945, with both the German and the Soviet side and a choice of which side to focus on. The user scrubs day by day along a timeline and sees front lines, armies and corps as NATO symbols, battles with phase sketches, and divisions' weapons and tanks, and drills down the order of battle from army group to company. English by default with a Norwegian option. Looks like a general staff Lagekarte with a source list and precision labels.">
 <meta name="barbarossa-mode" content="%VITE_DATA_MODE%">
 </head>
 <body>
@@ -20,6 +20,9 @@
   <div class="coverage" id="coverage" data-i18n-attr="aria-label:coverageAria" aria-label="Data coverage for the selected date"></div>
   <nav class="actions">
     <button id="btnTree" class="btn ghost narrow-only" aria-controls="left" data-i18n="btnTree">Order of battle</button>
+    <div class="langsw focussw" role="group" data-i18n-attr="aria-label:focusLabel,title:focusTip" aria-label="Focus" title="Choose which side the order of battle, details and statistics follow. Both sides stay on the map.">
+      <button class="btn ghost small" data-focus="de" aria-pressed="true"><i class="fdot de"></i><span class="long" data-i18n="focusDe">Germany</span><span class="short" data-i18n="focusDeS">DE</span></button><button class="btn ghost small" data-focus="su" aria-pressed="false"><i class="fdot su"></i><span class="long" data-i18n="focusSu">Soviet Union</span><span class="short" data-i18n="focusSuS">SU</span></button>
+    </div>
     <div class="langsw viewsw" role="group" data-i18n-attr="aria-label:viewLabel" aria-label="View">
       <button class="btn ghost small" data-view="map" aria-pressed="true" data-i18n="viewMap">Map</button><button class="btn ghost small" data-view="stats" aria-pressed="false" data-i18n="viewStats">Statistics</button>
     </div>
@@ -63,7 +66,7 @@
       </label>
       <label class="chk"><input type="checkbox" id="optFront" checked> <span data-i18n="optFront">Front line</span></label>
       <label class="chk"><input type="checkbox" id="optEvents" checked> <span data-i18n="optEvents">Battles</span></label>
-      <label class="chk"><input type="checkbox" id="optAir" checked> <span data-i18n="optAir">Luftwaffe</span></label>
+      <label class="chk"><input type="checkbox" id="optAir" checked> <span data-i18n="optAir">Air forces</span></label>
       <label class="chk"><input type="checkbox" id="optBorders"> <span data-i18n="optBorders">Modern borders</span></label>
       <button class="btn ghost small" id="btnReset" data-i18n="reset" data-i18n-attr="title:resetTitle" title="Show the whole front">Whole front</button>
     </div>

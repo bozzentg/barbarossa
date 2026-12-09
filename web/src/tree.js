@@ -1,11 +1,11 @@
 // Slagorden som tre for valgt dato. Ekspansjon huskes på tvers av datoer.
-import { iconSVG, markOf } from './symbols.js';
+import { iconSVG, markOf, TAG } from './symbols.js';
 import { echRank } from './data/temporal.js';
 import { h } from './format.js';
 import { t, L, locale } from './i18n.js';
 
 export function createTree(el, { onSelect, templates }) {
-  const expanded = new Set(['okh', 'okw', 'hgr-nord', 'hgr-mitte', 'hgr-sued']);
+  const expanded = new Set(['okh', 'okw', 'hgr-nord', 'hgr-mitte', 'hgr-sued', 'stavka']);
   const tplOpen = new Set();
   const iconCache = new Map();
   let units = [], kids = new Map(), byId = new Map(), selected = null, query = '';
@@ -21,7 +21,7 @@ export function createTree(el, { onSelect, templates }) {
   function setUnits(list) {
     units = list; byId = new Map(list.map((u) => [u.id, u])); kids = new Map();
     for (const u of list) { const p = u.parent && byId.has(u.parent) ? u.parent : '__root'; if (!kids.has(p)) kids.set(p, []); kids.get(p).push(u); }
-    const ROOT = { okh: 0, okw: 1 };
+    const ROOT = { okh: 0, okw: 1, okl: 2, stavka: 0 };
     const lat = (u) => (u.p ? -u.p.lat : 0);
     for (const l of kids.values()) l.sort((a, b) => (ROOT[a.id] ?? 9) - (ROOT[b.id] ?? 9) || echRank(a.echelon) - echRank(b.echelon)
       || lat(a) - lat(b) || a.name.localeCompare(b.name, locale(), { numeric: true }));
@@ -48,7 +48,7 @@ export function createTree(el, { onSelect, templates }) {
     const hasKids = ch.length > 0;
     let s = `<div class="node${selected === u.id ? ' sel' : ''}${u.template ? ' tpl' : ''}" role="treeitem" aria-expanded="${hasKids ? open : ''}" data-id="${h(u.id)}">` +
       `<button class="tog" ${hasKids ? '' : 'disabled'} aria-label="${t(open ? 'close' : 'open')}">${open ? '▾' : '▸'}</button>` +
-      `<span class="nm">${icon(u)}<span>${h(u.name)}${markOf(u) ? ` <b class="br br-${markOf(u)}">${markOf(u) === 'ss' ? 'SS' : 'LW'}</b>` : ''}${u.commander ? `<small>${h(u.commander)}</small>` : ''}</span></span>` +
+      `<span class="nm">${icon(u)}<span>${h(u.name)}${markOf(u) ? ` <b class="br br-${markOf(u)}">${TAG[markOf(u)]}</b>` : ''}${u.commander ? `<small>${h(u.commander)}</small>` : ''}</span></span>` +
       (u.template ? `<span class="mark">${h(t('tplMark'))}</span>` : u.confidence === 'low' ? `<span class="mark">${h(t('lowMark'))}</span>` : '') + '</div>';
     if (hasKids && open) s += `<div class="kids" role="group">${ch.map((c) => nodeHTML(c, depth + 1)).join('')}</div>`;
     if (tpl) {

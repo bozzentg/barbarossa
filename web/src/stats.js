@@ -151,7 +151,8 @@ const markLegend = () => `<div class="lg lg2"><span><svg class="sw" width="12" h
   <span><svg class="sw" width="18" height="12" aria-hidden="true"><line x1="9" y1="0" x2="9" y2="12" stroke="var(--ink)" stroke-width="1.5"/></svg>${h(t('selDay'))}</span></div>`;
 
 export function createStats(root, { onDate }) {
-  let data = null, S = null, day = START, charts = [], weapons = '', T = {}, catSide = 'all', catKind = 'all';
+  let data = null, S = null, day = START, charts = [], weapons = '', T = {}, catSide = 'all', catKind = 'all', focus = 'de';
+  const rev = () => (focus === 'su' ? ' rev' : ''); // siden med fokus først
 
   /** Rader per dato for en side og en liste kategorier: [{date, vals, total, rows}] */
   function groups(side, keys) {
@@ -214,13 +215,13 @@ export function createStats(root, { onDate }) {
         <div class="eqgrid eq2">${EQ_CHARTS.map(([c, k, ser]) => `<div class="eqc"><h4>${h(t(k))}</h4>${legendHTML(ser.map(([s, kk, dash]) => ({ color: COL[s], dash, label: t(kk) })))}<p class="now" id="now-${c}"></p><div id="ch-${c}"></div></div>`).join('')}</div>
         ${tbl(tb.eq)}</section>
       <section class="card"><h3>${h(t('cArmour'))}</h3><p class="cap">${h(t('cArmourCap'))}</p>
-        <div class="eqgrid eq2"><div class="eqc"><h4>${h(t('cArmDe'))}</h4>${stackHTML('stkDe', deRows, DE_TYPES)}${tbl(stackTable(deRows, DE_TYPES))}</div>
+        <div class="eqgrid eq2${rev()}"><div class="eqc"><h4>${h(t('cArmDe'))}</h4>${stackHTML('stkDe', deRows, DE_TYPES)}${tbl(stackTable(deRows, DE_TYPES))}</div>
           <div class="eqc"><h4>${h(t('cArmSu'))}</h4>${stackHTML('stkSu', suRows, SU_TYPES)}${tbl(stackTable(suRows, SU_TYPES))}</div></div></section>
       <section class="card air"><h3><svg class="airic" width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M10 1l1.6 5.2L19 8.6v1.6l-7.4-1.3-.6 4 2.2 1.6V16L10 15l-3.2 1v-1.5L9 12.9l-.6-4L1 10.2V8.6l7.4-2.4z" fill="currentColor"/></svg>${h(t('cAirTitle'))}</h3>
         <p class="cap">${h(t('cAirCap'))}</p>
         <div class="now lg" id="now-air"></div><div id="chAir"></div>
         <h4 class="sub">${h(t('cAirTypes'))}</h4><p class="cap">${h(t('cAirTypesCap'))}</p>
-        <div class="eqgrid eq2"><div class="eqc"><h4>${h(t('cAirLw'))}</h4>${stackHTML('stkLw', lwRows, LW_TYPES)}${tbl(stackTable(lwRows, LW_TYPES))}</div>
+        <div class="eqgrid eq2${rev()}"><div class="eqc"><h4>${h(t('cAirLw'))}</h4>${stackHTML('stkLw', lwRows, LW_TYPES)}${tbl(stackTable(lwRows, LW_TYPES))}</div>
           <div class="eqc"><h4>${h(t('cAirSu'))}</h4>${stackHTML('stkVvs', vvsRows, SU_AIR_TYPES)}${tbl(stackTable(vvsRows, SU_AIR_TYPES))}</div></div></section>
       <section class="card"><h3>${h(t('cLoss'))}</h3><p class="cap">${h(t('cLossCap'))}</p>
         <div class="now lg" id="now-loss"></div><div id="chLoss"></div><p class="note">${h(t('lossDef'))}</p>${tbl(tb.loss)}</section>
@@ -256,7 +257,8 @@ export function createStats(root, { onDate }) {
     const rv = Object.fromEntries(PERS.map(([s]) => [s, valueAt(P[s], day)]));
     let ratio = '–';
     if (rv.su && rv.de) ratio = `${fmtN(Math.round((rv.su.value / (rv.de.value + (rv.axis_allies?.value || 0))) * 10) / 10)} : 1`;
-    $('stKpis').innerHTML = PERS.map(([s, k]) => tile(COL[s], t(k), rv[s], P[s], 'personnel')).join('') +
+    const order = focus === 'su' ? [...PERS.filter(([s]) => s === 'su'), ...PERS.filter(([s]) => s !== 'su')] : PERS;
+    $('stKpis').innerHTML = order.map(([s, k]) => tile(COL[s], t(k), rv[s], P[s], 'personnel')).join('') +
       `<div class="kpi"><div class="kl">${h(t('kRatio'))}</div><div class="kpv">${h(ratio)}</div><div class="ks">${h(t('kRatioSub'))}</div></div>`;
     const nowSpan = (pts, color, dash, cat) => { const r = valueAt(pts, day);
       return `<span title="${h(modeText(r, pts))}">${sw(color, dash)}<b>${h(fmtVal(r, cat))}</b> <small>${h(r ? (r.mode === 'reported' ? t('lgRep') : t('lgInt')) : '–')}</small></span>`; };
@@ -337,13 +339,14 @@ export function createStats(root, { onDate }) {
     hasData: () => !!data,
     setDay(d) { day = d; update(); },
     /** Våpentyper fra databasen for dagen (sum over divisjonene som har materielldata). */
-    setWeapons(sum, T, aggNote) {
+    setFocus(f) { if (f === focus) return; focus = f; catSide = f; if (data) render(); },
+    setWeapons(sum, T, aggNote, emptyText) {
       const has = sum && (Object.keys(sum.actual).length || Object.keys(sum.best).length);
       const rows = has ? Object.entries(sum.best).map(([equipment, quantity]) => ({ equipment, quantity })) : [];
       weapons = `<h3>${h(t('cWeap'))}</h3><p class="cap">${h(t('cWeapCap'))}</p>` + (has
         ? `<p class="note">${h(aggNote)}</p>${Object.keys(sum.actual).length ? `<div class="badges"><span class="badge ok">${h(t('aggActual'))}</span></div>${barsHTML(sum.actual, T)}` : ''}
            <div class="badges"><span class="badge warn">${h(t('aggBest'))}</span></div><div class="tblwrap">${tableHTML(rows, T, { skipTanks: true })}</div>`
-        : `<p class="empty">${h(t('noWeap'))}</p>`);
+        : `<p class="empty">${h(emptyText || t('noWeap'))}</p>`);
       const el = root.querySelector('#stWeap'); if (el) el.innerHTML = weapons;
     },
     refresh: render,

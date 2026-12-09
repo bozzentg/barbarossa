@@ -1,7 +1,8 @@
-// NATO-/APP-6-symboler (MIL-STD-2525C bokstavkoder) via milsymbol. Egne og allierte = vennlig (blå ramme).
+// NATO-/APP-6-symboler (MIL-STD-2525C bokstavkoder) via milsymbol. Tyskland og allierte = vennlig (blått rektangel),
+// Sovjetunionen = fiendtlig (rød ruter). Fargene følger sidene, ikke fokusvalget.
 import ms from 'milsymbol';
 
-const FN = { air: 'UCVF--', infantry: 'UCI---', motorized: 'UCIM--', armour: 'UCA---', mountain: 'UCIO--', light: 'UCIL--', security: 'UCI---',
+const FN = { air: 'UCVF--', airborne: 'UCIA--', infantry: 'UCI---', motorized: 'UCIM--', armour: 'UCA---', mountain: 'UCIO--', light: 'UCIL--', security: 'UCI---',
   cavalry: 'UCRH--', artillery: 'UCF---', recon: 'UCR---', antitank: 'UCAA--', engineer: 'UCE---', signal: 'UUS---', hq: 'UH----' };
 const ECH = { command: 'M', army_group: 'L', army: 'K', corps: 'J', division: 'I', brigade: 'H', regiment: 'G', battalion: 'F',
   company: 'E', platoon: 'D', squad: 'B' };
@@ -11,12 +12,15 @@ export const SIZE = { command: 26, army_group: 30, army: 28, corps: 25, division
 /** Særmerking: Luftwaffe (fiolett ramme) og Waffen-SS (tykk svart ramme). */
 // milsymbol vil ha farger per tilhørighet (Friend, Hostile …)
 const all = (c) => ({ Friend: c, Hostile: c, Neutral: c, Unknown: c, Civilian: c, Suspect: c });
-export const markOf = (u) => (u.branch === 'Waffen-SS' ? 'ss' : u.branch === 'Luftwaffe' ? 'lw' : '');
+export const markOf = (u) => (u.branch === 'Waffen-SS' ? 'ss' : u.branch === 'Luftwaffe' ? 'lw' : u.branch === 'VVS' ? 'vvs' : '');
+/** Side: 'su' for Sovjetunionen, ellers 'de' (Tyskland og de allierte). */
+export const sideOf = (u) => (u.nation === 'SU' ? 'su' : 'de');
+export const TAG = { ss: 'SS', lw: 'LW', vvs: 'VVS' };
 function symOpts(u, size) {
   const opt = { size, frame: true, fill: true, strokeWidth: 4, outlineWidth: 0 };
   if (FILL[u.nation]) opt.fillColor = FILL[u.nation];
   const m = markOf(u);
-  if (m === 'lw') Object.assign(opt, { fillColor: '#ece6ff', frameColor: all('#5b2bd0'), iconColor: all('#3d1a99'), strokeWidth: 7 });
+  if (m === 'lw' || m === 'vvs') Object.assign(opt, { fillColor: '#ece6ff', frameColor: all('#5b2bd0'), iconColor: all('#3d1a99'), strokeWidth: 7 });
   if (m === 'ss') Object.assign(opt, { frameColor: all('#000000'), strokeWidth: 10 });
   return opt;
 }
@@ -25,7 +29,7 @@ export function sidc(u) {
   const fn = u.echelon === 'command' ? 'UH----' : (FN[u.type] || 'UCI---');
   const status = u.template ? 'A' : 'P';
   const hq = u.echelon === 'army_group' || u.echelon === 'command' ? 'A' : '-';
-  return `SFG${status}${fn}${hq}${ECH[u.echelon] || '-'}---`;
+  return `S${u.nation === 'SU' ? 'H' : 'F'}G${status}${fn}${hq}${ECH[u.echelon] || '-'}---`;
 }
 
 const cache = new Map();

@@ -94,10 +94,10 @@ export function unitHTML(d, cur, day, extra = '') {
   const pos = cur?.p;
   const kidsNow = d.subordinates.filter((s) => s.from <= day && (!s.to || day < s.to));
   return `<div class="hd">${iconSVG({ ...u, type: u.type || u.unit_type }, 30)}<div><h2>${h(nm)}</h2>
-    <p class="alt">${h((u.type || u.unit_type) === 'air' && u.echelon === 'army' ? t('airFleet') : tm('ech', u.echelon))} · ${h(tm('type', u.type || u.unit_type))} · ${h(tm('nation', u.nation))}${u.branch ? ' · ' + h(u.branch) : ''}</p></div></div>
-  <div class="badges">${markOf(u) ? `<span class="badge br-${markOf(u)}">${markOf(u) === 'ss' ? 'Waffen-SS' : 'Luftwaffe'}</span>` : ''}<span class="badge ${u.confidence === 'high' ? 'ok' : 'warn'}">${h(tm('conf', u.confidence))}</span>
+    <p class="alt">${h((u.type || u.unit_type) === 'air' && u.echelon === 'army' ? t(u.nation === 'SU' ? 'airArmy' : 'airFleet') : u.nation === 'SU' && u.echelon === 'army_group' ? t('frontEch') : tm('ech', u.echelon))} · ${h(tm('type', u.type || u.unit_type))} · ${h(tm('nation', u.nation))}${u.branch ? ' · ' + h(u.branch) : ''}</p></div></div>
+  <div class="badges">${markOf(u) ? `<span class="badge br-${markOf(u)}">${{ ss: 'Waffen-SS', lw: 'Luftwaffe', vvs: 'VVS' }[markOf(u)]}</span>` : ''}<span class="badge ${u.confidence === 'high' ? 'ok' : 'warn'}">${h(tm('conf', u.confidence))}</span>
     ${pos ? `<span class="badge">${h(tm('mode', pos.mode))}</span><span class="badge">${h(tm('status', pos.status))}</span>` : ''}
-    ${pos && pos.precision === 'schematic' || pos?.mode === 'derived' || pos?.mode === 'centroid' ? `<span class="badge warn">${h(t('schematicPlace'))}</span>` : ''}</div>
+    ${pos && pos.precision === 'schematic' || pos?.mode === 'derived' || pos?.mode === 'centroid' || pos?.mode === 'snapped' ? `<span class="badge warn">${h(t('schematicPlace'))}</span>` : ''}</div>
   ${cur ? `<dl class="kv"><dt>${h(t('date'))}</dt><dd>${h(longDate(day))}</dd>
     <dt>${h(t('subordinated'))}</dt><dd>${cur.parent ? lnkUnit(cur.parent, cur.parentName) : '–'}</dd>
     ${cur.support ? `<dt>${h(t('supports'))}</dt><dd>${lnkUnit(cur.support, cur.supportName || cur.support)}</dd>` : ''}
@@ -162,14 +162,18 @@ export function eventHTML(e, activePhase, day) {
   <h3>${h(t('sources'))}</h3>${(e.sources || []).map(srcHTML).join('')}`;
 }
 
-export function legendHTML() {
-  const ex = [['lgArmy', { echelon: 'army', type: 'infantry', nation: 'DE' }], ['lgPzCorps', { echelon: 'corps', type: 'armour', nation: 'DE' }],
-    ['lgInfDiv', { echelon: 'division', type: 'infantry', nation: 'DE' }], ['lgRoDiv', { echelon: 'division', type: 'infantry', nation: 'RO' }]];
-  return ex.map(([k, u]) => `<div class="row">${iconSVG(u, 15)}<span>${h(t(k))}</span></div>`).join('') +
+export function legendHTML(focus = 'de') {
+  const de = [['lgArmy', { echelon: 'army', type: 'infantry', nation: 'DE' }], ['lgPzCorps', { echelon: 'corps', type: 'armour', nation: 'DE' }],
+    ['lgInfDiv', { echelon: 'division', type: 'infantry', nation: 'DE' }], ['lgRoDiv', { echelon: 'division', type: 'infantry', nation: 'RO' }],
+    ['lgLw', { echelon: 'army', type: 'air', nation: 'DE', branch: 'Luftwaffe' }], ['lgSs', { echelon: 'division', type: 'motorized', nation: 'DE', branch: 'Waffen-SS' }]];
+  const su = [['lgSuFront', { echelon: 'army_group', type: 'hq', nation: 'SU' }], ['lgSuArmy', { echelon: 'army', type: 'infantry', nation: 'SU' }],
+    ['lgSuTank', { echelon: 'army', type: 'armour', nation: 'SU' }], ['lgSuDiv', { echelon: 'division', type: 'infantry', nation: 'SU' }],
+    ['lgVvs', { echelon: 'army', type: 'air', nation: 'SU', branch: 'VVS' }]];
+  const grp = (head, ex) => `<div class="lghead">${h(t(head))}</div>` + ex.map(([k, u]) => `<div class="row">${iconSVG(u, 15)}<span>${h(t(k))}</span></div>`).join('');
+  const sides = focus === 'su' ? [grp('lgSuHead', su), grp('lgDeHead', de)] : [grp('lgDeHead', de), grp('lgSuHead', su)];
+  return sides.join('') + `<div class="row"><span class="dimmed">${iconSVG({ echelon: 'army', type: 'infantry', nation: focus === 'su' ? 'DE' : 'SU' }, 15)}</span><span>${h(t('lgDim'))}</span></div>` +
     `<div class="row"><svg width="26" height="10"><path d="M1 5H25" stroke="var(--su)" stroke-width="3"/></svg><span>${h(t('lgFront'))}</span></div>
      <div class="row"><svg width="26" height="14"><rect x="1" y="1" width="24" height="12" rx="2" fill="var(--land)"/><defs><pattern id="ctrl-hatch-lg" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--ctrl)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--ctrl-line)" stroke-width="2"/></pattern></defs><rect x="1" y="1" width="24" height="12" rx="2" fill="url(#ctrl-hatch-lg)" stroke="var(--line)"/></svg><span>${h(t('lgCtrl'))}</span></div>
-     <div class="row">${iconSVG({ echelon: 'army', type: 'air', nation: 'DE', branch: 'Luftwaffe' }, 15)}<span>${h(t('lgLw'))}</span></div>
-     <div class="row">${iconSVG({ echelon: 'division', type: 'motorized', nation: 'DE', branch: 'Waffen-SS' }, 15)}<span>${h(t('lgSs'))}</span></div>
      <div class="row"><svg width="26" height="12"><path d="M2 6H18" stroke="var(--su)" stroke-width="3"/><path d="M17 1L25 6L17 11z" fill="var(--su)"/></svg><span>${h(t('lgSovAtt'))}<span style="color:var(--de)">${h(t('lgBlue'))}</span></span></div>
      <div class="row"><svg width="26" height="14"><rect x="1" y="1" width="24" height="12" fill="url(#hatch-su)" stroke="var(--su)" stroke-dasharray="3 2"/></svg><span>${h(t('lgPocket'))}</span></div>
      <div class="row">${evIconSVG('battle', 16)}<span>${h(t('legendBattle'))}</span></div>

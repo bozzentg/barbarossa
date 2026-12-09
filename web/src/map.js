@@ -3,7 +3,7 @@ import { geoConicConformal, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom as d3zoom, zoomIdentity } from 'd3-zoom';
 import { feature, mesh } from 'topojson-client';
-import { symbolDef, markOf } from './symbols.js';
+import { symbolDef, markOf, sideOf, TAG } from './symbols.js';
 import { burstPath, swordsPath } from './evicons.js';
 import { echRank } from './data/temporal.js';
 import { AXIS_SPHERE, SWEDEN, SWITZERLAND, controlFor } from './data/control.js';
@@ -39,7 +39,7 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
   const land = feature(basemap, basemap.objects.land), lakes = feature(basemap, basemap.objects.lakes),
     rivers = feature(basemap, basemap.objects.rivers), borders = mesh(basemap, basemap.objects.borders);
   let T = zoomIdentity, W = 0, H = 0;
-  let state = { units: [], threshold: 'auto', selected: null, front: null, events: [], eventGfx: null, selEvent: null, evDetail: null, day: null, showFront: true, showEvents: true, showAir: true };
+  let state = { units: [], threshold: 'auto', selected: null, front: null, events: [], eventGfx: null, selEvent: null, evDetail: null, day: null, showFront: true, showEvents: true, showAir: true, focus: 'de' };
   const handlers = { unit: () => {}, event: () => {} };
 
   function fit() {
@@ -175,26 +175,32 @@ export function createMap(svgEl, tipEl, { basemap, cities }) {
   function drawUnits() {
     unitg.innerHTML = '';
     const maxR = echRank(state.threshold === 'auto' ? autoEchelon(T.k) : state.threshold);
+    // Den røde armé har omtrent fire ganger så mange armeer som tyskerne: i automodus trengs litt mer zoom før de vises
+    const maxSu = state.threshold !== 'auto' ? maxR : T.k < 1.6 ? echRank('army_group') : echRank(autoEchelon(T.k / 1.5));
     const scale = T.k < 1.5 ? 0.72 : T.k < 3 ? 0.85 : 1;
     const frag = document.createDocumentFragment();
-    const tags = []; // SS/LW-merkelapper tegnes øverst, så de ikke skjules av andre symboler
-    const list = state.units.filter((u) => u.p && (echRank(u.echelon) <= maxR || u.id === state.selected) && (state.showAir || markOf(u) !== 'lw'))
-      .sort((a, b) => echRank(b.echelon) - echRank(a.echelon));
+    const tags = []; // SS/LW/VVS-merkelapper tegnes øverst, så de ikke skjules av andre symboler
+    const air = (u) => markOf(u) === 'lw' || markOf(u) === 'vvs';
+    const fo = (u) => (sideOf(u) === state.focus ? 1 : 0); // siden med fokus tegnes øverst
+    const list = state.units.filter((u) => u.p && (echRank(u.echelon) <= (u.nation === 'SU' ? maxSu : maxR) || u.id === state.selected) && (state.showAir || !air(u)))
+      .sort((a, b) => fo(a) - fo(b) || echRank(b.echelon) - echRank(a.echelon));
     for (const u of list) {
       const [x, y] = P(u.p.lon, u.p.lat);
       if (x < -40 || y < -40 || x > W + 40 || y > H + 40) continue;
-      const d = symbolDef(defs, u, scale);
+      const d = symbolDef(defs, u, u.nation === 'SU' ? scale * 0.86 : scale); // ruter er større enn rektangel ved samme størrelse
       const g = document.createElementNS(NS, 'g');
       const derived = u.p.mode === 'derived' || u.p.mode === 'centroid' || u.p.mode === 'support';
       const mk = markOf(u);
-      g.setAttribute('class', 'u' + (derived ? ' derived' : '') + (mk ? ' mk-' + mk : '') + (state.selected === u.id ? ' sel' : ''));
+      const dim = !fo(u);
+      g.setAttribute('class', 'u' + (derived ? ' derived' : '') + (mk ? ' mk-' + mk : '') + (dim ? ' dim' : '') + (state.selected === u.id ? ' sel' : ''));
       g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`);
       let s = `<circle class="ring" r="${Math.max(d.w, d.h) / 2 + 4}"/>`;
       s += `<use href="#${d.id}" x="${-d.ax}" y="${-d.ay}" width="${d.w}" height="${d.h}"/>`;
       if (u.p.status === 'encircled') s += `<circle class="enc" r="${Math.max(d.w, d.h) / 2 + 6}"/>`;
       if (u.p.status === 'destroyed') s += `<path class="x" d="M${-d.w / 2},${-d.h / 2 + 4}L${d.w / 2},${d.h / 2}M${d.w / 2},${-d.h / 2 + 4}L${-d.w / 2},${d.h / 2}"/>`;
       // merkelapp for Waffen-SS og Luftwaffe til venstre for symbolet
-      if (mk) tags.push(`<g class="tag tag-${mk}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><g transform="translate(${(-d.ax - (mk === 'ss' ? 19 : 21)).toFixed(1)},-5.5)"><rect width="${mk === 'ss' ? 17 : 19}" height="11" rx="2"/><text x="${mk === 'ss' ? 8.5 : 9.5}" y="8.6">${mk === 'ss' ? 'SS' : 'LW'}</text></g></g>`);
+      const tw = mk === 'ss' ? 17 : mk === 'lw' ? 19 : 25;
+      if (mk) tags.push(`<g class="tag tag-${mk}${dim ? ' dim' : ''}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><g transform="translate(${(-d.ax - tw - 2).toFixed(1)},-5.5)"><rect width="${tw}" height="11" rx="2"/><text x="${tw / 2}" y="8.6">${TAG[mk]}</text></g></g>`);
       if (labelVisible(u)) s += `<text x="${d.w - d.ax + 3}" y="4">${h(u.short || u.name)}</text>`;
       g.innerHTML = s;
       g.addEventListener('click', (ev) => { ev.stopPropagation(); handlers.unit(u.id); });

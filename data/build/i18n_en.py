@@ -536,6 +536,11 @@ CITIES = {"Moskva": "Moscow", "Warszawa": "Warsaw", "Wien": "Vienna", "Orsja": "
           "Kamjanets-Podilskyj": "Kamianets-Podilskyi"}
 
 COVERAGE = {
+    "Sovjetiske fronter: navnehistorikk og sjefer for 25 frontstaber": "Soviet fronts: name history and commanders for 25 front headquarters",
+    "Sovjetiske armeer, sjokk-, garde-, stridsvogn- og luftarmeer: tilknytning til front og skjematiske spor, avrundet til kjente operasjoner":
+        "Soviet armies, shock, guards, tank and air armies: front assignments and schematic tracks, rounded to known operations",
+    "Sovjetisk slagorden 22.06.1941 ned til divisjon i de vestlige militærdistriktene og Stavkas reservearmeer":
+        "Soviet order of battle on 22 June 1941 down to division in the western military districts and the Stavka reserve armies",
     "Navnehistorikk og sjefer": "Name history and commanders",
     "Tilknytning, sjefer og skjematiske spor": "Subordination, commanders and schematic tracks",
     "Slagorden 22.06.1941; panserkorps sporet ut 1941": "Order of battle 22 June 1941; panzer corps tracked through 1941",

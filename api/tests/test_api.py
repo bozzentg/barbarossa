@@ -221,3 +221,23 @@ def test_air_force_and_catalogue(client):
     eq = eq["units"]
     assert eq["lf2"]["actual"]["items"]["bf109"] == 358 and eq["lf4"]["actual"]["items"]["cls_lw_kampf"] == 334
     assert any(r["side"] == "de" and r["category"] == "de_panther" and r["date"] == "1945-04-05" and r["value"] == 544 for r in st)
+
+
+@needs_db
+def test_soviet_side(client):
+    s = client.get("/api/state", params={"date": "1942-11-23"}).json()
+    su = {u["id"]: u for u in s["units"] if u["nation"] == "SU"}
+    assert su["su-62a"]["parent"] == "f-se" and su["f-se"]["name_en"] == "Stalingrad Front" and su["f-sw"]["name_en"] == "Don Front"
+    assert su["f-se"]["parent"] == "stavka" and su["stavka"]["commander"] == "J. V. Stalin"
+    assert su["su-62a"]["commander"] == "Lt.-Gen./Col.-Gen. V. I. Chuikov"
+    assert {u["nation"] for u in s["units"]} >= {"DE", "SU"}
+    s = client.get("/api/state", params={"date": "1943-07-05"}).json()
+    su = {u["id"]: u for u in s["units"] if u["nation"] == "SU"}
+    assert su["su-62a"]["name_en"] == "8th Guards Army" and su["su-16a"]["name_en"] == "11th Guards Army"
+    assert su["su-16va"]["branch"] == "VVS" and su["su-16va"]["parent"] == "f-sw"
+    s = client.get("/api/state", params={"date": "1941-06-22"}).json()
+    su = {u["id"]: u for u in s["units"] if u["nation"] == "SU"}
+    assert su["su-mc-6"]["parent"] == "su-10a" and su["su-td-4"]["parent"] == "su-mc-6" and su["su-10a"]["parent"] == "f-west"
+    assert sum(1 for u in su.values() if u["echelon"] == "division") > 150
+    d = client.get("/api/units/su-21a").json()
+    assert [n["name_en"] for n in d["names"]] == ["21st Army", "6th Guards Army"]

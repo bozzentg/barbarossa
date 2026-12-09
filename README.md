@@ -1,8 +1,10 @@
 # Østfronten 1941–1945 – dag for dag
 
-Webapplikasjon og database som viser østfronten fra Operasjon Barbarossa (22.06.1941) til Tysklands kapitulasjon (08.05.1945), i første omgang fra tysk side.
+Webapplikasjon og database som viser østfronten fra Operasjon Barbarossa (22.06.1941) til Tysklands kapitulasjon (08.05.1945), med både den tyske og den sovjetiske siden.
 
 - **Kart med tidslinje dag for dag.** Frontlinjer, armeer og korps vises som NATO-symboler (APP-6/MIL-STD-2525). Området Tyskland og de allierte holdt er lett skravert i blått og følger fronten dag for dag, med lommer og brohoder som Stalingrad, Kuban og Kurland. Slag har faseskisser med piler og lommer.
+- **Begge sider, fokus på én.** Tyske og allierte styrker vises som blå rektangler, sovjetiske som røde ruter. Valget Tyskland / Sovjetunionen øverst bestemmer hvilken side slagorden, detaljer, tegnforklaring og statistikk følger; den andre siden står blekt på kartet, og et klikk på et blekt symbol bytter fokus. Valget huskes og står i adressen (`#1943-07-05/su`).
+- **Sovjetisk side.** Stavka, 25 frontstaber med navnehistorikk og sjefer hele krigen (f.eks. Sørvestfronten → Stalingrad → Don → Sentral → 1. hviterussiske), 77 armélinjer med omdøping til garde, sjokk- og stridsvognarmeer, 13 luftarmeer og full slagorden 22.06.1941 ned til divisjon (vestlige distrikter og Stavkas reservearmeer).
 - **Drill-down i slagordenen.** Treet går fra OKH/OKW via armégruppe, armé, korps og divisjon til regiment, bataljon, kompani, tropp og lag.
 - **Tidsavhengig datamodell.** Navn, sjefer, underlagt-forhold og posisjoner har gyldighetsperioder. API-et beregner tilstanden for hver dag og interpolerer mellom kjente punkter.
 - **Våpen og materiell.** Faktisk beholdning (f.eks. stridsvogner per type) holdes adskilt fra autorisert oppsett (KStN). Alt summeres oppover i kommandokjeden.
@@ -14,7 +16,7 @@ Webapplikasjon og database som viser østfronten fra Operasjon Barbarossa (22.06
 - **Versjonsnummer.** Appversjonen står ved tittelen øverst (dataversjonen vises når man holder over), og i «Om dataene».
 - **Engelsk og norsk.** Engelsk er standardspråk; norsk velges med EN/NO-knappen øverst til høyre (huskes i nettleseren, eller `?lang=nb` i adressen). Tyske avdelingsnavn er originalnavn og vises likt på begge språk.
 
-> **English:** A web app and database showing the Eastern Front day by day from Operation Barbarossa (22 June 1941) to Germany's surrender (8 May 1945), from the German side. Timeline map with NATO symbols, battles with phase sketches, a drill-down order of battle from army group to squad, each division's weapons and tanks (actual holdings kept separate from authorized KStN establishments), and a statistics view of personnel, equipment and losses for the whole front over time. The interface and all data texts are in English by default, with Norwegian as an option. The documentation in this repository is in Norwegian.
+> **English:** A web app and database showing the Eastern Front day by day from Operation Barbarossa (22 June 1941) to Germany's surrender (8 May 1945), with both the German and the Soviet side and a choice of which side to focus on. Timeline map with NATO symbols, battles with phase sketches, a drill-down order of battle from army group to squad, each division's weapons and tanks (actual holdings kept separate from authorized KStN establishments), and a statistics view of personnel, equipment and losses for the whole front over time. The interface and all data texts are in English by default, with Norwegian as an option. The documentation in this repository is in Norwegian.
 
 ## Hurtigstart (Docker)
 
@@ -68,7 +70,7 @@ infra/nginx/    Reverse proxy for web + /api
 docs/           Arkitektur, datamodell, kilder, import, sikkerhet, veikart
 ```
 
-## Datastatus (v0.6.1)
+## Datastatus (v0.7.0)
 
 | Nivå | Dekning |
 |---|---|
@@ -82,6 +84,9 @@ docs/           Arkitektur, datamodell, kilder, import, sikkerhet, veikart
 | Våpen og materiell | **Faktisk:** stridsvogner etter type, panserbiler og selvdrevet skyts for 17 panserdivisjoner 22.06.1941. **Autorisert (KStN):** personell, artilleri, infanteriskyts, panservern, bombekastere, MG, kjøretøy og hestespann for infanteri- og panserdivisjoner, med avvik per divisjon. Summeres automatisk for korps, armeer og armégrupper |
 | Samlet statistikk | Personell per side på 26 datoer 1941–45 (Glantz & House, tabell C). Stridsvogner/stormkanoner, kanoner/bombekastere og kampfly for aksemaktene og Sovjetunionen på 7 datoer (Meltjukhov; Store sovjetiske encyclopedi). Sovjetiske tap per kvartal (Krivosjejev) og tyske døde per år (Overmans) |
 | Panser og fly | Tysk panser i øst per type på 6 datoer (Jentz; Generalinspekteur der Panzertruppen RH 10/62; Panzerlage 1944–45) og sovjetisk panser per klasse på 7 datoer. Luftwaffe i øst per type på 5 datoer (Price, Luftwaffe Data Book) og sovjetisk flyvåpen ved fronten per type på 7 datoer (Dejstvujusjtsjaja armija). Flybeholdning per luftflåte 21.06.1941 (Price, Generalquartiermeister). Luftflåtene 1, 2, 4 og 6 og Luftwaffenkommando Ost med navn, sjefer og hvilken armégruppe de støttet |
+| Sovjetiske fronter | Alle 25 frontstaber 1941–45 med navnehistorikk og sjefer (Wikipedia; russisk frontliste) |
+| Sovjetiske armeer | 77 armélinjer (armeer, sjokk-, garde- og stridsvognarmeer, Kystarmeen) og 13 luftarmeer: levetid, omdøping, tilknytning til front og skjematiske spor, avrundet til kjente operasjoner (±2–4 uker); utvalgte sjefer |
+| Sovjetisk slagorden 1941 | 22.06.1941: 74 korps og 222 divisjoner/brigader i de vestlige militærdistriktene og Stavkas reservearmeer |
 | Våpenkatalog | 124 typer (81 tyske, 43 sovjetiske; 46 fly) med kaliber, første år i tjeneste og lenke |
 | Språk | Alle tekster i grensesnittet og datainnholdet (slag, faser, skjebner, materiell, kilder, bynavn) finnes på engelsk og norsk |
 
